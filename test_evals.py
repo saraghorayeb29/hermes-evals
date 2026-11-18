@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parent
 
 class RunnerTests(unittest.TestCase):
     def setUp(self):
+        (ROOT / ".tmp").mkdir(exist_ok=True)
         self.tmp = tempfile.TemporaryDirectory(dir=ROOT / ".tmp")
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
