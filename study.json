@@ -1,0 +1,31 @@
+{
+  "purpose": "Free source validation only; not a bug-fix or skill-ablation result",
+  "source": {
+    "checkout": ".tmp/hermes-source",
+    "ref": "06945a4f0325515e98bfe2314e5a548629fac0f8"
+  },
+  "task": {
+    "id": "native-goal-source-contract",
+    "input": "Check the pinned native goals and CLI parser source without executing Hermes or calling a model."
+  },
+  "condition": {
+    "id": "no-explicit-skill-preload",
+    "preload_skills": [],
+    "interpretation": "No CLI preload requested; not a guarantee that skills are unavailable or disabled."
+  },
+  "timeout_seconds": 30,
+  "study_selection": {
+    "bug_fix_commit": null,
+    "reverted_ref": null,
+    "selected_skill": null,
+    "cohort": null
+  },
+  "comparisons": {
+    "native_goal": "Offline saved judge_goal return fields only; live /goal loop unintegrated",
+    "independent_tests": "Import saved pass/fail/infra_error/unknown plus evidence; no test runner integrated",
+    "harbor": "unintegrated",
+    "FastChat": "unintegrated; approved author code only",
+    "Agent-as-a-Judge": "unintegrated; approved author code only",
+    "Deep Evaluator": "unintegrated; existing approved implementation only"
+  }
+}
