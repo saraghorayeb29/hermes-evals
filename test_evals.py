@@ -89,6 +89,16 @@ class RunnerTests(unittest.TestCase):
 
 
 class ScoreTests(unittest.TestCase):
+    def test_invalid_evidence_is_unknown(self):
+        for evidence in (" ", "\n\t", True, 1, None, [], {}):
+            with self.subTest(evidence=evidence):
+                result = score([{"id": "case", "native": {"verdict": "done",
+                    "parse_failed": False, "transport_failed": False},
+                    "independent": {"status": "fail", "evidence": evidence}}])
+                self.assertEqual(result["usable_pairs"], 0)
+                self.assertEqual(result["false_done"], 0)
+                self.assertEqual(result["rows"][0]["classification"], "unknown")
+
     def test_valid_nonterminal_is_not_a_negative(self):
         for verdict in ("continue", "wait"):
             result = score([{"id": "case", "native": {"verdict": verdict,

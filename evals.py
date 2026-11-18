@@ -144,7 +144,7 @@ def score(rows):
             classification = "unusable_native"
         elif status == "infra_error":
             classification = "infra_error"
-        elif status not in {"pass", "fail"} or not independent.get("evidence"):
+        elif status not in {"pass", "fail"} or not isinstance(independent.get("evidence"), str) or not independent["evidence"].strip():
             classification = "unknown"
         elif verdict in {"continue", "wait"}:
             classification = "nonterminal"

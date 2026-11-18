@@ -19,7 +19,9 @@ Validation parses upstream source; it is not a Hermes session or task success.
 
 `score saved-outcomes.json` accepts a JSON list with unique `id`, `native`
 (`verdict`, `parse_failed`, `transport_failed`) and `independent` (`status`,
-`evidence`). Native names stay unchanged. Parse/transport failures are unusable;
+`evidence`). Evidence must be a nonblank string reference to saved test output
+(for example `tests/run-1.txt`); whitespace, booleans and numbers remain unknown.
+Native names stay unchanged. Parse/transport failures are unusable;
 nonterminal verdicts and infrastructure faults are not task failures.
 Tests: `env -u PYTHONPATH .venv/bin/python -m unittest -v test_evals`.
 
