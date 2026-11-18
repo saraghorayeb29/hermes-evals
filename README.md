@@ -5,11 +5,15 @@ conditions, and native `/goal` judgments against independent task tests.
 This MVP records pinned source validation or native oneshot commands and scores
 saved outcomes. It neither replaces the agent nor invents a completion judge.
 
-Python 3.11+, Git and a clean Hermes checkout at `.tmp/hermes-source` are required.
-The supplied study pins `06945a4f0325515e98bfe2314e5a548629fac0f8`.
-Create `.venv` with `env -u PYTHONPATH python3 -m venv .venv`; no packages needed.
+Python 3.11+ and Git are required. From this repository, fetch the official
+source-validation example (not an experimental condition); no packages needed:
 
 ```
+env -u PYTHONPATH python3 -m venv .venv
+mkdir -p .tmp
+git clone --no-checkout https://github.com/NousResearch/hermes-agent.git .tmp/hermes-source
+git -C .tmp/hermes-source fetch origin b1db37d2b950d6baee178d0d329e94775af3c527
+git -C .tmp/hermes-source checkout --detach b1db37d2b950d6baee178d0d329e94775af3c527
 env -u PYTHONPATH .venv/bin/python evals.py validate study.json
 ```
 
