@@ -1,31 +1,21 @@
 {
-  "purpose": "Free source validation only; not a bug-fix or skill-ablation result",
-  "source": {
-    "checkout": ".tmp/hermes-source",
-    "ref": "b1db37d2b950d6baee178d0d329e94775af3c527"
-  },
-  "task": {
-    "id": "native-goal-source-contract",
-    "input": "Check the pinned native goals and CLI parser source without executing Hermes or calling a model."
-  },
-  "condition": {
-    "id": "no-explicit-skill-preload",
-    "preload_skills": [],
-    "interpretation": "No CLI preload requested; not a guarantee that skills are unavailable or disabled."
-  },
-  "timeout_seconds": 30,
-  "study_selection": {
-    "bug_fix_commit": null,
-    "reverted_ref": null,
-    "selected_skill": null,
-    "cohort": null
-  },
-  "comparisons": {
-    "native_goal": "Offline saved judge_goal return fields only; live /goal loop unintegrated",
-    "independent_tests": "Import saved pass/fail/infra_error/unknown plus evidence; no test runner integrated",
-    "harbor": "unintegrated",
-    "FastChat": "unintegrated; approved author code only",
-    "Agent-as-a-Judge": "unintegrated; approved author code only",
-    "Deep Evaluator": "unintegrated; existing approved implementation only"
+  "hermes_ref": "b1db37d2b950d6baee178d0d329e94775af3c527",
+  "hermes_config_version": 54,
+  "model": "gpt-6-luna",
+  "provider": "openai-codex",
+  "base_url": "https://chatgpt.com/backend-api/codex",
+  "seed": 20261125,
+  "learn_tasks": 30,
+  "held_out_tasks": 40,
+  "review_interval": 1,
+  "max_iterations": 40,
+  "timeout_seconds": 1200,
+  "quota_guard": {"session": 85, "weekly": 40},
+  "arms": {
+    "no_skills": {"checkpoint": 0},
+    "learned_10": {"checkpoint": 10},
+    "learned_20": {"checkpoint": 20},
+    "learned_30": {"checkpoint": 30},
+    "shipped": {"shipped_skill": "skills/productivity/microsoft-office"}
   }
 }
