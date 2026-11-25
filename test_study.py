@@ -118,5 +118,14 @@ class StatisticsTests(unittest.TestCase):
                          {"arm": "a", "tasks_with_two_repeats": 2, "tasks_where_repeats_disagree": 1})
 
 
+    def test_stream_summary_counts_reviews_and_tokens(self):
+        row = {"passed": True, "review_result": "skill", "in_task_skill_calls": ["skill_view"], "skills": ["s"],
+               "patches": 2, "skill_bytes": 10, "task_tokens": 5, "review_tokens": 7}
+        summary = analysis.stream_summary([row, dict(row, passed=False, review_result="none", in_task_skill_calls=[])])
+        self.assertEqual((summary["passed"], summary["passed_first_half"], summary["passed_second_half"]), (1, 1, 0))
+        self.assertEqual((summary["reviews_that_wrote_a_skill"], summary["tasks_where_the_agent_loaded_a_skill"]), (1, 1))
+        self.assertEqual((summary["task_tokens"], summary["review_tokens"]), (10, 14))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -120,6 +120,21 @@ def learning_stream(runs: Path) -> list[dict]:
     return rows
 
 
+def stream_summary(stream: list[dict]) -> dict:
+    """Totals over the learning stream: what the reviews did and what they cost."""
+    half = len(stream) // 2
+    return {"tasks": len(stream), "passed": sum(row["passed"] for row in stream),
+            "passed_first_half": sum(row["passed"] for row in stream[:half]),
+            "passed_second_half": sum(row["passed"] for row in stream[half:]),
+            "reviews_that_wrote_a_skill": sum(row["review_result"] == "skill" for row in stream),
+            "tasks_where_the_agent_loaded_a_skill": sum("skill_view" in row["in_task_skill_calls"] for row in stream),
+            "tasks_where_the_agent_edited_a_skill": sum("skill_manage" in row["in_task_skill_calls"] for row in stream),
+            "skills_at_the_end": stream[-1]["skills"], "patches_at_the_end": stream[-1]["patches"],
+            "skill_bytes_first": stream[0]["skill_bytes"], "skill_bytes_last": stream[-1]["skill_bytes"],
+            "task_tokens": sum(row["task_tokens"] for row in stream),
+            "review_tokens": sum(row["review_tokens"] for row in stream)}
+
+
 def report(runs: Path, baseline: str) -> dict:
     held_out = load_runs(runs / "evaluate-held_out")
     learn = load_runs(runs / "evaluate-learn") if (runs / "evaluate-learn").exists() else []
@@ -130,6 +145,7 @@ def report(runs: Path, baseline: str) -> dict:
               "tokens_against_baseline": [paired_difference(held_out, arm, baseline, "tokens") for arm in arms if arm != baseline],
               "repeat_noise": [repeat_agreement(held_out, arm) for arm in arms],
               "stream": learning_stream(runs)}
+    result["stream_summary"] = stream_summary(result["stream"])
     if learn:
         result["learn"] = [arm_summary(learn, arm) for arm in sorted({row["arm"] for row in learn})]
         result["retention"] = [retention(held_out, learn, arm, baseline)
@@ -196,7 +212,7 @@ def figures(result: dict, out: Path, arm_steps: dict[str, int], other_arms: dict
     axis.set_yticklabels([f"{row['arm']}  ({row['better']} tasks better, {row['worse']} worse)" for row in rows])
     axis.grid(axis="y", visible=False)
     axis.grid(axis="x", color=GRID, linewidth=0.8)
-    axis.set_xlabel("Pass rate minus the no-skill arm, same tasks (percentage points, 95% interval)")
+    axis.set_xlabel("Pass rate minus the no-skill arm on the same tasks (points, 95% interval)")
     axis.set_title("Paired difference from the no-skill arm on held-out tasks", loc="left")
     figure.tight_layout()
     figure.savefig(out / "paired_difference.png")
@@ -209,14 +225,13 @@ def figures(result: dict, out: Path, arm_steps: dict[str, int], other_arms: dict
              bottom=[row["task_tokens"] / 1000 for row in stream], color=ORANGE, label="Background review")
     left.set_xlabel("Learning task")
     left.set_ylabel("Tokens (thousands)")
-    left.set_title("Cost of learning", loc="left")
-    left.legend(frameon=False, fontsize=8)
+    left.set_ylim(0, 1.25 * max((row["task_tokens"] + row["review_tokens"]) / 1000 for row in stream))
+    left.set_title("Tokens per learning task", loc="left")
+    left.legend(frameon=False, fontsize=8, ncol=2, loc="upper left")
     right.step([row["step"] for row in stream], [row["skill_bytes"] / 1000 for row in stream], where="post", color=BLUE)
     right.set_xlabel("Learning task")
     right.set_ylabel("Skill library size (kB)")
-    count = right.twiny()
-    count.set_visible(False)
-    right.set_title(f"Skill library: {len(stream[-1]['skills'])} skills, {stream[-1]['patches']} patches", loc="left")
+    right.set_title(f"Skill library: {len(stream[-1]['skills'])} skill(s), {stream[-1]['patches']} patches", loc="left")
     figure.tight_layout()
     figure.savefig(out / "learning_stream.png")
     plt.close(figure)
@@ -234,7 +249,7 @@ def main() -> None:
     (args.out / "report.json").write_text(json.dumps(result, indent=1))
     figures(result, args.out / "figures", {arm: spec["checkpoint"] for arm, spec in arms.items() if "checkpoint" in spec},
             {"shipped": "Skill that ships with Hermes"})
-    print(json.dumps({key: result[key] for key in ("held_out", "against_baseline", "infra_errors")}, indent=1))
+    print(json.dumps({key: result[key] for key in ("held_out", "against_baseline", "infra_errors", "stream_summary")}, indent=1))
 
 
 if __name__ == "__main__":
