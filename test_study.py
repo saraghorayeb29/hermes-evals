@@ -48,6 +48,15 @@ class OutcomeTests(unittest.TestCase):
         self.assertEqual(study.classify({"usage": {"failed": True}}, 0, {"status": "fail", "detail": ""})[0], "infra_error")
         self.assertEqual(study.classify(self.turn, 0, {"status": "infra_error", "detail": "x"})[0], "infra_error")
 
+    def test_a_run_whose_terminal_lacked_a_task_library_is_an_infrastructure_error(self):
+        with tempfile.TemporaryDirectory() as folder:
+            trace = Path(folder) / "trace.json"
+            trace.write_text(json.dumps([{"role": "tool", "content": "ModuleNotFoundError: No module named 'openpyxl'"}]))
+            self.assertEqual(study.missing_library(trace), "openpyxl")
+            trace.write_text(json.dumps([{"role": "tool", "content": "ok"}]))
+            self.assertIsNone(study.missing_library(trace))
+        self.assertEqual(study.classify(self.turn, 0, {"status": "pass", "detail": ""}, "openpyxl")[0], "infra_error")
+
     def test_schedule_holds_every_run_once_in_a_seeded_order(self):
         runs = study.schedule(["a", "b"], ["t1", "t2", "t3"], 2, 1)
         self.assertEqual(len(runs), 12)

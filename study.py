@@ -17,6 +17,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 import tasks
@@ -24,6 +25,7 @@ import tasks
 REPO = Path(__file__).resolve().parent
 USABLE = {"pass", "fail"}
 MAX_INFRA_ERRORS_IN_A_ROW = 5
+AGENT_LIBRARIES = ("openpyxl", "pandas")
 
 
 def paths(root: Path) -> dict:
@@ -72,20 +74,45 @@ def build_home(home: Path, config: dict, auth_from: Path, skills_from: Path | No
 def sandbox_argv(root: Path, home: Path, work: Path, command: list[str]) -> list[str]:
     """bubblewrap: the host is read-only, the user's home is empty, and only the run's own folders are writable."""
     user_home, p = Path.home(), paths(root)
-    agent_site = subprocess.check_output(["/usr/bin/python3", "-m", "site", "--user-site"], text=True).strip()
     return ["bwrap", "--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc", "--tmpfs", "/tmp",
             "--tmpfs", str(user_home),
             "--ro-bind", str(p["source"]), str(p["source"]), "--ro-bind", str(REPO), str(REPO),
             "--ro-bind", str(user_home / ".local/share/uv"), str(user_home / ".local/share/uv"),
-            "--ro-bind", str(p["agent_site"]), agent_site,
+            "--ro-bind", str(p["agent_site"]), str(p["agent_site"]),
             "--bind", str(home), str(user_home / ".hermes"), "--bind", str(work), str(user_home / "work"),
             "--chdir", str(user_home / "work"), "--unshare-pid", "--die-with-parent", "--clearenv",
             "--setenv", "HOME", str(user_home), "--setenv", "PATH", "/usr/bin:/bin",
             "--setenv", "HERMES_HOME", str(user_home / ".hermes"), *command]
 
 
-def classify(turn: dict | None, exit_code: int | None, grade: dict | None) -> tuple[str, str]:
-    """pass or fail when the agent ran and the grader ran; infra_error for every other case."""
+def check_agent_environment(root: Path) -> None:
+    """Stop unless the interpreter that the agent's terminal uses can import the task libraries inside the sandbox.
+
+    Hermes runs the agent's `python3` with its own interpreter. One .pth file in that environment adds the
+    folder that holds the task libraries; the Hermes checkout itself stays unchanged.
+    """
+    venv_site = next((paths(root)["source"] / ".venv" / "lib").glob("python3.*")) / "site-packages"
+    (venv_site / "agent-site.pth").write_text(f"{paths(root)['agent_site']}\n")
+    with tempfile.TemporaryDirectory(dir=root) as scratch:
+        home, work = Path(scratch) / "home", Path(scratch) / "work"
+        home.mkdir()
+        work.mkdir()
+        command = [str(paths(root)["source"] / ".venv/bin/python"), "-c", "import " + ", ".join(AGENT_LIBRARIES)]
+        result = subprocess.run(sandbox_argv(root, home, work, command), capture_output=True, text=True)
+    if result.returncode != 0:
+        raise SystemExit(f"the agent's interpreter cannot import {AGENT_LIBRARIES}: {result.stderr.strip()[-300:]}")
+
+
+def missing_library(trace: Path) -> str | None:
+    """The task library that the agent's terminal failed to import in this run, if any."""
+    text = trace.read_text(errors="replace") if trace.exists() else ""
+    return next((name for name in AGENT_LIBRARIES if f"No module named '{name}'" in text), None)
+
+
+def classify(turn: dict | None, exit_code: int | None, grade: dict | None, missing: str | None = None) -> tuple[str, str]:
+    """pass or fail when the agent ran in a sound environment and the grader ran; infra_error for every other case."""
+    if missing:
+        return "infra_error", f"the agent's terminal could not import {missing}"
     if exit_code is None:
         return "infra_error", "wall-clock timeout"
     if exit_code != 0 or turn is None:
@@ -116,7 +143,7 @@ def run_session(root: Path, config: dict, auth_from: Path, run_dir: Path, task: 
         exit_code = None
     turn = json.loads((work / "turn.json").read_text()) if (work / "turn.json").exists() else None
     grade = tasks.grade(p["data"], task, work / "output.xlsx", str(p["soffice"])) if exit_code == 0 and turn else None
-    status, detail = classify(turn, exit_code, grade)
+    status, detail = classify(turn, exit_code, grade, missing_library(work / "trace.json"))
     if keep_skills and (home / "skills").exists():
         shutil.copytree(home / "skills", run_dir / "skills_after", ignore=shutil.ignore_patterns(".locks", "*.lock"))
     if (home / "logs" / "agent.log").exists():
@@ -272,6 +299,7 @@ def main() -> None:
     split = json.loads((p["data"] / "split.json").read_text())
     by_id = {task["id"]: task for task in tasks.load_tasks(p["data"])}
     p["runs"].mkdir(parents=True, exist_ok=True)
+    check_agent_environment(args.root)
     (p["runs"] / "manifest.json").write_text(json.dumps({
         "config": config, "split": split,
         "study_commit": subprocess.run(["git", "-C", str(REPO), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()}, indent=1))
