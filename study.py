@@ -18,6 +18,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 import tasks
@@ -300,8 +301,9 @@ def main() -> None:
     by_id = {task["id"]: task for task in tasks.load_tasks(p["data"])}
     p["runs"].mkdir(parents=True, exist_ok=True)
     check_agent_environment(args.root)
-    (p["runs"] / "manifest.json").write_text(json.dumps({
-        "config": config, "split": split,
+    stamp = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
+    (p["runs"] / f"manifest-{args.command}-{stamp}.json").write_text(json.dumps({
+        "config": config, "split": split, "argv": sys.argv[1:],
         "study_commit": subprocess.run(["git", "-C", str(REPO), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()}, indent=1))
     {"learn": cmd_learn, "evaluate": cmd_evaluate}[args.command](args, config, split, by_id)
 

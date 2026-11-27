@@ -13,6 +13,7 @@
   "quota_guard": {"session": 85, "weekly": 40},
   "arms": {
     "no_skills": {"checkpoint": 0},
+    "learned_1": {"checkpoint": 1},
     "learned_10": {"checkpoint": 10},
     "learned_20": {"checkpoint": 20},
     "learned_30": {"checkpoint": 30},

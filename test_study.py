@@ -136,5 +136,20 @@ class StatisticsTests(unittest.TestCase):
         self.assertEqual((summary["task_tokens"], summary["review_tokens"]), (10, 14))
 
 
+    def test_same_tasks_pairs_improvement_against_the_first_skill(self):
+        rows = []
+        for task in ("a", "b", "c"):
+            for arm, passed in (("no_skills", False), ("learned_1", task == "a"), ("learned_30", task != "c")):
+                rows.append({"arm": arm, "task": task, "repeat": "rep1", "passed": passed, "tokens": 10,
+                             "tool_calls": 1, "loaded_skill": arm != "no_skills"})
+        stream = [{"task": "a", "passed": False}, {"task": "b", "passed": True}, {"task": "c", "passed": False}]
+        result = analysis.same_tasks(rows, stream, "no_skills")
+        pairs = {(d["arm"], d["baseline"]): round(d["difference"], 3) for d in result["differences"]}
+        self.assertEqual(pairs[("learned_30", "learned_1")], round(1 / 3, 3))
+        self.assertEqual(pairs[("learned_1", "no_skills")], round(1 / 3, 3))
+        fixed = {row["arm"]: row["pass_rate"] for row in result["failed_while_learning"]}
+        self.assertEqual((fixed["learned_30"], fixed["no_skills"]), (0.5, 0.0))
+
+
 if __name__ == "__main__":
     unittest.main()

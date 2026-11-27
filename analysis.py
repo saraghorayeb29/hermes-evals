@@ -135,6 +135,55 @@ def stream_summary(stream: list[dict]) -> dict:
             "review_tokens": sum(row["review_tokens"] for row in stream)}
 
 
+def failed_in_stream(stream: list[dict], rows: list[dict], arm: str) -> dict:
+    """Pass rate of one arm on the learning tasks that Hermes failed while it learned: did the review fix them?"""
+    failed = {row["task"] for row in stream if not row["passed"]}
+    means = task_means(rows, arm)
+    shared = sorted(failed & set(means))
+    return {"arm": arm, "tasks": len(shared), "pass_rate": mean([means[t] for t in shared]) if shared else None}
+
+
+def same_tasks(learn: list[dict], stream: list[dict], baseline: str) -> dict:
+    """The learning tasks, rerun fresh with frozen skills.
+
+    learned_1 against no_skills is the effect of writing a skill. learned_30 against learned_1 is the
+    effect of 29 rounds of self-improvement on that skill. Both are paired over the same tasks.
+    """
+    arms = sorted({row["arm"] for row in learn})
+    pairs = [(arm, baseline) for arm in arms if arm != baseline]
+    if {"learned_1", "learned_30"} <= set(arms):
+        pairs.append(("learned_30", "learned_1"))
+    return {"arms": [arm_summary(learn, arm) for arm in arms],
+            "differences": [paired_difference(learn, a, b) for a, b in pairs],
+            "tokens": [paired_difference(learn, a, b, "tokens") for a, b in pairs],
+            "repeat_noise": [repeat_agreement(learn, arm) for arm in arms],
+            "failed_while_learning": [failed_in_stream(stream, learn, arm) for arm in arms]}
+
+
+def stored_answers(skill: str, learn_tasks: list[dict], ev) -> list[dict]:
+    """Golden formulas or text answers of the learning tasks that appear word for word in a skill.
+
+    A hit means a pass on that task can be recall of its answer and not a better method.
+    """
+    import openpyxl
+    text = skill.replace(" ", "")
+    hits = []
+    for task in learn_tasks:
+        formulas = openpyxl.load_workbook(task["golden"])
+        values = openpyxl.load_workbook(task["golden"], data_only=True)
+        for part in task["answer_position"].split(","):
+            sheet, cells = part.split("!") if "!" in part else (formulas.sheetnames[0], part)
+            sheet = sheet.strip("'")
+            if sheet not in formulas:
+                continue
+            for name in ev.generate_cell_names(cells.strip("'")):
+                for kind, book in (("formula", formulas), ("value", values)):
+                    value = book[sheet][name].value
+                    if isinstance(value, str) and len(value) >= 8 and value.replace(" ", "") in text:
+                        hits.append({"task": task["id"], "cell": name, "kind": kind, "text": value[:80]})
+    return hits
+
+
 def report(runs: Path, baseline: str) -> dict:
     held_out = load_runs(runs / "evaluate-held_out")
     learn = load_runs(runs / "evaluate-learn") if (runs / "evaluate-learn").exists() else []
@@ -147,9 +196,11 @@ def report(runs: Path, baseline: str) -> dict:
               "stream": learning_stream(runs)}
     result["stream_summary"] = stream_summary(result["stream"])
     if learn:
+        held_out_arms = set(arms)
         result["learn"] = [arm_summary(learn, arm) for arm in sorted({row["arm"] for row in learn})]
         result["retention"] = [retention(held_out, learn, arm, baseline)
-                               for arm in sorted({row["arm"] for row in learn}) if arm != baseline]
+                               for arm in sorted({row["arm"] for row in learn} & held_out_arms) if arm != baseline]
+        result["same_tasks"] = same_tasks(learn, result["stream"], baseline)
     return result
 
 
@@ -218,6 +269,43 @@ def figures(result: dict, out: Path, arm_steps: dict[str, int], other_arms: dict
     figure.savefig(out / "paired_difference.png")
     plt.close(figure)
 
+    if "same_tasks" in result:
+        same = result["same_tasks"]
+        figure, (left, right) = new_axes(plt, height=3.2, columns=2)
+        order = [arm for arm in ("no_skills", "learned_1", "learned_30") if arm in {r["arm"] for r in same["arms"]}]
+        labels = {"no_skills": "No skill", "learned_1": "Skill after\ntask 1", "learned_30": "Skill after\ntask 30"}
+        rows_by_arm = {row["arm"]: row for row in same["arms"]}
+        values = [100 * rows_by_arm[a]["pass_rate"] for a in order]
+        left.bar(range(len(order)), values, color=[GREY, BLUE, BLUE][:len(order)], width=0.6)
+        left.errorbar(range(len(order)), values,
+                      yerr=[[v - 100 * rows_by_arm[a]["low"] for a, v in zip(order, values)],
+                            [100 * rows_by_arm[a]["high"] - v for a, v in zip(order, values)]],
+                      fmt="none", color=INK, capsize=3)
+        for x, v in enumerate(values):
+            left.text(x, 4, f"{v:.1f}%", ha="center", color="white", fontsize=9)
+        left.set_xticks(range(len(order)))
+        left.set_xticklabels([labels[a] for a in order])
+        left.set_ylim(0, 100)
+        left.set_ylabel("Pass rate on the learning tasks (%)")
+        left.set_title("Fresh runs on the 30 tasks Hermes learned from", loc="left")
+        names = {("learned_1", "no_skills"): "Writing a skill\n(task 1 vs none)",
+                 ("learned_30", "learned_1"): "29 rounds of\nself-improvement\n(task 30 vs task 1)",
+                 ("learned_30", "no_skills"): "Both\n(task 30 vs none)"}
+        diffs = [d for d in same["differences"] if (d["arm"], d["baseline"]) in names]
+        right.errorbar([100 * d["difference"] for d in diffs], range(len(diffs)),
+                       xerr=[[100 * (d["difference"] - d["low"]) for d in diffs],
+                             [100 * (d["high"] - d["difference"]) for d in diffs]], fmt="o", color=BLUE, capsize=3)
+        right.axvline(0, color=INK, linewidth=0.8)
+        right.set_yticks(range(len(diffs)))
+        right.set_yticklabels([names[(d["arm"], d["baseline"])] for d in diffs], fontsize=8)
+        right.grid(axis="y", visible=False)
+        right.grid(axis="x", color=GRID, linewidth=0.8)
+        right.set_xlabel("Difference in pass rate (points, 95% interval)")
+        right.set_title("Paired over the same 30 tasks", loc="left")
+        figure.tight_layout()
+        figure.savefig(out / "same_tasks.png")
+        plt.close(figure)
+
     stream = result["stream"]
     figure, (left, right) = new_axes(plt, height=3.2, columns=2)
     left.bar([row["step"] for row in stream], [row["task_tokens"] / 1000 for row in stream], color=BLUE, label="Task")
@@ -242,14 +330,26 @@ def main() -> None:
     parser.add_argument("runs", type=Path)
     parser.add_argument("--config", type=Path, default=Path(__file__).resolve().parent / "study.json")
     parser.add_argument("--out", type=Path, default=Path("results"))
+    parser.add_argument("--data", type=Path, help="Task data folder; adds the stored-answer check of each checkpoint")
     args = parser.parse_args()
     arms = json.loads(args.config.read_text())["arms"]
     result = report(args.runs, baseline="no_skills")
+    if args.data:
+        import tasks
+        split = json.loads((args.data / "split.json").read_text())
+        by_id = {task["id"]: task for task in tasks.load_tasks(args.data)}
+        ev = tasks.upstream_module(args.data, "evaluation/evaluation.py")
+        result["stored_answers"] = {
+            arm: stored_answers("".join(p.read_text() for p in (args.runs / "learn" / f"{spec['checkpoint']:02d}" / "skills_after").rglob("SKILL.md")
+                                        if "hermes-agent" not in p.parts),
+                                [by_id[t] for t in split["learn"]], ev)
+            for arm, spec in arms.items() if spec.get("checkpoint")}
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "report.json").write_text(json.dumps(result, indent=1))
     figures(result, args.out / "figures", {arm: spec["checkpoint"] for arm, spec in arms.items() if "checkpoint" in spec},
             {"shipped": "Skill that ships with Hermes"})
-    print(json.dumps({key: result[key] for key in ("held_out", "against_baseline", "infra_errors", "stream_summary")}, indent=1))
+    print(json.dumps({key: result[key] for key in ("held_out", "against_baseline", "infra_errors", "stream_summary",
+                                                   "same_tasks", "stored_answers") if key in result}, indent=1))
 
 
 if __name__ == "__main__":
