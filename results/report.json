@@ -1,0 +1,695 @@
+{
+ "held_out": [
+  {
+   "arm": "learned_10",
+   "tasks": 40,
+   "runs": 80,
+   "pass_rate": 0.6625,
+   "low": 0.525,
+   "high": 0.7875,
+   "tokens_per_run": 32774.3,
+   "runs_that_loaded_a_skill": 80
+  },
+  {
+   "arm": "learned_20",
+   "tasks": 40,
+   "runs": 80,
+   "pass_rate": 0.6,
+   "low": 0.475,
+   "high": 0.725,
+   "tokens_per_run": 36120.075,
+   "runs_that_loaded_a_skill": 80
+  },
+  {
+   "arm": "learned_30",
+   "tasks": 40,
+   "runs": 80,
+   "pass_rate": 0.6875,
+   "low": 0.55,
+   "high": 0.8125,
+   "tokens_per_run": 39468.125,
+   "runs_that_loaded_a_skill": 80
+  },
+  {
+   "arm": "no_skills",
+   "tasks": 40,
+   "runs": 80,
+   "pass_rate": 0.625,
+   "low": 0.4875,
+   "high": 0.75,
+   "tokens_per_run": 24143.7375,
+   "runs_that_loaded_a_skill": 0
+  },
+  {
+   "arm": "shipped",
+   "tasks": 40,
+   "runs": 80,
+   "pass_rate": 0.625,
+   "low": 0.4875,
+   "high": 0.75,
+   "tokens_per_run": 58799.5875,
+   "runs_that_loaded_a_skill": 77
+  }
+ ],
+ "infra_errors": {},
+ "against_baseline": [
+  {
+   "arm": "learned_10",
+   "baseline": "no_skills",
+   "tasks": 40,
+   "difference": 0.0375,
+   "low": -0.05,
+   "high": 0.125,
+   "better": 6,
+   "worse": 4
+  },
+  {
+   "arm": "learned_20",
+   "baseline": "no_skills",
+   "tasks": 40,
+   "difference": -0.025,
+   "low": -0.1125,
+   "high": 0.0625,
+   "better": 6,
+   "worse": 8
+  },
+  {
+   "arm": "learned_30",
+   "baseline": "no_skills",
+   "tasks": 40,
+   "difference": 0.0625,
+   "low": -0.0125,
+   "high": 0.1375,
+   "better": 8,
+   "worse": 3
+  },
+  {
+   "arm": "shipped",
+   "baseline": "no_skills",
+   "tasks": 40,
+   "difference": 0.0,
+   "low": -0.1,
+   "high": 0.1,
+   "better": 7,
+   "worse": 8
+  }
+ ],
+ "tokens_against_baseline": [
+  {
+   "arm": "learned_10",
+   "baseline": "no_skills",
+   "tasks": 40,
+   "difference": 8630.5625,
+   "low": 4759.475,
+   "high": 11838.7875,
+   "better": 36,
+   "worse": 4
+  },
+  {
+   "arm": "learned_20",
+   "baseline": "no_skills",
+   "tasks": 40,
+   "difference": 11976.3375,
+   "low": 8277.9625,
+   "high": 14889.025,
+   "better": 39,
+   "worse": 1
+  },
+  {
+   "arm": "learned_30",
+   "baseline": "no_skills",
+   "tasks": 40,
+   "difference": 15324.3875,
+   "low": 12096.8125,
+   "high": 17754.675,
+   "better": 39,
+   "worse": 1
+  },
+  {
+   "arm": "shipped",
+   "baseline": "no_skills",
+   "tasks": 40,
+   "difference": 34655.85,
+   "low": 30210.8,
+   "high": 38558.875,
+   "better": 39,
+   "worse": 1
+  }
+ ],
+ "repeat_noise": [
+  {
+   "arm": "learned_10",
+   "tasks_with_two_repeats": 40,
+   "tasks_where_repeats_disagree": 5
+  },
+  {
+   "arm": "learned_20",
+   "tasks_with_two_repeats": 40,
+   "tasks_where_repeats_disagree": 12
+  },
+  {
+   "arm": "learned_30",
+   "tasks_with_two_repeats": 40,
+   "tasks_where_repeats_disagree": 7
+  },
+  {
+   "arm": "no_skills",
+   "tasks_with_two_repeats": 40,
+   "tasks_where_repeats_disagree": 8
+  },
+  {
+   "arm": "shipped",
+   "tasks_with_two_repeats": 40,
+   "tasks_where_repeats_disagree": 8
+  }
+ ],
+ "stream": [
+  {
+   "step": 1,
+   "task": "57590",
+   "passed": true,
+   "task_tokens": 22674,
+   "review_tokens": 66909,
+   "review_result": "skill",
+   "skills": [
+    "spreadsheet-manipulation"
+   ],
+   "skill_bytes": 1224,
+   "patches": 0,
+   "in_task_skill_calls": []
+  },
+  {
+   "step": 2,
+   "task": "44913",
+   "passed": false,
+   "task_tokens": 24069,
+   "review_tokens": 28076,
+   "review_result": "skill",
+   "skills": [
+    "spreadsheet-manipulation"
+   ],
+   "skill_bytes": 1633,
+   "patches": 1,
+   "in_task_skill_calls": [
+    "skill_view"
+   ]
+  },
+  {
+   "step": 3,
+   "task": "51249",
+   "passed": true,
+   "task_tokens": 24010,
+   "review_tokens": 27302,
+   "review_result": "skill",
+   "skills": [
+    "spreadsheet-manipulation"
+   ],
+   "skill_bytes": 1972,
+   "patches": 2,
+   "in_task_skill_calls": [
+    "skill_view"
+   ]
+  },
+  {
+   "step": 4,
+   "task": "32789",
+   "passed": true,
+   "task_tokens": 66503,
+   "review_tokens": 45130,
+   "review_result": "skill",
+   "skills": [
+    "spreadsheet-manipulation"
+   ],
+   "skill_bytes": 2648,
+   "patches": 3,
+   "in_task_skill_calls": [
+    "skill_view"
+   ]
+  },
+  {
+   "step": 5,
+   "task": "57612",
+   "passed": true,
+   "task_tokens": 24694,
+   "review_tokens": 28331,
+   "review_result": "skill",
+   "skills": [
+    "spreadsheet-manipulation"
+   ],
+   "skill_bytes": 3082,
+   "patches": 4,
+   "in_task_skill_calls": [
+    "skill_view"
+   ]
+  },
+  {
+   "step": 6,
+   "task": "142-19",
+   "passed": true,
+   "task_tokens": 27232,
+   "review_tokens": 33051,
+   "review_result": "skill",
+   "skills": [
+    "spreadsheet-manipulation"
+   ],
+   "skill_bytes": 3503,
+   "patches": 5,
+   "in_task_skill_calls": [
+    "skill_view"
+   ]
+  },
+  {
+   "step": 7,
+   "task": "367-23",
+   "passed": true,
+   "task_tokens": 25080,
+   "review_tokens": 28756,
+   "review_result": "skill",
+   "skills": [
+    "spreadsheet-manipulation"
+   ],
+   "skill_bytes": 4099,
+   "patches": 7,
+   "in_task_skill_calls": [
+    "skill_view"
+   ]
+  },
+  {
+   "step": 8,
+   "task": "297-42",
+   "passed": true,
+   "task_tokens": 27376,
+   "review_tokens": 32586,
+   "review_result": "skill",
+   "skills": [
+    "spreadsheet-manipulation"
+   ],
+   "skill_bytes": 4591,
+   "patches": 8,
+   "in_task_skill_calls": [
+    "skill_view"
+   ]
+  },
+  {
+   "step": 9,
+   "task": "1818",
+   "passed": false,
+   "task_tokens": 35754,
+   "review_tokens": 35653,
+   "review_result": "skill",
+   "skills": [
+    "spreadsheet-manipulation"
+   ],
+   "skill_bytes": 5246,
+   "patches": 9,
+   "in_task_skill_calls": [
+    "skill_view"
+   ]
+  },
+  {
+   "step": 10,
+   "task": "48080",
+   "passed": true,
+   "task_tokens": 32036,
+   "review_tokens": 29853,
+   "review_result": "skill",
+   "skills": [
+    "spreadsheet-manipulation"
+   ],
+   "skill_bytes": 5575,
+   "patches": 10,
+   "in_task_skill_calls": [
+    "skill_view"
+   ]
+  },
+  {
+   "step": 11,
+   "task": "50916",
+   "passed": true,
+   "task_tokens": 28848,
+   "review_tokens": 34728,
+   "review_result": "skill",
+   "skills": [
+    "spreadsheet-manipulation"
+   ],
+   "skill_bytes": 5798,
+   "patches": 11,
+   "in_task_skill_calls": [
+    "skill_view"
+   ]
+  },
+  {
+   "step": 12,
+   "task": "56915",
+   "passed": false,
+   "task_tokens": 41230,
+   "review_tokens": 39827,
+   "review_result": "skill",
+   "skills": [
+    "spreadsheet-manipulation"
+   ],
+   "skill_bytes": 6252,
+   "patches": 12,
+   "in_task_skill_calls": [
+    "skill_view"
+   ]
+  },
+  {
+   "step": 13,
+   "task": "55468",
+   "passed": false,
+   "task_tokens": 38046,
+   "review_tokens": 36722,
+   "review_result": "skill",
+   "skills": [
+    "spreadsheet-manipulation"
+   ],
+   "skill_bytes": 6766,
+   "patches": 13,
+   "in_task_skill_calls": [
+    "skill_view"
+   ]
+  },
+  {
+   "step": 14,
+   "task": "50683",
+   "passed": false,
+   "task_tokens": 26848,
+   "review_tokens": 32118,
+   "review_result": "skill",
+   "skills": [
+    "spreadsheet-manipulation"
+   ],
+   "skill_bytes": 7435,
+   "patches": 14,
+   "in_task_skill_calls": [
+    "skill_view"
+   ]
+  },
+  {
+   "step": 15,
+   "task": "56599",
+   "passed": true,
+   "task_tokens": 37148,
+   "review_tokens": 36908,
+   "review_result": "skill",
+   "skills": [
+    "spreadsheet-manipulation"
+   ],
+   "skill_bytes": 8051,
+   "patches": 15,
+   "in_task_skill_calls": [
+    "skill_view"
+   ]
+  },
+  {
+   "step": 16,
+   "task": "8942",
+   "passed": true,
+   "task_tokens": 37857,
+   "review_tokens": 36873,
+   "review_result": "skill",
+   "skills": [
+    "spreadsheet-manipulation"
+   ],
+   "skill_bytes": 8448,
+   "patches": 16,
+   "in_task_skill_calls": [
+    "skill_view"
+   ]
+  },
+  {
+   "step": 17,
+   "task": "53167",
+   "passed": true,
+   "task_tokens": 28429,
+   "review_tokens": 35529,
+   "review_result": "skill",
+   "skills": [
+    "spreadsheet-manipulation"
+   ],
+   "skill_bytes": 8895,
+   "patches": 17,
+   "in_task_skill_calls": [
+    "skill_view"
+   ]
+  },
+  {
+   "step": 18,
+   "task": "230-16",
+   "passed": false,
+   "task_tokens": 36942,
+   "review_tokens": 36971,
+   "review_result": "skill",
+   "skills": [
+    "spreadsheet-manipulation"
+   ],
+   "skill_bytes": 9221,
+   "patches": 18,
+   "in_task_skill_calls": [
+    "skill_view"
+   ]
+  },
+  {
+   "step": 19,
+   "task": "12864",
+   "passed": true,
+   "task_tokens": 28323,
+   "review_tokens": 35159,
+   "review_result": "skill",
+   "skills": [
+    "spreadsheet-manipulation"
+   ],
+   "skill_bytes": 9577,
+   "patches": 19,
+   "in_task_skill_calls": [
+    "skill_view"
+   ]
+  },
+  {
+   "step": 20,
+   "task": "50811",
+   "passed": true,
+   "task_tokens": 30367,
+   "review_tokens": 37791,
+   "review_result": "skill",
+   "skills": [
+    "spreadsheet-manipulation"
+   ],
+   "skill_bytes": 10219,
+   "patches": 20,
+   "in_task_skill_calls": [
+    "skill_view"
+   ]
+  },
+  {
+   "step": 21,
+   "task": "58484",
+   "passed": true,
+   "task_tokens": 41257,
+   "review_tokens": 41044,
+   "review_result": "skill",
+   "skills": [
+    "spreadsheet-manipulation"
+   ],
+   "skill_bytes": 10823,
+   "patches": 21,
+   "in_task_skill_calls": [
+    "skill_view"
+   ]
+  },
+  {
+   "step": 22,
+   "task": "1563",
+   "passed": true,
+   "task_tokens": 34229,
+   "review_tokens": 35602,
+   "review_result": "skill",
+   "skills": [
+    "spreadsheet-manipulation"
+   ],
+   "skill_bytes": 11222,
+   "patches": 22,
+   "in_task_skill_calls": [
+    "skills_list",
+    "skill_view"
+   ]
+  },
+  {
+   "step": 23,
+   "task": "56427",
+   "passed": true,
+   "task_tokens": 106389,
+   "review_tokens": 52018,
+   "review_result": "skill",
+   "skills": [
+    "spreadsheet-manipulation"
+   ],
+   "skill_bytes": 11794,
+   "patches": 24,
+   "in_task_skill_calls": [
+    "skill_view"
+   ]
+  },
+  {
+   "step": 24,
+   "task": "560-12",
+   "passed": true,
+   "task_tokens": 38655,
+   "review_tokens": 38376,
+   "review_result": "skill",
+   "skills": [
+    "spreadsheet-manipulation"
+   ],
+   "skill_bytes": 12248,
+   "patches": 26,
+   "in_task_skill_calls": [
+    "skill_view"
+   ]
+  },
+  {
+   "step": 25,
+   "task": "433-47",
+   "passed": false,
+   "task_tokens": 61970,
+   "review_tokens": 43317,
+   "review_result": "skill",
+   "skills": [
+    "spreadsheet-manipulation"
+   ],
+   "skill_bytes": 13071,
+   "patches": 27,
+   "in_task_skill_calls": [
+    "skill_view"
+   ]
+  },
+  {
+   "step": 26,
+   "task": "82-38",
+   "passed": true,
+   "task_tokens": 35054,
+   "review_tokens": 45433,
+   "review_result": "skill",
+   "skills": [
+    "spreadsheet-manipulation"
+   ],
+   "skill_bytes": 13731,
+   "patches": 28,
+   "in_task_skill_calls": [
+    "skill_view"
+   ]
+  },
+  {
+   "step": 27,
+   "task": "170-13",
+   "passed": true,
+   "task_tokens": 53137,
+   "review_tokens": 49917,
+   "review_result": "skill",
+   "skills": [
+    "spreadsheet-manipulation"
+   ],
+   "skill_bytes": 14218,
+   "patches": 29,
+   "in_task_skill_calls": [
+    "skills_list",
+    "skill_view"
+   ]
+  },
+  {
+   "step": 28,
+   "task": "45063",
+   "passed": true,
+   "task_tokens": 30513,
+   "review_tokens": 38572,
+   "review_result": "skill",
+   "skills": [
+    "spreadsheet-manipulation"
+   ],
+   "skill_bytes": 14695,
+   "patches": 30,
+   "in_task_skill_calls": [
+    "skill_view"
+   ]
+  },
+  {
+   "step": 29,
+   "task": "37456",
+   "passed": true,
+   "task_tokens": 57448,
+   "review_tokens": 48256,
+   "review_result": "skill",
+   "skills": [
+    "spreadsheet-manipulation"
+   ],
+   "skill_bytes": 15434,
+   "patches": 31,
+   "in_task_skill_calls": [
+    "skill_view"
+   ]
+  },
+  {
+   "step": 30,
+   "task": "177-6",
+   "passed": true,
+   "task_tokens": 77814,
+   "review_tokens": 56089,
+   "review_result": "skill",
+   "skills": [
+    "spreadsheet-manipulation"
+   ],
+   "skill_bytes": 16292,
+   "patches": 32,
+   "in_task_skill_calls": [
+    "skill_view"
+   ]
+  }
+ ],
+ "stream_summary": {
+  "tasks": 30,
+  "passed": 23,
+  "passed_first_half": 10,
+  "passed_second_half": 13,
+  "reviews_that_wrote_a_skill": 30,
+  "tasks_where_the_agent_loaded_a_skill": 29,
+  "tasks_where_the_agent_edited_a_skill": 0,
+  "skills_at_the_end": [
+   "spreadsheet-manipulation"
+  ],
+  "patches_at_the_end": 32,
+  "skill_bytes_first": 1224,
+  "skill_bytes_last": 16292,
+  "task_tokens": 1179932,
+  "review_tokens": 1166897
+ },
+ "learn": [
+  {
+   "arm": "learned_30",
+   "tasks": 30,
+   "runs": 30,
+   "pass_rate": 0.7,
+   "low": 0.5333333333333333,
+   "high": 0.8666666666666667,
+   "tokens_per_run": 40461.1,
+   "runs_that_loaded_a_skill": 30
+  },
+  {
+   "arm": "no_skills",
+   "tasks": 30,
+   "runs": 30,
+   "pass_rate": 0.7333333333333333,
+   "low": 0.5666666666666667,
+   "high": 0.8666666666666667,
+   "tokens_per_run": 27192.133333333335,
+   "runs_that_loaded_a_skill": 0
+  }
+ ],
+ "retention": [
+  {
+   "arm": "learned_30",
+   "gain_learn": -0.03333333333333333,
+   "gain_held_out": 0.0625,
+   "retention": 0.09583333333333333
+  }
+ ]
+}
