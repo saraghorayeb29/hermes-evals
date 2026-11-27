@@ -113,7 +113,7 @@ The grey line is the learning tasks: the no-skill arm at 0 and the last checkpoi
 1. **A pass-rate gain is not established.** Every interval includes zero. The curve goes up, down and up, so it shows no trend with experience. The last checkpoint has the largest difference, +6.2 points, with a lower bound of -1.2.
 2. **Repeat noise is as large as the differences.** In the no-skill arm, the two repeats disagree on 8 of 40 tasks. The other arms disagree on 5 to 12. The "better" and "worse" counts in the table are of that size.
 3. **The token cost is established, and it grows.** The Hermes skill adds 8,631 tokens per run after 10 tasks (95% interval 4,759 to 11,839), 11,976 after 20 (8,278 to 14,889) and 15,324 after 30 (12,097 to 17,755). The last checkpoint costs 63% more than the no-skill arm. The agent loaded the skill in all 240 runs, and it made 3.6 to 3.8 tool calls per run against 2.8.
-4. **The review appends.** It kept one skill and patched it 32 times. The file grew from 1.2 kB after the first task to 5.6 kB, 10.2 kB and 16.3 kB at the three checkpoints. It has 26 lines at the end, and most lines hold the lesson of one learning task. `results/skills/` holds the three checkpoints.
+4. **The review appends.** It kept one skill and patched it 32 times. The file grew from 1.2 kB after the first task to 5.6 kB, 10.2 kB and 16.3 kB at the three checkpoints. It has 26 lines at the end, and most lines are a rule for one kind of task. `results/skills/` holds the three checkpoints.
 5. **Learning costs as much as the work.** The 30 learning tasks used 1,179,932 tokens. The 30 reviews that followed used 1,166,897 tokens, in 94 model calls against 149 for the tasks.
 6. **The skill does not help on the tasks it came from.** On the 30 learning tasks, the no-skill arm passes 73.3% and the last checkpoint passes 70.0% (1 repeat). The gain is -3.3 points there and +6.2 points on held-out tasks. So the skill shows no sign of memorised answers, and also no sign that it fixed the tasks it saw.
 7. **The shipped skill costs the most and changes nothing.** It adds 34,656 tokens per run (30,211 to 38,559), and its pass rate equals the no-skill arm.
@@ -124,7 +124,7 @@ The grey line is the learning tasks: the no-skill arm at 0 and the last checkpoi
 
 For this model and task family, a self-written skill is a certain cost and an uncertain benefit. The cost grows with each task, because the review adds a lesson and removes nothing. A consolidation step that keeps the skill short is the first change to test. The design here can test it: freeze the folder before and after consolidation and compare both on the same held-out tasks.
 
-A result of +6.2 points needs more tasks before it is a finding. With this repeat noise, about 150 held-out tasks give an interval half as wide.
+A result of +6.2 points needs more tasks before it is a finding. With this repeat noise, 160 held-out tasks give an interval about half as wide.
 
 ### A discarded run
 
