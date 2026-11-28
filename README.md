@@ -2,31 +2,43 @@
 
 Does Hermes Agent get better at a kind of task after it has done that kind of task?
 
-Hermes writes skills from its own work. After a turn, a background review reads the conversation and creates or corrects a skill. This repository measures the effect of those skills on tasks that the agent has not seen, with the skills frozen.
+Hermes writes skills from its own work. After a turn, a background review reads the conversation and creates a skill or patches an existing one. This repository tests two claims about that review:
 
-## The question and the design
+1. **Self-improvement:** a skill that the review has patched many times beats the same skill as first written.
+2. **Transfer:** a self-written skill helps on tasks that Hermes has not seen.
+
+## The design
 
 The treatment is the content of the skill folder that a fresh Hermes starts with. The model, the Hermes commit, the tools, the prompt and the tasks stay fixed.
 
-1. **Learn.** One Hermes starts with an empty skill folder and solves 30 learning tasks in a fixed order. The skill review is on. Each task starts from the skill folder that the previous task left. The folder is copied after each task.
-2. **Freeze.** The copies after 0, 10, 20 and 30 tasks are the checkpoints. Checkpoint 0 is the empty folder.
-3. **Test.** For each checkpoint, a fresh Hermes loads the copy and solves the same 40 held-out tasks. The review is off and each run gets its own copy, so no run can change the skills that another run reads.
-4. **Compare.** Each task is scored by the benchmark authors' grader. Every comparison is paired on the task.
+1. **Learn.** One Hermes starts with an empty skill folder and solves 30 learning tasks in a fixed order, with the skill review on. Each task starts from the skill folder that the previous task left. The folder is copied after each task.
+2. **Freeze.** The copies are the checkpoints. The copy after task 1 is the skill as first written. The copies after tasks 10, 20 and 30 hold the skill after more rounds of review.
+3. **Test.** A fresh Hermes loads one frozen copy, with the review off, and solves a task. Each run gets its own copy, so no run can change the skills that another run reads.
+4. **Score.** The benchmark authors' grader scores each run. Every comparison is paired on the task.
 
-Two more arms run on the same held-out tasks:
+There are two tests.
 
-- **Shipped skill.** The `microsoft-office` skill from the pinned Hermes checkout, unchanged. It separates "a skill that Hermes wrote" from "any spreadsheet skill".
-- **Learning tasks.** The no-skill arm and the last checkpoint also run on the 30 learning tasks. The gain there against the gain on held-out tasks is the retention.
+| Test | Tasks | Arms | Repeats | Question |
+|---|---|---|---|---|
+| Same-task | The 30 learning tasks, run again fresh | No skill, skill after task 1, skill after task 30 | 3 | Did the review make the skill better on the work it learned from? |
+| Held-out | 40 tasks that Hermes never saw | No skill, skill after tasks 10, 20 and 30, shipped skill | 2 | Does a self-written skill help on new work? |
+
+The same-task test is the direct test of the review. Task 30 against task 1 holds the authorship constant: both skills are Hermes-written, and they differ only by 29 rounds of review. The held-out test needs the same-task test to succeed first, because a patch that does not help on its own task is unlikely to help on another one.
+
+The **shipped skill** is the `microsoft-office` skill from the pinned Hermes checkout, unchanged. It separates "a skill that Hermes wrote" from "any spreadsheet skill".
+
+**Stored answers.** A skill can pass a learning task by holding its answer. `analysis.py --data` searches each checkpoint for the golden formulas and text values of the 30 learning tasks.
 
 ## What is measured
 
 | Quantity | Definition |
 |---|---|
-| Held-out pass rate | Mean over tasks of the task's pass rate over its repeats |
-| Paired difference | Arm minus no-skill arm on the same tasks, with a 95% bootstrap interval that resamples tasks |
+| Pass rate | Mean over tasks of the task's pass rate over its repeats |
+| Paired difference | One arm minus another on the same tasks, with a 95% bootstrap interval that resamples tasks |
+| Fix rate | Pass rate of an arm on the learning tasks that Hermes failed while it learned |
 | Retention | Gain on held-out tasks minus gain on learning tasks, both against the no-skill arm (Piao et al.) |
 | Cost of learning | Tokens of each learning task, and tokens of the review that followed it |
-| Cost of use | Tokens per held-out run, paired against the no-skill arm |
+| Cost of use | Tokens per run, paired against the no-skill arm |
 | Repeat noise | Share of tasks where two repeats of one arm disagree |
 
 The paired difference is a total effect: what changes when this skill folder is installed. It is not the effect of loading a skill in a run. The report also counts the runs in which the agent called `skill_view`, as a description and not as a causal contrast (Zhang, section 3.5).
@@ -73,8 +85,8 @@ python study.py controls
 python study.py split
 python study.py learn
 python study.py evaluate --tasks held_out --repeats 2
-python study.py evaluate --tasks learn --arms no_skills learned_30 --repeats 1
-python analysis.py ~/hermes-evals-study/runs --out results
+python study.py evaluate --tasks learn --arms no_skills learned_1 learned_30 --repeats 3
+python analysis.py ~/hermes-evals-study/runs --data ~/hermes-evals-study/data --out results
 python -m unittest test_study
 ```
 
@@ -90,15 +102,38 @@ python -m unittest test_study
 
 ## Results
 
-One learning run and one evaluation, on `gpt-6-luna` with Hermes at `b1db37d`. The study code was at `6a85b9f`. All 490 sessions ended as a pass or a fail: no infrastructure error, and no run where the agent's terminal lacked a task library. `results/report.json` holds every number below.
+One learning run, on `gpt-6-luna` with Hermes at `b1db37d`. The held-out test ran at study commit `6a85b9f` and the same-task test at `6c877a1`; the two commits differ in the analysis and the arm list, not in how a run is executed. All 670 sessions ended as a pass or a fail: no infrastructure error, and no run where the agent's terminal lacked a task library. `results/report.json` holds every number below.
+
+### 1. Self-improvement: the review did not make the skill better
+
+![Same-task test](results/figures/same_tasks.png)
+
+| Arm, on the 30 learning tasks | Pass rate (95% interval) | Tokens per run |
+|---|---|---|
+| No skill | 74.4% (60.0 to 87.8) | 25,160 |
+| Skill after task 1 (1.2 kB, never patched) | 71.1% (56.7 to 84.4) | 30,973 |
+| Skill after task 30 (16.3 kB, 32 patches) | 74.4% (61.1 to 86.7) | 40,475 |
+
+30 tasks, 3 repeats per task and arm.
+
+| Comparison | Difference in points (95% interval) | Tasks better, worse | Extra tokens per run (95% interval) |
+|---|---|---|---|
+| 29 rounds of review: task 30 against task 1 | +3.3 (-2.2 to +10.0) | 4, 2 | 9,502 (7,665 to 11,536) |
+| Writing a skill: task 1 against no skill | -3.3 (-11.1 to +4.4) | 3, 4 | 5,813 (3,950 to 7,557) |
+| Both: task 30 against no skill | 0.0 (-6.7 to +7.8) | 3, 4 | 15,314 (12,792 to 17,583) |
+
+- **No gain from the review is established.** After 29 rounds of review, the skill passes 3.3 points more than the skill as first written, and the interval includes zero. It passes exactly as often as no skill.
+- **The review did not fix its own failures.** Hermes failed 7 learning tasks while it learned. On those 7, the final skill passes 19% of runs, the first skill 14% and no skill 24%. The review saw each failure, and the patched skill still does not pass these tasks.
+- **The cost of the review is established.** Each round of review made the skill longer, and the 29 rounds add 9,500 tokens to every later run.
+- **The skill holds no stored answers.** The search found no golden formula and no golden value of a learning task in any checkpoint. Its one hit is the header word `residuals` in the final skill, which is a column label and not an answer.
+
+### 2. Transfer: no gain on unseen tasks is established
 
 ![Held-out pass rate against experience](results/figures/held_out_curve.png)
 
-The grey line is the learning tasks: the no-skill arm at 0 and the last checkpoint at 30.
-
-| Skill folder | Held-out pass rate (95% interval) | Difference from no skills (95% interval) | Tasks better, worse | Tokens per run |
+| Skill folder | Held-out pass rate (95% interval) | Difference from no skill (95% interval) | Tasks better, worse | Tokens per run |
 |---|---|---|---|---|
-| No skills | 62.5% (48.8 to 75.0) | | | 24,144 |
+| No skill | 62.5% (48.8 to 75.0) | | | 24,144 |
 | Hermes skill after 10 tasks | 66.2% (52.5 to 78.8) | +3.8 (-5.0 to +12.5) | 6, 4 | 32,774 |
 | Hermes skill after 20 tasks | 60.0% (47.5 to 72.5) | -2.5 (-11.2 to +6.2) | 6, 8 | 36,120 |
 | Hermes skill after 30 tasks | 68.8% (55.0 to 81.2) | +6.2 (-1.2 to +13.8) | 8, 3 | 39,468 |
@@ -108,23 +143,25 @@ The grey line is the learning tasks: the no-skill arm at 0 and the last checkpoi
 
 ![Paired difference from the no-skill arm](results/figures/paired_difference.png)
 
-### What the run establishes
+- **Every interval includes zero.** The curve goes up, down and up, so it shows no trend with experience.
+- **Repeat noise is as large as the differences.** In the no-skill arm, two repeats disagree on 8 of 40 tasks. The "better" and "worse" counts are of that size.
+- **The shipped skill costs the most and changes nothing.** It adds 34,656 tokens per run (30,211 to 38,559), and its pass rate equals the no-skill arm.
 
-1. **A pass-rate gain is not established.** Every interval includes zero. The curve goes up, down and up, so it shows no trend with experience. The last checkpoint has the largest difference, +6.2 points, with a lower bound of -1.2.
-2. **Repeat noise is as large as the differences.** In the no-skill arm, the two repeats disagree on 8 of 40 tasks. The other arms disagree on 5 to 12. The "better" and "worse" counts in the table are of that size.
-3. **The token cost is established, and it grows.** The Hermes skill adds 8,631 tokens per run after 10 tasks (95% interval 4,759 to 11,839), 11,976 after 20 (8,278 to 14,889) and 15,324 after 30 (12,097 to 17,755). The last checkpoint costs 63% more than the no-skill arm. The agent loaded the skill in all 240 runs, and it made 3.6 to 3.8 tool calls per run against 2.8.
-4. **The review appends.** It kept one skill and patched it 32 times. The file grew from 1.2 kB after the first task to 5.6 kB, 10.2 kB and 16.3 kB at the three checkpoints. It has 26 lines at the end, and most lines are a rule for one kind of task. `results/skills/` holds the three checkpoints.
-5. **Learning costs as much as the work.** The 30 learning tasks used 1,179,932 tokens. The 30 reviews that followed used 1,166,897 tokens, in 94 model calls against 149 for the tasks.
-6. **The skill does not help on the tasks it came from.** On the 30 learning tasks, the no-skill arm passes 73.3% and the last checkpoint passes 70.0% (1 repeat). The gain is -3.3 points there and +6.2 points on held-out tasks. So the skill shows no sign of memorised answers, and also no sign that it fixed the tasks it saw.
-7. **The shipped skill costs the most and changes nothing.** It adds 34,656 tokens per run (30,211 to 38,559), and its pass rate equals the no-skill arm.
+### 3. What the review did
 
 ![Learning stream](results/figures/learning_stream.png)
 
+- **It appends.** It kept one skill and patched it 32 times. The file grew from 1.2 kB after task 1 to 5.6 kB, 10.2 kB and 16.3 kB after tasks 10, 20 and 30. Most of its 26 lines are a rule for one kind of task. `results/skills/` holds the three checkpoints.
+- **It costs as much as the work.** The 30 learning tasks used 1,179,932 tokens. The 30 reviews used 1,166,897 tokens, in 94 model calls against 149 for the tasks.
+
 ### Reading
 
-For this model and task family, a self-written skill is a certain cost and an uncertain benefit. The cost grows with each task, because the review adds a lesson and removes nothing. A consolidation step that keeps the skill short is the first change to test. The design here can test it: freeze the folder before and after consolidation and compare both on the same held-out tasks.
+For this model and task family, the review turns each task into a new rule and adds it to one skill. The skill grows, every later run pays to read it, and no pass-rate gain is established, on the tasks it came from or on new ones. Two changes are the first to test, and this design can test both on the same tasks:
 
-A result of +6.2 points needs more tasks before it is a finding. With this repeat noise, 160 held-out tasks give an interval about half as wide.
+- **Consolidation:** a review that rewrites the skill to a fixed size and does not only append.
+- **Selective review:** a review that patches the skill only after a failed task.
+
+At 80% power the same-task test detects a gain of about 9 points, and the held-out test about 11 points. A 5-point gain needs about 90 same-task tasks or 180 held-out tasks, at the same repeats. These sizes come from the observed intervals of the task 30 comparisons.
 
 ### A discarded run
 
@@ -139,7 +176,7 @@ A first full run is not reported. In all 460 of its sessions, the agent's termin
 - The tasks are within one task type. The study says nothing about transfer to another type.
 - The review interval is 1, not the default 10. Memory is off.
 - LibreOffice stands in for Excel in the grader. The golden-workbook control removes the tasks where that changes the answer, so the surviving set is not the full benchmark.
-- 40 held-out tasks give wide intervals. The report states the interval for every difference.
+- 30 same-task and 40 held-out tasks give wide intervals. The report states the interval for every difference.
 - The intervals resample tasks. They do not cover the variation between two learning runs.
 
 ## Sources

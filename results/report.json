@@ -664,32 +664,193 @@
  },
  "learn": [
   {
+   "arm": "learned_1",
+   "tasks": 30,
+   "runs": 90,
+   "pass_rate": 0.711111111111111,
+   "low": 0.5666666666666667,
+   "high": 0.8444444444444444,
+   "tokens_per_run": 30973.17777777778,
+   "runs_that_loaded_a_skill": 90
+  },
+  {
    "arm": "learned_30",
    "tasks": 30,
-   "runs": 30,
-   "pass_rate": 0.7,
-   "low": 0.5333333333333333,
+   "runs": 90,
+   "pass_rate": 0.7444444444444444,
+   "low": 0.611111111111111,
    "high": 0.8666666666666667,
-   "tokens_per_run": 40461.1,
-   "runs_that_loaded_a_skill": 30
+   "tokens_per_run": 40474.677777777775,
+   "runs_that_loaded_a_skill": 90
   },
   {
    "arm": "no_skills",
    "tasks": 30,
-   "runs": 30,
-   "pass_rate": 0.7333333333333333,
-   "low": 0.5666666666666667,
-   "high": 0.8666666666666667,
-   "tokens_per_run": 27192.133333333335,
+   "runs": 90,
+   "pass_rate": 0.7444444444444444,
+   "low": 0.6,
+   "high": 0.8777777777777778,
+   "tokens_per_run": 25160.311111111114,
    "runs_that_loaded_a_skill": 0
   }
  ],
  "retention": [
   {
    "arm": "learned_30",
-   "gain_learn": -0.03333333333333333,
+   "gain_learn": 0.0,
    "gain_held_out": 0.0625,
-   "retention": 0.09583333333333333
+   "retention": 0.0625
   }
- ]
+ ],
+ "same_tasks": {
+  "arms": [
+   {
+    "arm": "learned_1",
+    "tasks": 30,
+    "runs": 90,
+    "pass_rate": 0.711111111111111,
+    "low": 0.5666666666666667,
+    "high": 0.8444444444444444,
+    "tokens_per_run": 30973.17777777778,
+    "runs_that_loaded_a_skill": 90
+   },
+   {
+    "arm": "learned_30",
+    "tasks": 30,
+    "runs": 90,
+    "pass_rate": 0.7444444444444444,
+    "low": 0.611111111111111,
+    "high": 0.8666666666666667,
+    "tokens_per_run": 40474.677777777775,
+    "runs_that_loaded_a_skill": 90
+   },
+   {
+    "arm": "no_skills",
+    "tasks": 30,
+    "runs": 90,
+    "pass_rate": 0.7444444444444444,
+    "low": 0.6,
+    "high": 0.8777777777777778,
+    "tokens_per_run": 25160.311111111114,
+    "runs_that_loaded_a_skill": 0
+   }
+  ],
+  "differences": [
+   {
+    "arm": "learned_1",
+    "baseline": "no_skills",
+    "tasks": 30,
+    "difference": -0.03333333333333333,
+    "low": -0.11111111111111112,
+    "high": 0.04444444444444443,
+    "better": 3,
+    "worse": 4
+   },
+   {
+    "arm": "learned_30",
+    "baseline": "no_skills",
+    "tasks": 30,
+    "difference": 0.0,
+    "low": -0.06666666666666667,
+    "high": 0.07777777777777777,
+    "better": 3,
+    "worse": 4
+   },
+   {
+    "arm": "learned_30",
+    "baseline": "learned_1",
+    "tasks": 30,
+    "difference": 0.03333333333333333,
+    "low": -0.022222222222222223,
+    "high": 0.1,
+    "better": 4,
+    "worse": 2
+   }
+  ],
+  "tokens": [
+   {
+    "arm": "learned_1",
+    "baseline": "no_skills",
+    "tasks": 30,
+    "difference": 5812.866666666667,
+    "low": 3950.022222222223,
+    "high": 7556.988888888888,
+    "better": 27,
+    "worse": 3
+   },
+   {
+    "arm": "learned_30",
+    "baseline": "no_skills",
+    "tasks": 30,
+    "difference": 15314.366666666667,
+    "low": 12792.211111111112,
+    "high": 17582.71111111111,
+    "better": 29,
+    "worse": 1
+   },
+   {
+    "arm": "learned_30",
+    "baseline": "learned_1",
+    "tasks": 30,
+    "difference": 9501.5,
+    "low": 7665.066666666667,
+    "high": 11536.077777777777,
+    "better": 30,
+    "worse": 0
+   }
+  ],
+  "repeat_noise": [
+   {
+    "arm": "learned_1",
+    "tasks_with_two_repeats": 30,
+    "tasks_where_repeats_disagree": 8
+   },
+   {
+    "arm": "learned_30",
+    "tasks_with_two_repeats": 30,
+    "tasks_where_repeats_disagree": 8
+   },
+   {
+    "arm": "no_skills",
+    "tasks_with_two_repeats": 30,
+    "tasks_where_repeats_disagree": 6
+   }
+  ],
+  "failed_while_learning": [
+   {
+    "arm": "learned_1",
+    "tasks": 7,
+    "pass_rate": 0.14285714285714285
+   },
+   {
+    "arm": "learned_30",
+    "tasks": 7,
+    "pass_rate": 0.19047619047619047
+   },
+   {
+    "arm": "no_skills",
+    "tasks": 7,
+    "pass_rate": 0.23809523809523808
+   }
+  ]
+ },
+ "stored_answers": {
+  "learned_1": [],
+  "learned_10": [],
+  "learned_20": [],
+  "learned_30": [
+   {
+    "task": "433-47",
+    "cell": "I1",
+    "kind": "formula",
+    "text": "residuals"
+   },
+   {
+    "task": "433-47",
+    "cell": "I1",
+    "kind": "value",
+    "text": "residuals"
+   }
+  ]
+ }
 }

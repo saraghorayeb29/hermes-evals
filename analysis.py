@@ -228,17 +228,12 @@ def figures(result: dict, out: Path, arm_steps: dict[str, int], other_arms: dict
     by_arm = {row["arm"]: row for row in result["held_out"]}
 
     figure, axis = new_axes(plt)
-    curve = sorted((step, by_arm[arm]) for arm, step in arm_steps.items() if arm in by_arm)
+    curve = sorted((step, by_arm[arm]) for arm, step in arm_steps.items() if arm in by_arm)  # arms tested on held-out tasks
     steps = [step for step, _ in curve]
     rates = [100 * row["pass_rate"] for _, row in curve]
     axis.fill_between(steps, [100 * row["low"] for _, row in curve], [100 * row["high"] for _, row in curve],
                       color=BLUE, alpha=0.15, linewidth=0)
     axis.plot(steps, rates, color=BLUE, marker="o", label="Skills that Hermes wrote, frozen")
-    if "learn" in result:
-        learn_by_arm = {row["arm"]: row for row in result["learn"]}
-        learn_curve = sorted((step, learn_by_arm[arm]) for arm, step in arm_steps.items() if arm in learn_by_arm)
-        axis.plot([s for s, _ in learn_curve], [100 * row["pass_rate"] for _, row in learn_curve], color=GREY,
-                  marker="s", linestyle="--", label="Same skills on the learning tasks")
     for (arm, label), colour in zip(other_arms.items(), (ORANGE, GREEN)):
         if arm in by_arm:
             axis.axhline(100 * by_arm[arm]["pass_rate"], color=colour, linestyle=":", label=label)
@@ -287,7 +282,7 @@ def figures(result: dict, out: Path, arm_steps: dict[str, int], other_arms: dict
         left.set_xticklabels([labels[a] for a in order])
         left.set_ylim(0, 100)
         left.set_ylabel("Pass rate on the learning tasks (%)")
-        left.set_title("Fresh runs on the 30 tasks Hermes learned from", loc="left")
+        left.set_title("Fresh runs on the 30 learning tasks", loc="left")
         names = {("learned_1", "no_skills"): "Writing a skill\n(task 1 vs none)",
                  ("learned_30", "learned_1"): "29 rounds of\nself-improvement\n(task 30 vs task 1)",
                  ("learned_30", "no_skills"): "Both\n(task 30 vs none)"}
