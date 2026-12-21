@@ -1,110 +1,33 @@
 # hermes-evals
 
-Does Hermes Agent get better at a kind of task after it has done that kind of task?
+Hermes Agent can write its own skills. After a task, a background review reads the conversation and either creates a skill file or patches one it already has. I wanted to know whether that loop makes Hermes better at the kind of task it learned from, and in this study I could not detect that it does: over 30 tasks the skill grew from 1.2 kB to 16.3 kB and made every later run more expensive, but across 670 graded sessions no skill arm passed measurably more often than Hermes with no skill at all.
 
-Hermes writes skills from its own work. After a turn, a background review reads the conversation and creates a skill or patches an existing one. This repository tests two claims about that review:
+## What I ran
 
-1. **Self-improvement:** a skill that the review has patched many times beats the same skill as first written.
-2. **Transfer:** a self-written skill helps on tasks that Hermes has not seen.
+The only thing that changes between arms is the skill folder that a fresh Hermes starts with. The model (`gpt-6-luna`), the Hermes commit (`b1db37d`), the tools, the prompt and the tasks stay the same.
 
-## The design
+First, one Hermes instance started with an empty skill folder and worked through 30 learning tasks in a fixed order, with the skill review running after every task. I copied the skill folder after each task. Those copies are frozen checkpoints. The copy after task 1 is the skill as first written, and the copies after tasks 10, 20 and 30 hold the same skill after more rounds of review.
 
-The treatment is the content of the skill folder that a fresh Hermes starts with. The model, the Hermes commit, the tools, the prompt and the tasks stay fixed.
-
-1. **Learn.** One Hermes starts with an empty skill folder and solves 30 learning tasks in a fixed order, with the skill review on. Each task starts from the skill folder that the previous task left. The folder is copied after each task.
-2. **Freeze.** The copies are the checkpoints. The copy after task 1 is the skill as first written. The copies after tasks 10, 20 and 30 hold the skill after more rounds of review.
-3. **Test.** A fresh Hermes loads one frozen copy, with the review off, and solves a task. Each run gets its own copy, so no run can change the skills that another run reads.
-4. **Score.** The benchmark authors' grader scores each run. Every comparison is paired on the task.
+Then I tested the checkpoints. Each test run starts a new Hermes with one frozen copy and the review switched off, so no run can change what another run reads. The benchmark authors' grader scores the output, and every comparison is paired on the task.
 
 There are two tests.
 
 | Test | Tasks | Arms | Repeats | Question |
 |---|---|---|---|---|
-| Same-task | The 30 learning tasks, run again fresh | No skill, skill after task 1, skill after task 30 | 3 | Did the review make the skill better on the work it learned from? |
-| Held-out | 40 tasks that Hermes never saw | No skill, skill after tasks 10, 20 and 30, shipped skill | 2 | Does a self-written skill help on new work? |
+| Same-task | The 30 learning tasks, run again fresh | No skill, skill after task 1, skill after task 30 | 3 | Did the review improve the skill on the work it learned from? |
+| Held-out | 40 tasks Hermes never saw | No skill, skill after tasks 10, 20 and 30, shipped skill | 2 | Does a self-written skill help on new work? |
 
-The same-task test is the direct test of the review. Task 30 against task 1 holds the authorship constant: both skills are Hermes-written, and they differ only by 29 rounds of review. The held-out test needs the same-task test to succeed first, because a patch that does not help on its own task is unlikely to help on another one.
+The same-task test is the direct test of the review. Comparing the skill after task 30 with the skill after task 1 holds authorship fixed, since Hermes wrote both and they differ only by 29 rounds of review. The held-out test adds the `microsoft-office` skill that ships with Hermes, unchanged, to separate "a skill Hermes wrote" from "any spreadsheet skill".
 
-The **shipped skill** is the `microsoft-office` skill from the pinned Hermes checkout, unchanged. It separates "a skill that Hermes wrote" from "any spreadsheet skill".
+The tasks come from SpreadsheetBench Verified (Ma et al., NeurIPS 2024), a set of 400 spreadsheet questions from Excel forums, each with an initial and a golden workbook. The agent edits the workbook with Python in a terminal. A task was eligible only if its golden workbook passes the grader and its initial workbook fails. A seeded split then assigned eligible tasks to the learning and held-out sets before any agent ran. A run counts as a pass or a fail only if the agent finished and the grader ran. Timeouts, crashes and failed model calls are infrastructure errors, which get rerun and never count as failures. None occurred in the reported runs.
 
-**Stored answers.** A skill can pass a learning task by holding its answer. `analysis.py --data` searches each checkpoint for the golden formulas and text values of the 30 learning tasks.
-
-## What is measured
-
-| Quantity | Definition |
-|---|---|
-| Pass rate | Mean over tasks of the task's pass rate over its repeats |
-| Paired difference | One arm minus another on the same tasks, with a 95% bootstrap interval that resamples tasks |
-| Fix rate | Pass rate of an arm on the learning tasks that Hermes failed while it learned |
-| Retention | Gain on held-out tasks minus gain on learning tasks, both against the no-skill arm (Piao et al.) |
-| Cost of learning | Tokens of each learning task, and tokens of the review that followed it |
-| Cost of use | Tokens per run, paired against the no-skill arm |
-| Repeat noise | Share of tasks where two repeats of one arm disagree |
-
-The paired difference is a total effect: what changes when this skill folder is installed. It is not the effect of loading a skill in a run. The report also counts the runs in which the agent called `skill_view`, as a description and not as a causal contrast (Zhang, section 3.5).
-
-Counts of tasks that got better or worse describe flips between runs. Read them against the repeat noise of one arm. They are not the share of tasks that a skill harms.
-
-## Tasks and grading
-
-The tasks are SpreadsheetBench Verified (Ma et al., NeurIPS 2024): 400 spreadsheet questions from Excel forums, each with an initial workbook and a golden workbook. The agent edits the workbook with Python in a terminal.
-
-- `study.py fetch` downloads the data, the grader and the prompt from the authors' repository at commit `49b73a9` and checks a SHA-256 for each file. Nothing from the benchmark is stored here.
-- The grader is the authors' `compare_workbooks`, imported unchanged. Their LibreOffice step recalculates formulas first.
-- The prompt is the authors' multi-round template. One sentence replaces their code-execution protocol, because Hermes has its own terminal.
-
-**Controls, no model call.** A task enters the study only if its golden workbook passes the grader and its initial workbook fails. On the study machine 378 of 400 tasks qualify. 16 golden workbooks fail after LibreOffice recalculates them, 4 fail to convert, and 2 initial workbooks already pass.
-
-**Split.** A seeded split of the eligible tasks, with both instruction types in proportion. It reads no agent outcome.
-
-**Outcomes.** A run is a pass or a fail only when the agent finished and the grader ran. A timeout, a crashed driver, a failed model call or a failed recalculation is an infrastructure error. Such a run is kept on disk, counted per arm, and rerun. It is never a task failure.
-
-## Three facts about Hermes that shape an evaluation
-
-These come from the pinned source (`b1db37d`) and from smoke runs on it.
-
-1. **One-shot mode never runs the skill review.** `hermes -z` and `hermes chat -q` mark the turn as finite, and `load_background_review_settings` returns disabled for a finite turn. The process would exit before the review ends, so this is deliberate. The effect on evaluation: a harness that drives Hermes through `-z` measures Hermes with self-improvement off. Two smoke runs through `-z`, one with the review interval set to 2, made 9 and 10 model calls and wrote no skill. `hermes_turn.py` uses the documented Python interface, where the review runs, and joins the review thread before it exits.
-2. **The review counter starts at zero in each process.** The review runs when 10 tool-calling steps have built up (`skills.creation_nudge_interval`). A task of 7 to 9 steps in a fresh process never reaches 10. This study sets the interval to 1, so each learning task is followed by one review. This is a study setting, not the default.
-3. **The review is not free.** In the first smoke run through the Python interface, the task used 59,528 tokens and the review that followed made 6 model calls. The stream figure reports both for every learning task.
-
-## Isolation
-
-Each run gets a new Hermes home with one model, memory off, no bundled skills and the curator off. The run executes inside bubblewrap: the host is read-only, the user's home is empty, and only the run's own folders are writable.
-
-The credential in that home is a copy of the provider entry with the refresh token removed. A run can call the model. It cannot rotate the owner's login.
-
-Hermes runs the agent's `python3` with its own interpreter. `openpyxl` and `pandas` live in one folder outside the Hermes checkout, and one `.pth` file adds that folder to the interpreter's path.
-
-## Run it
-
-Requirements: Linux with `bwrap`, Python 3.12, `uv`, LibreOffice, and a Hermes login for the provider in `study.json`.
-
-```
-python study.py fetch
-python study.py controls
-python study.py split
-python study.py learn
-python study.py evaluate --tasks held_out --repeats 2
-python study.py evaluate --tasks learn --arms no_skills learned_1 learned_30 --repeats 3
-python analysis.py ~/hermes-evals-study/runs --data ~/hermes-evals-study/data --out results
-python -m unittest test_study
-```
-
-`learn` and `evaluate` skip runs that already have a pass or a fail, so a stopped run resumes. `evaluate` works through one seeded order of all runs, so an early stop leaves each arm with a similar share. A quota guard reads the subscription window before each batch and stops the run above the limit in `study.json`.
-
-| File | Contents |
-|---|---|
-| `study.py` | The commands above, the fresh home, the sandbox and the outcome rule |
-| `tasks.py` | Pinned download, controls, split, prompt and grading |
-| `hermes_turn.py` | One Hermes session, run inside the sandbox by the Hermes interpreter |
-| `analysis.py` | Statistics and figures |
-| `study.json` | Model, pinned Hermes commit, seed, sizes and arms |
+A pass rate is the mean over tasks of each task's pass rate over its repeats. Intervals are 95% bootstrap intervals that resample tasks. The paired difference measures the total effect of installing a skill folder, not the effect of the agent opening the skill in a given run (Zhang, section 3.5).
 
 ## Results
 
-One learning run, on `gpt-6-luna` with Hermes at `b1db37d`. The held-out test ran at study commit `6a85b9f` and the same-task test at `6c877a1`; the two commits differ in the analysis and the arm list, not in how a run is executed. All 670 sessions ended as a pass or a fail: no infrastructure error, and no run where the agent's terminal lacked a task library. `results/report.json` holds every number below.
+The held-out test ran at study commit `6a85b9f` and the same-task test at `6c877a1`. The two commits differ in the analysis and the arm list, not in how a run is executed. All numbers below come from `results/report.json`, which `analysis.py` rebuilds from the run records in `results/runs/`.
 
-### 1. Self-improvement: the review did not make the skill better
+### The review did not measurably improve the skill
 
 ![Same-task test](results/figures/same_tasks.png)
 
@@ -122,12 +45,13 @@ One learning run, on `gpt-6-luna` with Hermes at `b1db37d`. The held-out test ra
 | Writing a skill: task 1 against no skill | -3.3 (-11.1 to +4.4) | 3, 4 | 5,813 (3,950 to 7,557) |
 | Both: task 30 against no skill | 0.0 (-6.7 to +7.8) | 3, 4 | 15,314 (12,792 to 17,583) |
 
-- **No gain from the review is established.** After 29 rounds of review, the skill passes 3.3 points more than the skill as first written, and the interval includes zero. It passes exactly as often as no skill.
-- **The review did not fix its own failures.** Hermes failed 7 learning tasks while it learned. On those 7, the final skill passes 19% of runs, the first skill 14% and no skill 24%. The review saw each failure, and the patched skill still does not pass these tasks.
-- **The cost of the review is established.** Each round of review made the skill longer, and the 29 rounds add 9,500 tokens to every later run.
-- **The skill holds no stored answers.** The search found no golden formula and no golden value of a learning task in any checkpoint. Its one hit is the header word `residuals` in the final skill, which is a column label and not an answer.
+After 29 rounds of review the skill passes 3.3 points more often than the first version, and the interval includes zero. It passes exactly as often as no skill. The cost, on the other hand, is clear. Each round made the skill longer, and by task 30 it added about 9,500 tokens to every run compared with the first version.
 
-### 2. Transfer: no gain on unseen tasks is established
+The review also did not fix the tasks it watched Hermes fail. Hermes failed 7 of the 30 learning tasks while it learned. On those 7, the final skill passes 19% of runs, the first skill 14% and no skill 24%.
+
+Rerunning the learning tasks invites one obvious worry, that a skill simply stores their answers. A search of every checkpoint for the golden formulas and text values of the 30 learning tasks found a single hit, the column header `residuals` in the final skill, which is a label and not an answer.
+
+### No gain on unseen tasks was detected either
 
 ![Held-out pass rate against experience](results/figures/held_out_curve.png)
 
@@ -143,45 +67,86 @@ One learning run, on `gpt-6-luna` with Hermes at `b1db37d`. The held-out test ra
 
 ![Paired difference from the no-skill arm](results/figures/paired_difference.png)
 
-- **Every interval includes zero.** The curve goes up, down and up, so it shows no trend with experience.
-- **Repeat noise is as large as the differences.** In the no-skill arm, two repeats disagree on 8 of 40 tasks. The "better" and "worse" counts are of that size.
-- **The shipped skill costs the most and changes nothing.** It adds 34,656 tokens per run (30,211 to 38,559), and its pass rate equals the no-skill arm.
+Every interval includes zero, and the curve goes up, down and up again, so there is no trend with experience. The "better" and "worse" counts are the size of the noise. In the no-skill arm alone, the two repeats of the same task disagree on 8 of 40 tasks. The shipped skill is the most expensive arm, adding 34,656 tokens per run (30,211 to 38,559) for the same pass rate as no skill.
 
-### 3. What the review did
+### What the review actually did
 
 ![Learning stream](results/figures/learning_stream.png)
 
-- **It appends.** It kept one skill and patched it 32 times. The file grew from 1.2 kB after task 1 to 5.6 kB, 10.2 kB and 16.3 kB after tasks 10, 20 and 30. Most of its 26 lines are a rule for one kind of task. `results/skills/` holds the three checkpoints.
-- **It costs as much as the work.** The 30 learning tasks used 1,179,932 tokens. The 30 reviews used 1,166,897 tokens, in 94 model calls against 149 for the tasks.
+The review kept a single skill and kept appending to it. It patched that skill 32 times, and the file grew from 1.2 kB after task 1 to 5.6 kB, 10.2 kB and 16.3 kB after tasks 10, 20 and 30. Most of its lines are rules for one kind of task. The three checkpoints are in `results/skills/`.
 
-### Reading
+Learning cost about as much as the work itself. The 30 learning tasks used 1,179,932 tokens and the 30 reviews that followed them used 1,166,897.
 
-For this model and task family, the review turns each task into a new rule and adds it to one skill. The skill grows, every later run pays to read it, and no pass-rate gain is established, on the tasks it came from or on new ones. Two changes are the first to test, and this design can test both on the same tasks:
+My reading is that, for this model and this task family, the review turns each task into a new rule and adds it to one growing file. Every later run pays to read that file, and neither test shows a pass-rate gain. Two variants seem worth testing next with the same design: a review that rewrites the skill to a fixed size instead of appending, and a review that only patches after a failed task.
 
-- **Consolidation:** a review that rewrites the skill to a fixed size and does not only append.
-- **Selective review:** a review that patches the skill only after a failed task.
+## Limitations
 
-At 80% power the same-task test detects a gain of about 9 points, and the held-out test about 11 points. A 5-point gain needs about 90 same-task tasks or 180 held-out tasks, at the same repeats. These sizes come from the observed intervals of the task 30 comparisons.
+This is one model, one task family, one learning order and one learning run. A second learning run could write a different skill, so the result describes this run and not Hermes in general. The study used 30 learning tasks and 40 held-out tasks, all spreadsheet tasks of one type, and I chose the benchmark, the split rule and the harness myself. The intervals on the differences span roughly 10 points either side of the estimate, so a real gain of a few points would not show up here. The fair summary is "no gain detected", not "no gain". The intervals resample tasks and do not cover variation between learning runs. Two settings differ from Hermes defaults: the review runs after every task instead of after every 10 tool-calling steps, and memory is off. The grader recalculates workbooks with LibreOffice rather than Excel, and the eligibility check drops the tasks where that changes the answer.
 
-### A discarded run
+## How Hermes shaped the harness
 
-A first full run is not reported. In all 460 of its sessions, the agent's terminal could not import `openpyxl`: Hermes runs the agent's `python3` with its own interpreter, and the library was installed for another one. The agent edited workbooks as raw XML or stopped. The grader still returned a pass or a fail for each run, so the outcome rule did not catch it. Two changes came from this:
+Three things in the pinned Hermes source matter for anyone evaluating its learning loop.
 
-- `study.py` imports the task libraries inside the sandbox, with the agent's interpreter, before each stage. It stops if the import fails.
-- A run whose trace holds `No module named 'openpyxl'` or `'pandas'` is an infrastructure error.
+1. One-shot mode never runs the skill review. `hermes -z` and `hermes chat -q` mark the turn as finite, and the background review is disabled for finite turns, so a harness that drives Hermes through `-z` measures Hermes with self-improvement switched off. `hermes_turn.py` uses the Python interface instead, where the review runs, and waits for the review thread before exiting.
+2. The review counter starts at zero in each process and fires after 10 tool-calling steps (`skills.creation_nudge_interval`), so a short task in a fresh process may never trigger it. This study sets the interval to 1.
+3. The review makes model calls of its own, which is why the learning-stream figure shows review tokens next to task tokens.
 
-## Limits
+Each run gets a fresh Hermes home inside a bubblewrap sandbox. The host is read-only, the user's home is empty, and only the run's own folders are writable. The credential copied into that home has its refresh token removed, so a run can call the model but cannot rotate the owner's login.
 
-- One model (`gpt-6-luna`), one task family, one learning order and one learning run. A second learning run can write different skills. The result describes this stream, not Hermes in general.
-- The tasks are within one task type. The study says nothing about transfer to another type.
-- The review interval is 1, not the default 10. Memory is off.
-- LibreOffice stands in for Excel in the grader. The golden-workbook control removes the tasks where that changes the answer, so the surviving set is not the full benchmark.
-- 30 same-task and 40 held-out tasks give wide intervals. The report states the interval for every difference.
-- The intervals resample tasks. They do not cover the variation between two learning runs.
+I threw away a first full run. The agent's terminal could not import `openpyxl` in any session, because Hermes runs the agent's `python3` with its own interpreter and the library was installed for a different one. The grader still returned a pass or a fail for every run, so the outcome rule did not catch it. `study.py` now checks the task libraries inside the sandbox before each stage, and a run whose trace shows the missing import counts as an infrastructure error.
+
+## Rerunning the analysis
+
+The analysis makes no model call. `results/runs/` holds the `run.json` record of each of the 670 evaluation sessions and the 30 learning tasks (task, outcome, token usage, tool and skill calls, review usage), plus the skill folder after each learning task. Agent traces, workbooks and logs are not included, and `analysis.py` does not read them.
+
+From the repository root, this rebuilds the report into a scratch folder and compares it with the committed one:
+
+```
+uv run --with matplotlib --with openpyxl python analysis.py --out check
+```
+
+Every section of `check/report.json` matches `results/report.json` except `stored_answers`, which is missing. That check needs the benchmark's golden workbooks, which are not stored here. To rebuild the full report and figures byte for byte, download the pinned benchmark files first (the download verifies a SHA-256 for each file) and regenerate in place:
+
+```
+uv run --with openpyxl python -c "import tasks, pathlib; tasks.fetch(pathlib.Path('data'))"
+uv run --with matplotlib --with openpyxl --with numpy --with tqdm python analysis.py --data data
+git status --short results/
+```
+
+`git status` should print nothing. The tests include a check that the committed records reproduce `results/report.json`:
+
+```
+uv run --with pytest python -m pytest -q test_study.py
+```
+
+### Running the study again
+
+This part makes model calls. It needs Linux with `bwrap`, Python 3.12, `uv`, LibreOffice and a Hermes login for the provider in `study.json`.
+
+```
+python study.py fetch
+python study.py controls
+python study.py split
+python study.py learn
+python study.py evaluate --tasks held_out --repeats 2
+python study.py evaluate --tasks learn --arms no_skills learned_1 learned_30 --repeats 3
+python analysis.py ~/hermes-evals-study/runs --data ~/hermes-evals-study/data --out results
+```
+
+`learn` and `evaluate` skip runs that already have a pass or a fail, so a stopped run resumes where it left off. `evaluate` works through one seeded order of all runs, so an early stop leaves each arm with a similar share. A quota guard checks the subscription window before each batch and stops above the limits in `study.json`.
+
+| File | Contents |
+|---|---|
+| `study.py` | The commands above, the fresh home, the sandbox and the outcome rule |
+| `tasks.py` | Pinned download, controls, split, prompt and grading |
+| `hermes_turn.py` | One Hermes session, run inside the sandbox by the Hermes interpreter |
+| `analysis.py` | Statistics and figures |
+| `study.json` | Model, pinned Hermes commit, seed, sizes and arms |
+| `results/` | The report, figures, skill checkpoints and run records |
 
 ## Sources
 
-- Piao, Wang, Chen. Do self-evolving skills generalize to held-out tasks? arXiv 2609.39148. Frozen skills, a locked test set, and retention.
-- Zhang. What does a skill actually do? Estimands and evaluation validity for tool and skill use in LLM agents. arXiv 2609.33153. Total effect against trigger-conditioned contrasts, and flips against harm.
+- Piao, Wang, Chen. Do self-evolving skills generalize to held-out tasks? arXiv 2609.39148. The frozen-checkpoint and held-out design.
+- Zhang. What does a skill actually do? Estimands and evaluation validity for tool and skill use in LLM agents. arXiv 2609.33153.
 - Ma et al. SpreadsheetBench: towards challenging real world spreadsheet manipulation. NeurIPS 2024, arXiv 2406.14991. Data under CC BY-SA 4.0.
 - Hermes Agent, commit `b1db37d2b950d6baee178d0d329e94775af3c527`.
