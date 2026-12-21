@@ -1,0 +1,40 @@
+{
+ "task": "50683",
+ "instruction_type": "Cell-Level Manipulation",
+ "status": "fail",
+ "detail": "",
+ "review": "on",
+ "turn": {
+  "usage": {
+   "input_tokens": 10228,
+   "output_tokens": 364,
+   "cache_read_tokens": 16256,
+   "reasoning_tokens": 0,
+   "total_tokens": 26848,
+   "api_calls": 4,
+   "model": "gpt-6-luna",
+   "provider": "openai-codex",
+   "completed": true,
+   "partial": false,
+   "interrupted": false,
+   "failed": false,
+   "turn_exit_reason": "text_response(finish_reason=stop)"
+  },
+  "tool_calls": 3,
+  "skill_tool_calls": [
+   "skill_view"
+  ],
+  "turn_seconds": 16.8,
+  "review": "on",
+  "review_started": true,
+  "review_seconds": 10.5,
+  "skill_review_interval": 1
+ },
+ "review_usage": {
+  "api_calls": 3,
+  "input_tokens": 4276,
+  "output_tokens": 322,
+  "cache_read_tokens": 27520,
+  "result": "skill"
+ }
+}

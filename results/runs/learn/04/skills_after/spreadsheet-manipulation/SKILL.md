@@ -1,0 +1,16 @@
+---
+name: spreadsheet-manipulation
+description: Use for scoped spreadsheet edits and verification.
+---
+
+# Spreadsheet manipulation
+
+- Treat each request as a scoped transformation: inspect the workbook first, change only the stated cells or range, save to the requested output path, then reopen and verify the target value or formula.
+- For `.xlsx` editing, use Python with `openpyxl`; load with `data_only=False` to preserve and inspect formulas. Edit the source workbook and save a separate output copy.
+- Before writing a formula, map each requested output cell to its actual input cells and row bounds; use the workbook's labels/layout to identify every requested instance, not just the first example. Do not copy a supplied formula blindly if its ranges conflict with the requested meaning. Inspect merged header cells: a primary header may appear only in the top-left cell of its merged range, so a per-column formula comparison against the raw header row will miss sibling columns; resolve merged headers to each column (or use a formula that forward-fills the last nonblank primary header) before matching alongside the secondary header.
+- For two-level header lookups, constrain the column match using both the effective primary header and the secondary header, then use an independent row match for the record key. Keep lookup data ranges aligned to the same first and last data rows and columns; verify the result formula references the intended header levels.
+- For conditional text outputs, encode each stated combination explicitly and provide a defined fallback (often an empty string) for unmatched combinations; use relative references appropriate to each target row rather than reusing the first row's formula.
+- When calculating a conditional maximum without `MAXIFS`, use `MAX(IF(criteria_range=criteria, value_range))` inside the requested conditional output formula; keep both ranges bounded to the data rows. This is an array expression: confirm the target Excel version supports dynamic arrays, or use the workbook-compatible array-entry mechanism rather than assuming a legacy formula will calculate as intended.
+- Use explicit, appropriately bounded ranges that include all relevant data while excluding headers and summaries. For month criteria, check whether the month cell is a real Excel date or text, and use a formula compatible with that representation.
+- Reopening verifies formula storage, not calculation. Do not claim a calculated result unless a cached result is available or the result is independently evaluated.
+- Keep the report short: identify the target changed, output path, and verification performed.

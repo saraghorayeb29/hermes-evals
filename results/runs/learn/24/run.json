@@ -1,0 +1,40 @@
+{
+ "task": "560-12",
+ "instruction_type": "Sheet-Level Manipulation",
+ "status": "pass",
+ "detail": "",
+ "review": "on",
+ "turn": {
+  "usage": {
+   "input_tokens": 17148,
+   "output_tokens": 899,
+   "cache_read_tokens": 20608,
+   "reasoning_tokens": 0,
+   "total_tokens": 38655,
+   "api_calls": 5,
+   "model": "gpt-6-luna",
+   "provider": "openai-codex",
+   "completed": true,
+   "partial": false,
+   "interrupted": false,
+   "failed": false,
+   "turn_exit_reason": "text_response(finish_reason=stop)"
+  },
+  "tool_calls": 4,
+  "skill_tool_calls": [
+   "skill_view"
+  ],
+  "turn_seconds": 27.3,
+  "review": "on",
+  "review_started": true,
+  "review_seconds": 13.8,
+  "skill_review_interval": 1
+ },
+ "review_usage": {
+  "api_calls": 3,
+  "input_tokens": 8390,
+  "output_tokens": 546,
+  "cache_read_tokens": 29440,
+  "result": "skill"
+ }
+}

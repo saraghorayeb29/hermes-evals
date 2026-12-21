@@ -1,0 +1,18 @@
+{
+  "spreadsheet-manipulation": {
+    "archived_at": null,
+    "created_at": "2026-11-26T15:20:27.547557+00:00",
+    "created_by": "agent",
+    "first_seen_at": null,
+    "last_patched_at": "2026-11-26T15:30:18.331759+00:00",
+    "last_reused_patch_generation": 11,
+    "last_used_at": "2026-11-26T15:30:10.247866+00:00",
+    "last_viewed_at": "2026-11-26T15:30:10.245294+00:00",
+    "patch_count": 12,
+    "patch_generation": 12,
+    "pinned": false,
+    "state": "active",
+    "use_count": 22,
+    "view_count": 22
+  }
+}
