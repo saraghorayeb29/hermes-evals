@@ -322,8 +322,10 @@ def figures(result: dict, out: Path, arm_steps: dict[str, int], other_arms: dict
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("runs", type=Path)
-    parser.add_argument("--config", type=Path, default=Path(__file__).resolve().parent / "study.json")
+    here = Path(__file__).resolve().parent
+    parser.add_argument("runs", type=Path, nargs="?", default=here / "results" / "runs",
+                        help="Run folder (default: the records committed under results/runs)")
+    parser.add_argument("--config", type=Path, default=here / "study.json")
     parser.add_argument("--out", type=Path, default=Path("results"))
     parser.add_argument("--data", type=Path, help="Task data folder; adds the stored-answer check of each checkpoint")
     args = parser.parse_args()
@@ -331,7 +333,9 @@ def main() -> None:
     result = report(args.runs, baseline="no_skills")
     if args.data:
         import tasks
-        split = json.loads((args.data / "split.json").read_text())
+        split_file = args.data / "split.json"
+        split = (json.loads(split_file.read_text()) if split_file.exists()
+                 else json.loads((here / "results" / "manifest.json").read_text())["split"])
         by_id = {task["id"]: task for task in tasks.load_tasks(args.data)}
         ev = tasks.upstream_module(args.data, "evaluation/evaluation.py")
         result["stored_answers"] = {

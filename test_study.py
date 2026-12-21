@@ -151,5 +151,14 @@ class StatisticsTests(unittest.TestCase):
         self.assertEqual((fixed["learned_30"], fixed["no_skills"]), (0.5, 0.0))
 
 
+class CommittedRecordsTests(unittest.TestCase):
+    def test_committed_runs_reproduce_the_committed_report(self):
+        here = Path(__file__).resolve().parent
+        committed = json.loads((here / "results" / "report.json").read_text())
+        committed.pop("stored_answers")  # needs the benchmark's golden workbooks, which are not committed
+        result = json.loads(json.dumps(analysis.report(here / "results" / "runs", baseline="no_skills")))
+        self.assertEqual(result, committed)
+
+
 if __name__ == "__main__":
     unittest.main()
