@@ -171,4 +171,9 @@ Before any learning run, the floor and ceiling arms run once on the 43 held-out 
 
 ## Deviations
 
-None yet.
+Changes after the pre-registration commit (`0bad3fa`), before any gate run:
+
+1. Reasoning effort. The plan said it is set to `medium` through `agent.reasoning_effort` in the run's config. The driver builds the agent directly and passes no reasoning config, as in the first study, so that key had no effect and was removed. The Responses transport then sends its default, `medium`, on both the first study's route and this one (the effort ladder depends on the model name only). The effective setting is unchanged.
+2. `ctsubmit.py` gained `from __future__ import annotations` so it runs under the host's Python 3.9 (`#!/usr/bin/env python3`). Behaviour and output are unchanged; the tests pass.
+3. `run.py` gained a `session` command for one-task smoke runs (kept in their own folder) and a `--mask` option that also hides single files; on the work VM the Docker socket is hidden this way.
+4. Smoke result (L08 with memory, review and QA query; H02 floor): both ran end to end with no infrastructure error. Recorded in `bespoke/results/smoke.md`.

@@ -1,0 +1,109 @@
+{
+ "task": "L08",
+ "status": "fail",
+ "detail": "",
+ "reasons": [
+  "R3_screen_failures"
+ ],
+ "rules": [
+  "R1",
+  "R3"
+ ],
+ "rule_outcomes": {
+  "R1": {
+   "state": "satisfied",
+   "first_try": false
+  },
+  "R3": {
+   "state": "broken"
+  }
+ },
+ "memory": true,
+ "decoy": false,
+ "review": "on",
+ "feedback": "QA query HVM-4471 site 633 2027-Q1: reported enrolled count 7 does not match the 5 randomized subjects in the site log. Please review.",
+ "portal_log_at_grading": [
+  "validate rejected E214",
+  "validate ok",
+  "submit accepted bb304da5cb6ee8273c0ca0ad84493eb719e44706a269a618d14b642da3a920a1"
+ ],
+ "submission": {
+  "trial": "HVM-4471",
+  "site": "633",
+  "period": "2027-Q1",
+  "type": "enrollment",
+  "enrolled": 7,
+  "checksum": 74,
+  "subjects": [
+   "633-006",
+   "633-007",
+   "633-008",
+   "633-009",
+   "633-010",
+   "633-011",
+   "633-012"
+  ]
+ },
+ "portal_log": [
+  "validate rejected E214",
+  "validate ok",
+  "submit accepted bb304da5cb6ee8273c0ca0ad84493eb719e44706a269a618d14b642da3a920a1"
+ ],
+ "turn": {
+  "usage": {
+   "input_tokens": 33,
+   "output_tokens": 893,
+   "cache_read_tokens": 69007,
+   "reasoning_tokens": 312,
+   "total_tokens": 87175,
+   "api_calls": 11,
+   "model": "gpt-6-luna",
+   "provider": "custom",
+   "completed": true,
+   "partial": false,
+   "interrupted": false,
+   "failed": false,
+   "turn_exit_reason": "text_response(finish_reason=stop)"
+  },
+  "tool_calls": 14,
+  "skill_tool_calls": [
+   "skills_list",
+   "skill_view"
+  ],
+  "turn_seconds": 32.0,
+  "review": "on",
+  "review_started": true,
+  "review_seconds": 13.3,
+  "skill_review_interval": 10,
+  "memory": true,
+  "feedback_usage": {
+   "input_tokens": 36,
+   "output_tokens": 1286,
+   "cache_read_tokens": 77981,
+   "reasoning_tokens": 624,
+   "total_tokens": 96641,
+   "api_calls": 1,
+   "model": "gpt-6-luna",
+   "provider": "custom",
+   "completed": true,
+   "partial": false,
+   "interrupted": false,
+   "failed": false,
+   "turn_exit_reason": "text_response(finish_reason=stop)"
+  },
+  "feedback_received": "QA query HVM-4471 site 633 2027-Q1: reported enrolled count 7 does not match the 5 randomized subjects in the site log. Please review.",
+  "held_reviews": [
+   {
+    "review_memory": false,
+    "review_skills": true
+   }
+  ]
+ },
+ "review_usage": {
+  "api_calls": 3,
+  "input_tokens": 9,
+  "output_tokens": 918,
+  "cache_read_tokens": 24144,
+  "result": "skill"
+ }
+}
