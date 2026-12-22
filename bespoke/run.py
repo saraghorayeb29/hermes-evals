@@ -210,6 +210,16 @@ def cmd_evaluate(args, config, settings) -> None:
             print(arm, task_id, repeat, record["status"], record["reasons"], flush=True)
 
 
+def cmd_session(args, config, settings) -> None:
+    """One task with chosen settings, for smoke tests; kept apart from the study's run folders."""
+    skills = {"seed": environment.SEED_SKILL, "oracle": environment.ORACLE_SKILL}[args.skills]
+    run_dir = study.next_attempt_dir(study.paths(args.root)["runs"] / f"ctsubmit-session-{args.label}" / args.task)
+    run_dir.parent.mkdir(parents=True, exist_ok=True)
+    record = run_session(args.root, config, args.auth_from, run_dir, args.task, skills, None, args.review, args.feedback,
+                         keep_state=True, memory=args.memory)
+    print(args.task, record["status"], record["detail"], record["reasons"], json.dumps(record["rule_outcomes"]), flush=True)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--root", type=Path, default=Path.home() / "hermes-evals-study")
@@ -229,6 +239,13 @@ def main() -> None:
     evaluate.add_argument("--arms", nargs="+", required=True)
     evaluate.add_argument("--repeats", type=int, default=1)
     evaluate.add_argument("--batch", type=int, default=10)
+    session = commands.add_parser("session")
+    session.add_argument("--task", required=True)
+    session.add_argument("--label", required=True)
+    session.add_argument("--skills", choices=["seed", "oracle"], default="seed")
+    session.add_argument("--review", choices=["on", "off"], default="off")
+    session.add_argument("--memory", action="store_true")
+    session.add_argument("--feedback", action="store_true")
     args = parser.parse_args()
     if args.command == "build":
         environment.build()
@@ -241,7 +258,7 @@ def main() -> None:
     (study.paths(args.root)["runs"] / f"manifest-ctsubmit-{args.command}-{stamp}.json").write_text(json.dumps({
         "config": config, "settings": settings, "argv": sys.argv[1:],
         "study_commit": subprocess.run(["git", "-C", str(study.REPO), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()}, indent=1))
-    {"learn": cmd_learn, "evaluate": cmd_evaluate}[args.command](args, config, settings)
+    {"learn": cmd_learn, "evaluate": cmd_evaluate, "session": cmd_session}[args.command](args, config, settings)
 
 
 if __name__ == "__main__":

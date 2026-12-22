@@ -8,6 +8,8 @@ only in the checker (bespoke/environment.py), outside the sandbox.
 Portal state lives in $CTSUBMIT_HOME (default ~/.ctsubmit): portal.json is written by the harness,
 submission.json and portal.log are written here.
 """
+from __future__ import annotations  # runs on the host python3 (3.9 on some Linux hosts)
+
 import hashlib
 import json
 import os
