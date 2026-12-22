@@ -6,6 +6,5 @@
  "api_mode": "codex_responses",
  "base_url_env": "STUDY_BASE_URL",
  "api_key_env": "STUDY_API_KEY",
- "reasoning_effort": "medium",
  "quota_guard": null
 }

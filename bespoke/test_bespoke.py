@@ -223,7 +223,7 @@ class RunnerTests(unittest.TestCase):
             text = (home / "config.yaml").read_text()
             self.assertNotIn("KEY123", text)
             self.assertIn("api_key: ${STUDY_MODEL_API_KEY}", text)
-            self.assertIn("reasoning_effort: medium", text)
+            self.assertNotIn("reasoning", text)  # as in the first study: the Responses transport's default, medium
             self.assertIn("memory_enabled: false", text)
             self.assertEqual((home / ".env").stat().st_mode & 0o777, 0o600)
             self.assertIn("KEY123", (home / ".env").read_text())

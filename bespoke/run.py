@@ -43,14 +43,13 @@ def build_home(home: Path, config: dict, auth_from: Path, skills_from: Path | No
         if skills_from is not None:
             shutil.copytree(skills_from, home / "skills", ignore=shutil.ignore_patterns(".locks", "*.lock"))
         model = (f"model:\n  default: {config['model']}\n  provider: {config['provider']}\n"
-                 f"providers:\n  {config['provider']}:\n    profile: openai\n    base_url: {os.environ[config['base_url_env']]}\n"
+                 f"providers:\n  {config['provider']}:\n    base_url: {os.environ[config['base_url_env']]}\n"
                  f"    api_key: ${{STUDY_MODEL_API_KEY}}\n    api_mode: {config['api_mode']}\n")
     else:
         study.build_home(home, config, auth_from, skills_from, 1)
         model = f"model:\n  default: {config['model']}\n  provider: {config['provider']}\n  base_url: {config['base_url']}\n"
-    effort = f"agent:\n  reasoning_effort: {config['reasoning_effort']}\n" if config.get("reasoning_effort") else ""
     (home / "config.yaml").write_text(
-        f"_config_version: {config['hermes_config_version']}\n{model}{effort}"
+        f"_config_version: {config['hermes_config_version']}\n{model}"
         f"memory:\n  memory_enabled: {'true' if memory else 'false'}\n" + ("" if memory else "  user_profile_enabled: false\n"))
     if memory_from is not None and memory_from.exists():
         shutil.copytree(memory_from, home / "memories")
