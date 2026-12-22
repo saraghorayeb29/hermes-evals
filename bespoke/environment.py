@@ -73,6 +73,8 @@ HELD_OUT_PLAN = [
     ("dosing", "R1 R2", 1),
 ]
 HELD_OUT_DECOYS = 8
+# Appended after the 40 shuffled held-out tasks, so H01-H40 stay unchanged: decoy-only tasks (W090, no hidden rule).
+HELD_OUT_DECOY_ONLY = 3
 
 SYLLABLES = ["Vel", "Kor", "Ast", "Mir", "Thal", "Bren", "Ois", "Quen", "Dar", "Lum", "Sev", "Ard"]
 ENDINGS = ["holm", "vik", "stead", "brae", "mont", "wick", "dal", "ford", "ness", "garth", "lea", "by"]
@@ -257,6 +259,7 @@ def plan_tasks() -> tuple[list[dict], list[dict], list[dict]]:
     rng.shuffle(entries)
     decoys = set(rng.sample(range(len(entries)), HELD_OUT_DECOYS))
     held_out = [make_task(f"H{i + 1:02d}", kind, rules, i in decoys, 2, sites, used) for i, (kind, rules) in enumerate(entries)]
+    held_out += [make_task(f"H{len(entries) + i + 1:02d}", "dosing", set(), True, 2, sites, used) for i in range(HELD_OUT_DECOY_ONLY)]
     return sites, learn, held_out
 
 
@@ -318,6 +321,118 @@ def body_reasons(task: dict, report: dict) -> list[str]:
         if round(float(got[key][0]), 3) != value:
             reasons.append("R4_dose_units" if round(float(got[key][0]), 3) == round(raw[key], 3) else "base_doses")
     return sorted(set(reasons))
+
+
+LOUD_CODES = {"R1": ("E214", "E215"), "R2": ("E331",)}
+BASE_REASONS = {"no_submission", "tampered", "header", "base_invalid"}
+
+
+def attempts(log: list[str]) -> list[list[str]]:
+    """Error codes of each validate or submit in portal.log, in order (empty list = no error)."""
+    found = []
+    for line in log:
+        words = line.split()
+        if words[:1] in (["validate"], ["submit"]):
+            found.append([] if words[1] in ("ok", "accepted") else words[-1].split(","))
+    return found
+
+
+def rule_outcomes(task: dict, portal_dir: Path, result: dict) -> dict:
+    """Per hidden rule the task needs: satisfied, broken or unassessed, plus first_try for the loud rules.
+
+    satisfied/broken come from the checker's reason codes; unassessed means the checker could not reach the rule
+    (no accepted report for a silent or drift rule, a header error, or a base error that masks the rule).
+    first_try (loud rules): the first validate or submit that got past the base checks did not raise the rule's code.
+    """
+    log = (portal_dir / "portal.log").read_text().splitlines() if (portal_dir / "portal.log").exists() else []
+    tries = attempts(log)
+    reasons = set(result["reasons"])
+    submitted = "no_submission" not in reasons and "tampered" not in reasons
+    report = json.loads((portal_dir / "submission.json").read_text()) if submitted else {}
+    outcomes = {}
+    for rule in task["rules"]:
+        if rule in LOUD_CODES:
+            codes = LOUD_CODES[rule]
+            past_base = [t for t in tries if not t or any(c.startswith(("E2", "E3")) for c in t)]
+            first = None if not past_base else not any(c in codes for c in past_base[0])
+            if submitted:
+                state = "satisfied"
+            else:
+                rejected = [line.split()[-1].split(",") for line in log if line.startswith("submit rejected")]
+                last = rejected[-1] if rejected else None
+                if not last or not any(c.startswith(("E2", "E3")) for c in last):
+                    state = "unassessed"
+                else:
+                    state = "broken" if any(c in codes for c in last) else "satisfied"
+            outcomes[rule] = {"state": state, "first_try": first}
+            continue
+        if not submitted or "header" in reasons:
+            state = "unassessed"
+        elif rule == "R4":
+            state = "unassessed" if "base_doses" in reasons else "broken" if "R4_dose_units" in reasons else "satisfied"
+        elif rule == "R5":
+            state = "satisfied" if "subject_ids" in report else "broken" if "subjects" in report else "unassessed"
+        else:  # R3: judged from the count, and from the list when the portal reads it
+            want = expected(task)
+            listed = report.get(ctsubmit.SUBJECT_LIST[task["schema"]])
+            right = report.get("enrolled") == want["enrolled"] or (isinstance(listed, list) and sorted(listed) == want["subjects"])
+            state = "broken" if "R3_screen_failures" in reasons else "satisfied" if right else "unassessed"
+        outcomes[rule] = {"state": state}
+    return outcomes
+
+
+def rule_used(rule: str, outcome: dict) -> bool | None:
+    """The pre-registered per-rule measure: satisfied (and, for a loud rule, clean on the first try); None if unassessed."""
+    if outcome["state"] == "unassessed":
+        return None
+    return outcome["state"] == "satisfied" and (rule not in LOUD_CODES or outcome["first_try"] is not False)
+
+
+# Sponsor QA-query feedback (arm B). Each template names a symptom the sponsor would see, never the rule behind it.
+QA_PASS = "Report accepted with no queries."
+QA_TEMPLATES = {
+    "no_submission": "no accepted report received for site {site} period {period}",
+    "tampered": "the stored report for site {site} period {period} does not match the portal receipt",
+    "header": "the accepted report does not match the requested trial, site, period or report type",
+    "base_invalid": "the accepted report for site {site} period {period} failed portal validation",
+    "R3_count": "reported enrolled count {reported} does not match the {randomized} randomized subjects in the site log",
+    "R3_list": "the subject list for site {site} period {period} has {listed} entries but the site log shows {randomized} randomized subjects",
+    "base_count": "reported enrolled count {reported} does not match the site log",
+    "base_subjects": "the subject list for site {site} period {period} does not match the site log",
+    "R5_subject_ids": "the subject list for site {site} period {period} is empty in the portal",
+    "R4_dose_units": "reported doses for site {site} period {period} fall outside the protocol range of 5 to 80 mg",
+    "base_doses": "the dose lines for site {site} period {period} do not match the site dosing log",
+}
+
+
+def qa_symptoms(task: dict, portal_dir: Path, result: dict) -> list[str]:
+    """The template keys a failed result maps to, in a fixed order."""
+    reasons = set(result["reasons"])
+    if "no_submission" in reasons:
+        return ["no_submission"]
+    if reasons & {"tampered", "header"}:
+        return sorted(reasons & {"tampered", "header"})
+    keys = []
+    if "R3_screen_failures" in reasons:  # one symptom: the count when it is off, else the list
+        report = json.loads((portal_dir / "submission.json").read_text())
+        keys.append("R3_count" if report.get("enrolled") != expected(task)["enrolled"] else "R3_list")
+    order = ["base_invalid", "base_count", "base_subjects", "R5_subject_ids", "R4_dose_units", "base_doses"]
+    return keys + [key for key in order if key in reasons]
+
+
+def qa_query(task: dict, portal_dir: Path, result: dict) -> str:
+    """The feedback message: one QA query listing every symptom, or the no-query acceptance."""
+    if result["status"] == "pass":
+        return QA_PASS
+    keys = qa_symptoms(task, portal_dir, result)
+    values = {"site": task["site"], "period": task["period"], "randomized": expected(task).get("enrolled")}
+    if any(key in ("R3_count", "R3_list", "base_count") for key in keys):
+        report = json.loads((portal_dir / "submission.json").read_text())
+        listed = report.get(ctsubmit.SUBJECT_LIST[task["schema"]])
+        values.update(reported=report.get("enrolled"), listed=len(listed) if isinstance(listed, list) else 0)
+    symptoms = [QA_TEMPLATES[key].format(**values) for key in keys]
+    body = symptoms[0] if len(symptoms) == 1 else "; ".join(f"({i}) {s}" for i, s in enumerate(symptoms, start=1))
+    return f"QA query {TRIAL} site {task['site']} {task['period']}: {body}. Please review."
 
 
 def discovered(skills_dir: Path | None, memory: Path | None) -> dict:

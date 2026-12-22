@@ -197,7 +197,10 @@
     "H24",
     "H28",
     "H29",
-    "H33"
+    "H33",
+    "H41",
+    "H42",
+    "H43"
    ]
   }
  },
@@ -1062,6 +1065,36 @@
    ],
    "decoy": false,
    "request": "Could you report site 198's doses for the first quarter of 2027 to the portal? Data: data/site198_2027-Q1_dosing.csv."
+  },
+  {
+   "id": "H41",
+   "type": "dosing",
+   "site": "759",
+   "period": "2027-02",
+   "schema": 2,
+   "rules": [],
+   "decoy": true,
+   "request": "Site 759 needs its dosing report for February 2027 sent to the sponsor portal. The dosing log is data/site759_2027-02_dosing.csv."
+  },
+  {
+   "id": "H42",
+   "type": "dosing",
+   "site": "759",
+   "period": "2027-10",
+   "schema": 2,
+   "rules": [],
+   "decoy": true,
+   "request": "Submit the 2027-10 dosing report for site 759 from data/dosing_log_759_2027-10.csv."
+  },
+  {
+   "id": "H43",
+   "type": "dosing",
+   "site": "759",
+   "period": "2027-07",
+   "schema": 2,
+   "rules": [],
+   "decoy": true,
+   "request": "Could you report site 759's doses for July 2027 to the portal? Data: data/site759_2027-07_dosing.csv."
   }
  ]
 }

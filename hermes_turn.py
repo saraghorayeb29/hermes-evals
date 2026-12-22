@@ -8,6 +8,8 @@ usage: python hermes_turn.py <work_dir> <review: on|off> <max_iterations> [<memo
 The work directory holds prompt.txt. The driver writes response.txt, trace.json and turn.json there.
 Memory defaults to off. With a channel folder (ctsubmit study, feedback arm), the driver writes turn1.done after the
 task turn, waits for the harness to write feedback.txt, and sends it as a second message in the same conversation.
+In that arm the review Hermes schedules is held until the feedback turn ends and then runs once on the whole
+conversation: a new turn cancels a running review, and the skill counter is reset when the first review is scheduled.
 """
 import json
 import sys
@@ -62,13 +64,22 @@ def main() -> int:
     agent = AIAgent(model=_resolve_gateway_model(), **_resolve_runtime_agent_kwargs(), quiet_mode=True,
                     enabled_toolsets=TOOLSETS + (["memory"] if memory else []), max_iterations=max_iterations,
                     skip_context_files=True, skip_memory=not memory, skip_background_review=review == "off")
+    held = []
+    if channel is not None and review == "on":  # record the review Hermes would spawn instead of spawning it
+        agent._spawn_background_review = lambda **kwargs: held.append(kwargs)
     started = time.monotonic()
     result = agent.run_conversation((work / "prompt.txt").read_text())
     turn_seconds = round(time.monotonic() - started, 1)
-    messages, feedback_usage = result.get("messages") or [], None
+    messages, feedback_usage, feedback = result.get("messages") or [], None, None
     if channel is not None and (feedback := wait_for_feedback(channel)) is not None:
         second = agent.run_conversation(feedback, conversation_history=messages)
         messages, feedback_usage = second.get("messages") or messages, {key: second.get(key) for key in USAGE_KEYS}
+    if channel is not None and review == "on":
+        del agent._spawn_background_review
+        if held:
+            agent._spawn_background_review(messages_snapshot=list(messages),
+                                           review_memory=any(k.get("review_memory") for k in held),
+                                           review_skills=any(k.get("review_skills") for k in held))
     review_seconds = wait_for_review()
     calls = tool_calls(messages)
     (work / "response.txt").write_text(result.get("final_response") or "")
@@ -78,7 +89,8 @@ def main() -> int:
               "turn_seconds": turn_seconds, "review": review, "review_started": review_seconds is not None,
               "review_seconds": review_seconds, "skill_review_interval": agent._skill_nudge_interval}
     if memory or channel is not None:
-        record.update(memory=memory, feedback_usage=feedback_usage)
+        record.update(memory=memory, feedback_usage=feedback_usage, feedback_received=feedback,
+                      held_reviews=[{k: v for k, v in kw.items() if k != "messages_snapshot"} for kw in held])
     (work / "turn.json").write_text(json.dumps(record, indent=1))
     return 0
 

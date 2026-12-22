@@ -1,0 +1,11 @@
+{
+ "hermes_ref": "b1db37d2b950d6baee178d0d329e94775af3c527",
+ "hermes_config_version": 54,
+ "model": "gpt-6-luna",
+ "provider": "study-responses",
+ "api_mode": "codex_responses",
+ "base_url_env": "STUDY_BASE_URL",
+ "api_key_env": "STUDY_API_KEY",
+ "reasoning_effort": "medium",
+ "quota_guard": null
+}

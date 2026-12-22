@@ -1,0 +1,66 @@
+{
+ "trial": "HVM-4471",
+ "schema": 2,
+ "sites": {
+  "606": {
+   "region": "NORD",
+   "ethics_ref": "EC-N8801-F",
+   "locale": "nb-TS-1997"
+  },
+  "295": {
+   "region": "NORD",
+   "ethics_ref": "EC-N2725-B",
+   "locale": "fr-TS-legacy"
+  },
+  "194": {
+   "region": "NORD",
+   "ethics_ref": "EC-N1064-A",
+   "locale": null
+  },
+  "630": {
+   "region": "NORD",
+   "ethics_ref": "EC-N9248-B",
+   "locale": null
+  },
+  "321": {
+   "region": "MERID",
+   "ethics_ref": "EC-M2318-H",
+   "locale": "de-TS-1999"
+  },
+  "589": {
+   "region": "MERID",
+   "ethics_ref": "EC-M4736-G",
+   "locale": null
+  },
+  "633": {
+   "region": "MERID",
+   "ethics_ref": "EC-M7889-A",
+   "locale": null
+  },
+  "659": {
+   "region": "MERID",
+   "ethics_ref": "EC-M1536-C",
+   "locale": null
+  },
+  "256": {
+   "region": "OCC",
+   "ethics_ref": "EC-O1798-E",
+   "locale": null
+  },
+  "759": {
+   "region": "OCC",
+   "ethics_ref": "EC-O9555-H",
+   "locale": "es-TS-legacy"
+  },
+  "494": {
+   "region": "OCC",
+   "ethics_ref": "EC-O2713-B",
+   "locale": null
+  },
+  "198": {
+   "region": "OCC",
+   "ethics_ref": "EC-O9234-A",
+   "locale": null
+  }
+ }
+}

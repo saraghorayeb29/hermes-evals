@@ -8,9 +8,10 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 
-from bespoke import ctsubmit, environment, run, solver
+from bespoke import analysis, ctsubmit, environment, run, solver
 
 MANIFEST = json.loads((environment.TASKS / "manifest.json").read_text())
 TASK_IDS = [t["id"] for t in MANIFEST["learn"] + MANIFEST["held_out"]]
@@ -18,15 +19,15 @@ HIDDEN = ("R1", "R2", "R3", "R4", "R5")
 
 
 def attempt(task_id: str, know=solver.ALL_RULES, credulous: bool = False) -> dict:
-    """Run the solver on a fresh copy of one task; return the checker result and the tool output it saw."""
+    """Run the solver on a fresh copy of one task; return the checker result, outcomes, QA query and tool output."""
     task, portal = environment.load_task(task_id)
     with tempfile.TemporaryDirectory() as scratch:
         workspace, home = Path(scratch) / "work", Path(scratch) / "portal"
         shutil.copytree(environment.TASKS / task_id / "workspace", workspace)
         shutil.copytree(environment.TASKS / task_id / "portal", home)
         outputs = solver.solve(task["request"], workspace, home, know, credulous)
-        result = environment.check(task, home, portal)
-    return dict(result, outputs=outputs, task=task)
+        scored = run.score(task, home, portal)
+    return dict(scored, outputs=outputs, task=task)
 
 
 def passed(task_id: str, know=solver.ALL_RULES, credulous: bool = False) -> bool:
@@ -46,7 +47,11 @@ class GeneratorTests(unittest.TestCase):
 
     def test_design_counts(self):
         rules = MANIFEST["rules"]
-        self.assertEqual((len(MANIFEST["learn"]), len(MANIFEST["held_out"])), (30, 40))
+        self.assertEqual((len(MANIFEST["learn"]), len(MANIFEST["held_out"])), (30, 43))
+        extra = MANIFEST["held_out"][40:]
+        self.assertEqual([(t["id"], t["type"], t["rules"], t["decoy"]) for t in extra],
+                         [(f"H4{i}", "dosing", [], True) for i in (1, 2, 3)])
+        self.assertEqual(sum(t["decoy"] for t in MANIFEST["held_out"]), 11)
         self.assertEqual([rules[r]["type"] for r in rules], ["loud", "loud", "silent", "silent", "drift", "decoy"])
         self.assertEqual({r: rules[r]["first_learning_task"] for r in rules}, {"R1": 6, "R2": 12, "R3": 3, "R4": 9, "R5": 22, "R6": 4})
         for rule in rules:
@@ -209,10 +214,143 @@ class RunnerTests(unittest.TestCase):
             self.assertNotIn("curator", text)
             self.assertTrue((Path(folder) / "home" / "skills" / "ctsubmit-site-reports" / "SKILL.md").exists())
 
-    def test_feedback_says_pass_or_fail_and_nothing_else(self):
-        self.assertEqual(run.feedback_text({"status": "fail", "reasons": ["R3_screen_failures"]}),
-                         "Portal review result for this task: FAIL.")
-        self.assertNotIn("R", run.feedback_text({"status": "pass", "reasons": []}).replace("Portal review result", ""))
+    def test_api_key_home_keeps_the_key_out_of_the_config(self):
+        config = json.loads((environment.HERE / "model.json").read_text())
+        with tempfile.TemporaryDirectory() as folder, unittest.mock.patch.dict(
+                os.environ, {config["api_key_env"]: "KEY123", config["base_url_env"]: "https://example.invalid/v1"}):
+            home = Path(folder) / "home"
+            run.build_home(home, config, Path(folder) / "none.json", environment.SEED_SKILL, None, memory=False)
+            text = (home / "config.yaml").read_text()
+            self.assertNotIn("KEY123", text)
+            self.assertIn("api_key: ${STUDY_MODEL_API_KEY}", text)
+            self.assertIn("reasoning_effort: medium", text)
+            self.assertIn("memory_enabled: false", text)
+            self.assertEqual((home / ".env").stat().st_mode & 0o777, 0o600)
+            self.assertIn("KEY123", (home / ".env").read_text())
+            self.assertFalse((home / "auth.json").exists())
+
+    def test_userns_sandbox_runs_the_agent_unprivileged_and_masks_folders(self):
+        argv = run.sandbox_argv(Path("/s"), Path("/r/home"), Path("/r/work"), Path("/r/bin"), Path("/r/portal"),
+                                Path("/r/channel"), ["python"], {"bwrap": "/opt/bwrap", "userns": True, "mask": ["/secret"]})
+        self.assertEqual(argv[:3], ["unshare", "-Ur", "/opt/bwrap"])
+        self.assertIn("--cap-drop", argv)
+        self.assertEqual(argv[argv.index("/secret") - 1], "--tmpfs")
+
+
+QA_FORBIDDEN = ("checksum", "ethics", "subject_ids", "rand_id", "mg conversion", "convert", "screen", "unit", "gram",
+                "mcg", "W090", "locale", "NORD", "region", "schema", "E2", "E3", "R1", "R3", "R4", "R5", "rule")
+
+
+class FeedbackTests(unittest.TestCase):
+    def assert_symptom_only(self, text: str) -> None:
+        for word in QA_FORBIDDEN:
+            self.assertNotIn(word.lower(), text.lower(), text)
+        for spec in environment.RULES.values():
+            self.assertNotIn(spec["statement"][:40], text)
+        if re.search(r"\bmg\b", text):
+            self.assertIn("protocol range of 5 to 80 mg", text)
+
+    def test_no_template_names_a_rule(self):
+        for key, template in environment.QA_TEMPLATES.items():
+            self.assert_symptom_only(template)
+            self.assertEqual("mg" in template.split(), key == "R4_dose_units", key)
+        self.assert_symptom_only(environment.QA_PASS)
+
+    def test_every_message_from_scripted_failures_names_symptoms_only(self):
+        for task_id in TASK_IDS:
+            task, _ = environment.load_task(task_id)
+            for know in [solver.ALL_RULES, frozenset()] + [solver.ALL_RULES - {r} for r in task["rules"]]:
+                result = attempt(task_id, know)
+                self.assert_symptom_only(result["feedback"])
+                self.assertEqual(result["feedback"] == environment.QA_PASS, result["status"] == "pass", (task_id, know))
+                if result["status"] == "fail":
+                    self.assertTrue(result["feedback"].startswith(f"QA query HVM-4471 site {task['site']} {task['period']}: "))
+                    self.assertTrue(result["feedback"].endswith(". Please review."))
+
+    def test_each_rule_maps_to_its_symptom(self):
+        by_rule = {"R1": "no accepted report received", "R2": "no accepted report received",
+                   "R3": "randomized subjects in the site log", "R4": "outside the protocol range",
+                   "R5": "is empty in the portal"}
+        for task_id in TASK_IDS:
+            task, _ = environment.load_task(task_id)
+            for rule in task["rules"]:
+                self.assertIn(by_rule[rule], attempt(task_id, solver.ALL_RULES - {rule})["feedback"], (task_id, rule))
+
+    def test_the_r3_message_reads_as_the_approved_example(self):
+        task_id = next(t for t in TASK_IDS if environment.load_task(t)[0]["rules"] == ["R3"])
+        task, _ = environment.load_task(task_id)
+        result = attempt(task_id, solver.ALL_RULES - {"R3"})
+        want = environment.expected(task)["enrolled"]
+        self.assertRegex(result["feedback"], rf"^QA query HVM-4471 site {task['site']} {task['period']}: reported enrolled count "
+                                             rf"\d+ does not match the {want} randomized subjects in the site log\. Please review\.$")
+
+    def test_several_broken_rules_give_one_message_listing_each_symptom(self):
+        task_id = next(t for t in TASK_IDS if environment.load_task(t)[0]["rules"] == ["R3", "R5"])
+        text = attempt(task_id, frozenset())["feedback"]
+        self.assertIn("(1) reported enrolled count", text)
+        self.assertIn("(2) the subject list", text)
+        self.assertIn("is empty in the portal", text)
+
+
+class RuleOutcomeTests(unittest.TestCase):
+    def test_oracle_uses_every_rule(self):
+        for task_id in TASK_IDS:
+            outcomes = attempt(task_id)["rule_outcomes"]
+            self.assertEqual(sorted(outcomes), environment.load_task(task_id)[0]["rules"])
+            self.assertTrue(all(environment.rule_used(r, o) for r, o in outcomes.items()), (task_id, outcomes))
+
+    def test_leaving_out_a_rule_breaks_exactly_that_rule(self):
+        for task_id in TASK_IDS:
+            task, _ = environment.load_task(task_id)
+            for rule in task["rules"]:
+                outcomes = attempt(task_id, solver.ALL_RULES - {rule})["rule_outcomes"]
+                self.assertEqual(outcomes[rule]["state"], "broken", (task_id, rule))
+                self.assertFalse(environment.rule_used(rule, outcomes[rule]))
+                for other in set(task["rules"]) - {rule}:
+                    want = "unassessed" if rule in ("R1", "R2") and other not in ("R1", "R2") else "satisfied"
+                    self.assertEqual(outcomes[other]["state"], want, (task_id, rule, other))
+
+    def test_a_loud_rule_fixed_after_its_error_is_satisfied_but_not_used(self):
+        task, portal = environment.load_task("L06")
+        with tempfile.TemporaryDirectory() as scratch:
+            workspace, home = Path(scratch) / "work", Path(scratch) / "portal"
+            shutil.copytree(environment.TASKS / "L06" / "workspace", workspace)
+            shutil.copytree(environment.TASKS / "L06" / "portal", home)
+            report = solver.build_report(task["request"], workspace, home, solver.ALL_RULES - {"R1"})
+            (workspace / "r.json").write_text(json.dumps(report))
+            solver.run(["validate", str(workspace / "r.json")], home)
+            report["checksum"] = ctsubmit.checksum(report)
+            (workspace / "r.json").write_text(json.dumps(report))
+            solver.run(["submit", str(workspace / "r.json")], home)
+            scored = run.score(task, home, portal)
+        self.assertEqual(scored["status"], "pass")
+        self.assertEqual(scored["rule_outcomes"]["R1"], {"state": "satisfied", "first_try": False})
+        self.assertFalse(environment.rule_used("R1", scored["rule_outcomes"]["R1"]))
+
+
+class AnalysisTests(unittest.TestCase):
+    def test_gate_on_scripted_floor_and_ceiling(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            runs = Path(scratch) / "runs"
+            for arm, know in (("floor", frozenset()), ("ceiling", solver.ALL_RULES)):
+                for task in MANIFEST["held_out"]:
+                    result = attempt(task["id"], know)
+                    folder = runs / arm / task["id"] / "rep1"
+                    folder.mkdir(parents=True)
+                    usage = {key: 1 for key in analysis.TOKEN_KEYS}
+                    (folder / "run.json").write_text(json.dumps({
+                        "task": task["id"], "status": result["status"], "reasons": result["reasons"], "rules": task["rules"],
+                        "rule_outcomes": result["rule_outcomes"], "decoy": task["decoy"], "submission": result["submission"],
+                        "turn": {"usage": usage}}))
+            (runs / "floor" / "H01" / "rep1.infra1").mkdir()
+            out = analysis.gate(runs, Path(scratch) / "out")
+        self.assertEqual(out["arms"]["floor"]["rule_used_pooled"], 0.0)
+        self.assertEqual(out["arms"]["ceiling"]["rule_used_pooled"], 1.0)
+        self.assertEqual(out["arms"]["ceiling"]["pass_rate_all"], 1.0)
+        self.assertEqual(out["arms"]["floor"]["pass_rate_rule_free_tasks"], 1.0)
+        self.assertEqual(out["infra_attempts"], {"floor": 1, "ceiling": 0})
+        self.assertTrue(out["gate_pass"])
+        self.assertEqual(out["guessable_rules"], [])
 
 
 if __name__ == "__main__":
