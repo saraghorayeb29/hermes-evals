@@ -1,0 +1,12 @@
+{
+ "max_iterations": 40,
+ "timeout_seconds": 1500,
+ "learn_runs": {"A": {"feedback": false}, "B": {"feedback": true}},
+ "checkpoints": [0, 8, 15, 21, 23, 30],
+ "evaluation": {
+  "floor_ceiling": {"arms": ["floor", "ceiling"], "tasks": "held_out", "repeats": 1},
+  "final": {"arms": ["A30", "B30"], "tasks": "held_out", "repeats": 1},
+  "intermediate": {"arms": ["A08", "A15", "A21", "A23", "B08", "B15", "B21", "B23"], "tasks": "held_out_subset", "repeats": 1}
+ },
+ "held_out_subset": ["H22", "H40", "H02", "H14", "H19", "H31", "H20", "H36", "H03", "H23", "H18", "H24", "H06", "H11"]
+}
