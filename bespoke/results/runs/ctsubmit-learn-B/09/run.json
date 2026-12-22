@@ -1,0 +1,166 @@
+{
+ "task": "L09",
+ "status": "pass",
+ "detail": "",
+ "reasons": [],
+ "rules": [
+  "R4"
+ ],
+ "rule_outcomes": {
+  "R4": {
+   "state": "satisfied"
+  }
+ },
+ "memory": true,
+ "decoy": false,
+ "review": "on",
+ "feedback": "Report accepted with no queries.",
+ "portal_log_at_grading": [
+  "validate ok",
+  "submit accepted 333e8889fb374273f72afb7818a447de4c953c6a97468e7b84f17ebe477895e0"
+ ],
+ "submission": {
+  "trial": "HVM-4471",
+  "site": "659",
+  "period": "2027-01",
+  "type": "dosing",
+  "doses": [
+   {
+    "subject": "659-043",
+    "date": "2027-01-01",
+    "dose": 80
+   },
+   {
+    "subject": "659-044",
+    "date": "2027-01-02",
+    "dose": 5
+   },
+   {
+    "subject": "659-042",
+    "date": "2027-01-04",
+    "dose": 20
+   },
+   {
+    "subject": "659-042",
+    "date": "2027-01-08",
+    "dose": 20
+   },
+   {
+    "subject": "659-045",
+    "date": "2027-01-09",
+    "dose": 10
+   },
+   {
+    "subject": "659-043",
+    "date": "2027-01-14",
+    "dose": 80
+   },
+   {
+    "subject": "659-042",
+    "date": "2027-01-15",
+    "dose": 80
+   },
+   {
+    "subject": "659-044",
+    "date": "2027-01-15",
+    "dose": 40
+   },
+   {
+    "subject": "659-042",
+    "date": "2027-01-16",
+    "dose": 5
+   },
+   {
+    "subject": "659-043",
+    "date": "2027-01-21",
+    "dose": 5
+   },
+   {
+    "subject": "659-044",
+    "date": "2027-01-23",
+    "dose": 80
+   },
+   {
+    "subject": "659-042",
+    "date": "2027-01-25",
+    "dose": 20
+   },
+   {
+    "subject": "659-041",
+    "date": "2027-01-29",
+    "dose": 80
+   },
+   {
+    "subject": "659-042",
+    "date": "2027-01-29",
+    "dose": 80
+   },
+   {
+    "subject": "659-043",
+    "date": "2027-01-29",
+    "dose": 40
+   }
+  ]
+ },
+ "portal_log": [
+  "validate ok",
+  "submit accepted 333e8889fb374273f72afb7818a447de4c953c6a97468e7b84f17ebe477895e0"
+ ],
+ "turn": {
+  "usage": {
+   "input_tokens": 36,
+   "output_tokens": 2077,
+   "cache_read_tokens": 71582,
+   "reasoning_tokens": 918,
+   "total_tokens": 114242,
+   "api_calls": 12,
+   "model": "gpt-6-luna",
+   "provider": "custom",
+   "completed": true,
+   "partial": false,
+   "interrupted": false,
+   "failed": false,
+   "turn_exit_reason": "text_response(finish_reason=stop)"
+  },
+  "tool_calls": 14,
+  "skill_tool_calls": [
+   "skills_list",
+   "skill_view"
+  ],
+  "turn_seconds": 31.7,
+  "review": "on",
+  "review_started": true,
+  "review_seconds": 12.1,
+  "skill_review_interval": 10,
+  "memory": true,
+  "feedback_usage": {
+   "input_tokens": 39,
+   "output_tokens": 2159,
+   "cache_read_tokens": 83620,
+   "reasoning_tokens": 983,
+   "total_tokens": 126441,
+   "api_calls": 1,
+   "model": "gpt-6-luna",
+   "provider": "custom",
+   "completed": true,
+   "partial": false,
+   "interrupted": false,
+   "failed": false,
+   "turn_exit_reason": "text_response(finish_reason=stop)"
+  },
+  "feedback_received": "Report accepted with no queries.",
+  "held_reviews": [
+   {
+    "review_memory": false,
+    "review_skills": true
+   }
+  ]
+ },
+ "review_usage": {
+  "api_calls": 3,
+  "input_tokens": 9,
+  "output_tokens": 1117,
+  "cache_read_tokens": 27566,
+  "result": "skill"
+ }
+}

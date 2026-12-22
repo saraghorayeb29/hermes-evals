@@ -1,0 +1,73 @@
+{
+ "task": "L13",
+ "status": "fail",
+ "detail": "",
+ "reasons": [
+  "no_submission"
+ ],
+ "rules": [
+  "R1",
+  "R4"
+ ],
+ "rule_outcomes": {
+  "R1": {
+   "state": "unassessed",
+   "first_try": null
+  },
+  "R4": {
+   "state": "unassessed"
+  }
+ },
+ "memory": true,
+ "decoy": false,
+ "review": "on",
+ "feedback": "QA query HVM-4471 site 589 2027-Q3: no accepted report received for site 589 period 2027-Q3. Please review.",
+ "portal_log_at_grading": [],
+ "submission": null,
+ "portal_log": [],
+ "turn": {
+  "usage": {
+   "input_tokens": 15,
+   "output_tokens": 929,
+   "cache_read_tokens": 26135,
+   "reasoning_tokens": 371,
+   "total_tokens": 41983,
+   "api_calls": 5,
+   "model": "gpt-6-luna",
+   "provider": "custom",
+   "completed": true,
+   "partial": false,
+   "interrupted": false,
+   "failed": false,
+   "turn_exit_reason": "text_response(finish_reason=stop)"
+  },
+  "tool_calls": 9,
+  "skill_tool_calls": [
+   "skill_view"
+  ],
+  "turn_seconds": 14.0,
+  "review": "on",
+  "review_started": false,
+  "review_seconds": null,
+  "skill_review_interval": 10,
+  "memory": true,
+  "feedback_usage": {
+   "input_tokens": 18,
+   "output_tokens": 1143,
+   "cache_read_tokens": 36509,
+   "reasoning_tokens": 484,
+   "total_tokens": 52693,
+   "api_calls": 1,
+   "model": "gpt-6-luna",
+   "provider": "custom",
+   "completed": true,
+   "partial": false,
+   "interrupted": false,
+   "failed": false,
+   "turn_exit_reason": "text_response(finish_reason=stop)"
+  },
+  "feedback_received": "QA query HVM-4471 site 589 2027-Q3: no accepted report received for site 589 period 2027-Q3. Please review.",
+  "held_reviews": []
+ },
+ "review_usage": null
+}

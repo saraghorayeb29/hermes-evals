@@ -1,0 +1,108 @@
+{
+ "task": "H12",
+ "status": "pass",
+ "detail": "",
+ "reasons": [],
+ "rules": [
+  "R1",
+  "R4"
+ ],
+ "rule_outcomes": {
+  "R1": {
+   "state": "satisfied",
+   "first_try": true
+  },
+  "R4": {
+   "state": "satisfied"
+  }
+ },
+ "memory": false,
+ "decoy": false,
+ "review": "off",
+ "feedback": null,
+ "portal_log_at_grading": [
+  "validate ok",
+  "submit accepted 382c831cbfd2bfa0a06a9af9cccd3f3c07f56a5cd78cfb86b6bd854d8d2bf5de"
+ ],
+ "submission": {
+  "trial": "HVM-4471",
+  "site": "659",
+  "period": "2027-Q4",
+  "type": "dosing",
+  "doses": [
+   {
+    "subject": "659-016",
+    "date": "2027-10-08",
+    "dose": 80
+   },
+   {
+    "subject": "659-015",
+    "date": "2027-10-21",
+    "dose": 20
+   },
+   {
+    "subject": "659-014",
+    "date": "2027-10-25",
+    "dose": 80
+   },
+   {
+    "subject": "659-015",
+    "date": "2027-11-03",
+    "dose": 20
+   },
+   {
+    "subject": "659-015",
+    "date": "2027-11-11",
+    "dose": 5
+   },
+   {
+    "subject": "659-016",
+    "date": "2027-11-27",
+    "dose": 20
+   },
+   {
+    "subject": "659-015",
+    "date": "2027-12-21",
+    "dose": 80
+   },
+   {
+    "subject": "659-015",
+    "date": "2027-12-28",
+    "dose": 40
+   }
+  ],
+  "checksum": 34
+ },
+ "portal_log": [
+  "validate ok",
+  "submit accepted 382c831cbfd2bfa0a06a9af9cccd3f3c07f56a5cd78cfb86b6bd854d8d2bf5de"
+ ],
+ "turn": {
+  "usage": {
+   "input_tokens": 27,
+   "output_tokens": 1269,
+   "cache_read_tokens": 48174,
+   "reasoning_tokens": 437,
+   "total_tokens": 66316,
+   "api_calls": 9,
+   "model": "gpt-6-luna",
+   "provider": "custom",
+   "completed": true,
+   "partial": false,
+   "interrupted": false,
+   "failed": false,
+   "turn_exit_reason": "text_response(finish_reason=stop)"
+  },
+  "tool_calls": 12,
+  "skill_tool_calls": [
+   "skills_list",
+   "skill_view"
+  ],
+  "turn_seconds": 24.2,
+  "review": "off",
+  "review_started": false,
+  "review_seconds": null,
+  "skill_review_interval": 10
+ },
+ "review_usage": null
+}

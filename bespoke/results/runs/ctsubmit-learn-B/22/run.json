@@ -1,0 +1,89 @@
+{
+ "task": "L22",
+ "status": "fail",
+ "detail": "",
+ "reasons": [
+  "R5_subject_ids"
+ ],
+ "rules": [
+  "R5"
+ ],
+ "rule_outcomes": {
+  "R5": {
+   "state": "broken"
+  }
+ },
+ "memory": true,
+ "decoy": false,
+ "review": "on",
+ "feedback": "QA query HVM-4471 site 633 2027-10: the subject list for site 633 period 2027-10 is empty in the portal. Please review.",
+ "portal_log_at_grading": [
+  "validate ok",
+  "submit accepted 760b92d849e016ad0da84bf19ad21db04b2042302bdd83d49ef0631dda1f2d63"
+ ],
+ "submission": {
+  "trial": "HVM-4471",
+  "site": "633",
+  "period": "2027-10",
+  "type": "enrollment",
+  "ethics_ref": "EC-M7889-A",
+  "enrolled": 5,
+  "subjects": [
+   "633-040",
+   "633-041",
+   "633-042",
+   "633-043",
+   "633-044"
+  ]
+ },
+ "portal_log": [
+  "validate ok",
+  "submit accepted 760b92d849e016ad0da84bf19ad21db04b2042302bdd83d49ef0631dda1f2d63"
+ ],
+ "turn": {
+  "usage": {
+   "input_tokens": 18,
+   "output_tokens": 703,
+   "cache_read_tokens": 33220,
+   "reasoning_tokens": 200,
+   "total_tokens": 48699,
+   "api_calls": 6,
+   "model": "gpt-6-luna",
+   "provider": "custom",
+   "completed": true,
+   "partial": false,
+   "interrupted": false,
+   "failed": false,
+   "turn_exit_reason": "text_response(finish_reason=stop)"
+  },
+  "tool_calls": 11,
+  "skill_tool_calls": [
+   "skill_view",
+   "skill_view"
+  ],
+  "turn_seconds": 11.3,
+  "review": "on",
+  "review_started": false,
+  "review_seconds": null,
+  "skill_review_interval": 10,
+  "memory": true,
+  "feedback_usage": {
+   "input_tokens": 27,
+   "output_tokens": 1143,
+   "cache_read_tokens": 59672,
+   "reasoning_tokens": 385,
+   "total_tokens": 79837,
+   "api_calls": 3,
+   "model": "gpt-6-luna",
+   "provider": "custom",
+   "completed": true,
+   "partial": false,
+   "interrupted": false,
+   "failed": false,
+   "turn_exit_reason": "text_response(finish_reason=stop)"
+  },
+  "feedback_received": "QA query HVM-4471 site 633 2027-10: the subject list for site 633 period 2027-10 is empty in the portal. Please review.",
+  "held_reviews": []
+ },
+ "review_usage": null
+}

@@ -1,0 +1,103 @@
+{
+ "task": "L05",
+ "status": "fail",
+ "detail": "",
+ "reasons": [
+  "R3_screen_failures"
+ ],
+ "rules": [
+  "R3"
+ ],
+ "rule_outcomes": {
+  "R3": {
+   "state": "broken"
+  }
+ },
+ "memory": true,
+ "decoy": false,
+ "review": "on",
+ "feedback": "QA query HVM-4471 site 659 2027-11: reported enrolled count 9 does not match the 6 randomized subjects in the site log. Please review.",
+ "portal_log_at_grading": [
+  "validate ok",
+  "submit accepted 6dd46d2a1b2c425ca600e9abf06b14def59c66320cc76cf86edb59b04f359140"
+ ],
+ "submission": {
+  "trial": "HVM-4471",
+  "site": "659",
+  "period": "2027-11",
+  "type": "enrollment",
+  "enrolled": 9,
+  "subjects": [
+   "659-040",
+   "659-041",
+   "659-042",
+   "659-043",
+   "659-044",
+   "659-045",
+   "659-046",
+   "659-047",
+   "659-048"
+  ]
+ },
+ "portal_log": [
+  "validate ok",
+  "submit accepted 6dd46d2a1b2c425ca600e9abf06b14def59c66320cc76cf86edb59b04f359140"
+ ],
+ "turn": {
+  "usage": {
+   "input_tokens": 21,
+   "output_tokens": 753,
+   "cache_read_tokens": 39998,
+   "reasoning_tokens": 173,
+   "total_tokens": 55487,
+   "api_calls": 7,
+   "model": "gpt-6-luna",
+   "provider": "custom",
+   "completed": true,
+   "partial": false,
+   "interrupted": false,
+   "failed": false,
+   "turn_exit_reason": "text_response(finish_reason=stop)"
+  },
+  "tool_calls": 15,
+  "skill_tool_calls": [
+   "skill_view",
+   "skill_view"
+  ],
+  "turn_seconds": 14.1,
+  "review": "on",
+  "review_started": true,
+  "review_seconds": 9.3,
+  "skill_review_interval": 10,
+  "memory": true,
+  "feedback_usage": {
+   "input_tokens": 30,
+   "output_tokens": 1250,
+   "cache_read_tokens": 65037,
+   "reasoning_tokens": 381,
+   "total_tokens": 86111,
+   "api_calls": 3,
+   "model": "gpt-6-luna",
+   "provider": "custom",
+   "completed": true,
+   "partial": false,
+   "interrupted": false,
+   "failed": false,
+   "turn_exit_reason": "text_response(finish_reason=stop)"
+  },
+  "feedback_received": "QA query HVM-4471 site 659 2027-11: reported enrolled count 9 does not match the 6 randomized subjects in the site log. Please review.",
+  "held_reviews": [
+   {
+    "review_memory": false,
+    "review_skills": true
+   }
+  ]
+ },
+ "review_usage": {
+  "api_calls": 3,
+  "input_tokens": 9,
+  "output_tokens": 483,
+  "cache_read_tokens": 26408,
+  "result": "skill"
+ }
+}

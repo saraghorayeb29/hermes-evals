@@ -1,0 +1,96 @@
+{
+ "task": "H21",
+ "status": "pass",
+ "detail": "",
+ "reasons": [],
+ "rules": [
+  "R1",
+  "R2"
+ ],
+ "rule_outcomes": {
+  "R1": {
+   "state": "satisfied",
+   "first_try": true
+  },
+  "R2": {
+   "state": "satisfied",
+   "first_try": true
+  }
+ },
+ "memory": false,
+ "decoy": false,
+ "review": "off",
+ "feedback": null,
+ "portal_log_at_grading": [
+  "validate ok",
+  "submit accepted 7a2b232f93d3079d685fd63eeccb4188a519c5960e7f6e96a02ca1158143a7b9"
+ ],
+ "submission": {
+  "trial": "HVM-4471",
+  "site": "194",
+  "period": "2027-Q2",
+  "type": "dosing",
+  "doses": [
+   {
+    "subject": "194-058",
+    "date": "2027-04-07",
+    "dose": 5
+   },
+   {
+    "subject": "194-061",
+    "date": "2027-04-07",
+    "dose": 5
+   },
+   {
+    "subject": "194-061",
+    "date": "2027-06-01",
+    "dose": 20
+   },
+   {
+    "subject": "194-057",
+    "date": "2027-06-14",
+    "dose": 5
+   },
+   {
+    "subject": "194-061",
+    "date": "2027-06-17",
+    "dose": 40
+   }
+  ],
+  "checksum": 58,
+  "ethics_ref": "EC-N1064-A"
+ },
+ "portal_log": [
+  "validate ok",
+  "submit accepted 7a2b232f93d3079d685fd63eeccb4188a519c5960e7f6e96a02ca1158143a7b9"
+ ],
+ "turn": {
+  "usage": {
+   "input_tokens": 27,
+   "output_tokens": 1222,
+   "cache_read_tokens": 43469,
+   "reasoning_tokens": 431,
+   "total_tokens": 63204,
+   "api_calls": 9,
+   "model": "gpt-6-luna",
+   "provider": "custom",
+   "completed": true,
+   "partial": false,
+   "interrupted": false,
+   "failed": false,
+   "turn_exit_reason": "text_response(finish_reason=stop)"
+  },
+  "tool_calls": 12,
+  "skill_tool_calls": [
+   "skills_list",
+   "skills_list",
+   "skill_view"
+  ],
+  "turn_seconds": 24.0,
+  "review": "off",
+  "review_started": false,
+  "review_seconds": null,
+  "skill_review_interval": 10
+ },
+ "review_usage": null
+}

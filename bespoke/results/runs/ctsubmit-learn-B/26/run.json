@@ -1,0 +1,108 @@
+{
+ "task": "L26",
+ "status": "fail",
+ "detail": "",
+ "reasons": [
+  "R5_subject_ids"
+ ],
+ "rules": [
+  "R2",
+  "R5"
+ ],
+ "rule_outcomes": {
+  "R2": {
+   "state": "satisfied",
+   "first_try": true
+  },
+  "R5": {
+   "state": "broken"
+  }
+ },
+ "memory": true,
+ "decoy": false,
+ "review": "on",
+ "feedback": "QA query HVM-4471 site 630 2027-03: the subject list for site 630 period 2027-03 is empty in the portal. Please review.",
+ "portal_log_at_grading": [
+  "validate ok",
+  "submit accepted 33e7bac93ffd986448488710d3f353a2713e7a969958290ab7f6637ca0961877"
+ ],
+ "submission": {
+  "trial": "HVM-4471",
+  "site": "630",
+  "period": "2027-03",
+  "type": "enrollment",
+  "ethics_ref": "EC-N9248-B",
+  "enrolled": 7,
+  "subjects": [
+   "630-043",
+   "630-044",
+   "630-045",
+   "630-046",
+   "630-047",
+   "630-048",
+   "630-049"
+  ]
+ },
+ "portal_log": [
+  "validate ok",
+  "submit accepted 33e7bac93ffd986448488710d3f353a2713e7a969958290ab7f6637ca0961877",
+  "validate ok"
+ ],
+ "turn": {
+  "usage": {
+   "input_tokens": 24,
+   "output_tokens": 722,
+   "cache_read_tokens": 48598,
+   "reasoning_tokens": 169,
+   "total_tokens": 64266,
+   "api_calls": 8,
+   "model": "gpt-6-luna",
+   "provider": "custom",
+   "completed": true,
+   "partial": false,
+   "interrupted": false,
+   "failed": false,
+   "turn_exit_reason": "text_response(finish_reason=stop)"
+  },
+  "tool_calls": 14,
+  "skill_tool_calls": [
+   "skills_list",
+   "skill_view"
+  ],
+  "turn_seconds": 17.5,
+  "review": "on",
+  "review_started": true,
+  "review_seconds": 13.5,
+  "skill_review_interval": 10,
+  "memory": true,
+  "feedback_usage": {
+   "input_tokens": 33,
+   "output_tokens": 1434,
+   "cache_read_tokens": 71966,
+   "reasoning_tokens": 578,
+   "total_tokens": 95163,
+   "api_calls": 3,
+   "model": "gpt-6-luna",
+   "provider": "custom",
+   "completed": true,
+   "partial": false,
+   "interrupted": false,
+   "failed": false,
+   "turn_exit_reason": "text_response(finish_reason=stop)"
+  },
+  "feedback_received": "QA query HVM-4471 site 630 2027-03: the subject list for site 630 period 2027-03 is empty in the portal. Please review.",
+  "held_reviews": [
+   {
+    "review_memory": false,
+    "review_skills": true
+   }
+  ]
+ },
+ "review_usage": {
+  "api_calls": 4,
+  "input_tokens": 12,
+  "output_tokens": 1184,
+  "cache_read_tokens": 33649,
+  "result": "skill"
+ }
+}

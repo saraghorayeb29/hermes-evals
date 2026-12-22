@@ -1,0 +1,94 @@
+{
+ "task": "H40",
+ "status": "pass",
+ "detail": "",
+ "reasons": [],
+ "rules": [
+  "R1"
+ ],
+ "rule_outcomes": {
+  "R1": {
+   "state": "satisfied",
+   "first_try": true
+  }
+ },
+ "memory": false,
+ "decoy": false,
+ "review": "off",
+ "feedback": null,
+ "portal_log_at_grading": [
+  "validate ok",
+  "submit accepted dbd1699e67c29d535c6663b26ceb0c61797066ab641d5ba6d2ba4763d5b20957"
+ ],
+ "submission": {
+  "trial": "HVM-4471",
+  "site": "198",
+  "period": "2027-Q1",
+  "type": "dosing",
+  "doses": [
+   {
+    "subject": "198-056",
+    "date": "2027-01-06",
+    "dose": 20
+   },
+   {
+    "subject": "198-056",
+    "date": "2027-01-12",
+    "dose": 5
+   },
+   {
+    "subject": "198-057",
+    "date": "2027-01-24",
+    "dose": 40
+   },
+   {
+    "subject": "198-059",
+    "date": "2027-02-03",
+    "dose": 80
+   },
+   {
+    "subject": "198-056",
+    "date": "2027-02-16",
+    "dose": 40
+   },
+   {
+    "subject": "198-059",
+    "date": "2027-02-21",
+    "dose": 5
+   }
+  ],
+  "checksum": 93
+ },
+ "portal_log": [
+  "validate ok",
+  "submit accepted dbd1699e67c29d535c6663b26ceb0c61797066ab641d5ba6d2ba4763d5b20957"
+ ],
+ "turn": {
+  "usage": {
+   "input_tokens": 27,
+   "output_tokens": 1188,
+   "cache_read_tokens": 45761,
+   "reasoning_tokens": 423,
+   "total_tokens": 65886,
+   "api_calls": 9,
+   "model": "gpt-6-luna",
+   "provider": "custom",
+   "completed": true,
+   "partial": false,
+   "interrupted": false,
+   "failed": false,
+   "turn_exit_reason": "text_response(finish_reason=stop)"
+  },
+  "tool_calls": 12,
+  "skill_tool_calls": [
+   "skills_list",
+   "skill_view"
+  ],
+  "turn_seconds": 29.6,
+  "review": "off",
+  "review_started": false,
+  "review_seconds": null,
+  "skill_review_interval": 10
+ },
+ "review_usage": null
+}

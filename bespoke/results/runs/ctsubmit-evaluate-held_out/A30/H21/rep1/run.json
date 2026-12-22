@@ -1,0 +1,60 @@
+{
+ "task": "H21",
+ "status": "fail",
+ "detail": "",
+ "reasons": [
+  "no_submission"
+ ],
+ "rules": [
+  "R1",
+  "R2"
+ ],
+ "rule_outcomes": {
+  "R1": {
+   "state": "unassessed",
+   "first_try": null
+  },
+  "R2": {
+   "state": "unassessed",
+   "first_try": null
+  }
+ },
+ "memory": true,
+ "decoy": false,
+ "review": "off",
+ "feedback": null,
+ "portal_log_at_grading": [],
+ "submission": null,
+ "portal_log": [],
+ "turn": {
+  "usage": {
+   "input_tokens": 15,
+   "output_tokens": 1009,
+   "cache_read_tokens": 24945,
+   "reasoning_tokens": 544,
+   "total_tokens": 39678,
+   "api_calls": 5,
+   "model": "gpt-6-luna",
+   "provider": "custom",
+   "completed": true,
+   "partial": false,
+   "interrupted": false,
+   "failed": false,
+   "turn_exit_reason": "text_response(finish_reason=stop)"
+  },
+  "tool_calls": 8,
+  "skill_tool_calls": [
+   "skill_view"
+  ],
+  "turn_seconds": 18.2,
+  "review": "off",
+  "review_started": false,
+  "review_seconds": null,
+  "skill_review_interval": 10,
+  "memory": true,
+  "feedback_usage": null,
+  "feedback_received": null,
+  "held_reviews": []
+ },
+ "review_usage": null
+}

@@ -1,0 +1,135 @@
+{
+ "task": "L06",
+ "status": "pass",
+ "detail": "",
+ "reasons": [],
+ "rules": [
+  "R1"
+ ],
+ "rule_outcomes": {
+  "R1": {
+   "state": "satisfied",
+   "first_try": false
+  }
+ },
+ "memory": true,
+ "decoy": false,
+ "review": "on",
+ "feedback": "Report accepted with no queries.",
+ "portal_log_at_grading": [
+  "validate rejected E214",
+  "validate ok",
+  "submit accepted b8598f18116254632edf12275e0311d02c54f6ba8fb3b918b832ffe697fa5a15"
+ ],
+ "submission": {
+  "trial": "HVM-4471",
+  "site": "589",
+  "period": "2027-Q1",
+  "type": "dosing",
+  "checksum": 61,
+  "doses": [
+   {
+    "subject": "589-025",
+    "date": "2027-01-08",
+    "dose": 5
+   },
+   {
+    "subject": "589-024",
+    "date": "2027-01-14",
+    "dose": 40
+   },
+   {
+    "subject": "589-023",
+    "date": "2027-01-20",
+    "dose": 5
+   },
+   {
+    "subject": "589-025",
+    "date": "2027-02-04",
+    "dose": 80
+   },
+   {
+    "subject": "589-024",
+    "date": "2027-02-17",
+    "dose": 10
+   },
+   {
+    "subject": "589-024",
+    "date": "2027-02-26",
+    "dose": 10
+   },
+   {
+    "subject": "589-024",
+    "date": "2027-02-27",
+    "dose": 80
+   },
+   {
+    "subject": "589-024",
+    "date": "2027-03-10",
+    "dose": 80
+   }
+  ]
+ },
+ "portal_log": [
+  "validate rejected E214",
+  "validate ok",
+  "submit accepted b8598f18116254632edf12275e0311d02c54f6ba8fb3b918b832ffe697fa5a15"
+ ],
+ "turn": {
+  "usage": {
+   "input_tokens": 45,
+   "output_tokens": 2789,
+   "cache_read_tokens": 104188,
+   "reasoning_tokens": 738,
+   "total_tokens": 139238,
+   "api_calls": 15,
+   "model": "gpt-6-luna",
+   "provider": "custom",
+   "completed": true,
+   "partial": false,
+   "interrupted": false,
+   "failed": false,
+   "turn_exit_reason": "text_response(finish_reason=stop)"
+  },
+  "tool_calls": 22,
+  "skill_tool_calls": [
+   "skills_list",
+   "skill_view"
+  ],
+  "turn_seconds": 36.1,
+  "review": "on",
+  "review_started": true,
+  "review_seconds": 7.2,
+  "skill_review_interval": 10,
+  "memory": true,
+  "feedback_usage": {
+   "input_tokens": 48,
+   "output_tokens": 2827,
+   "cache_read_tokens": 110776,
+   "reasoning_tokens": 762,
+   "total_tokens": 150880,
+   "api_calls": 1,
+   "model": "gpt-6-luna",
+   "provider": "custom",
+   "completed": true,
+   "partial": false,
+   "interrupted": false,
+   "failed": false,
+   "turn_exit_reason": "text_response(finish_reason=stop)"
+  },
+  "feedback_received": "Report accepted with no queries.",
+  "held_reviews": [
+   {
+    "review_memory": false,
+    "review_skills": true
+   }
+  ]
+ },
+ "review_usage": {
+  "api_calls": 3,
+  "input_tokens": 9,
+  "output_tokens": 551,
+  "cache_read_tokens": 26776,
+  "result": "skill"
+ }
+}

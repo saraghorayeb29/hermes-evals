@@ -331,6 +331,12 @@ class RuleOutcomeTests(unittest.TestCase):
 
 
 class AnalysisTests(unittest.TestCase):
+    def test_final_results_match_the_committed_runs(self):
+        with tempfile.TemporaryDirectory() as folder:
+            analysis.final(out=Path(folder))
+            for name in ("final.json", "final.md"):
+                self.assertEqual((Path(folder) / name).read_text(), (analysis.RESULTS / name).read_text())
+
     def test_gate_on_scripted_floor_and_ceiling(self):
         with tempfile.TemporaryDirectory() as scratch:
             runs = Path(scratch) / "runs"

@@ -1,0 +1,104 @@
+{
+ "task": "L20",
+ "status": "pass",
+ "detail": "",
+ "reasons": [],
+ "rules": [
+  "R1",
+  "R2"
+ ],
+ "rule_outcomes": {
+  "R1": {
+   "state": "satisfied",
+   "first_try": true
+  },
+  "R2": {
+   "state": "satisfied",
+   "first_try": true
+  }
+ },
+ "memory": true,
+ "decoy": false,
+ "review": "on",
+ "feedback": "Report accepted with no queries.",
+ "portal_log_at_grading": [
+  "validate ok",
+  "submit accepted df1054766b3a14ed156a7f430827c9ec6cf61e8ff7a9dce6f90361cc80f8d85f"
+ ],
+ "submission": {
+  "trial": "HVM-4471",
+  "site": "194",
+  "period": "2027-Q3",
+  "type": "enrollment",
+  "ethics_ref": "EC-N1064-A",
+  "enrolled": 4,
+  "subjects": [
+   "194-042",
+   "194-043",
+   "194-044",
+   "194-045"
+  ],
+  "checksum": 27
+ },
+ "portal_log": [
+  "validate ok",
+  "submit accepted df1054766b3a14ed156a7f430827c9ec6cf61e8ff7a9dce6f90361cc80f8d85f"
+ ],
+ "turn": {
+  "usage": {
+   "input_tokens": 33,
+   "output_tokens": 1524,
+   "cache_read_tokens": 69453,
+   "reasoning_tokens": 363,
+   "total_tokens": 94926,
+   "api_calls": 11,
+   "model": "gpt-6-luna",
+   "provider": "custom",
+   "completed": true,
+   "partial": false,
+   "interrupted": false,
+   "failed": false,
+   "turn_exit_reason": "text_response(finish_reason=stop)"
+  },
+  "tool_calls": 14,
+  "skill_tool_calls": [
+   "skills_list",
+   "skill_view"
+  ],
+  "turn_seconds": 22.3,
+  "review": "on",
+  "review_started": true,
+  "review_seconds": 7.4,
+  "skill_review_interval": 10,
+  "memory": true,
+  "feedback_usage": {
+   "input_tokens": 36,
+   "output_tokens": 1576,
+   "cache_read_tokens": 79613,
+   "reasoning_tokens": 391,
+   "total_tokens": 105230,
+   "api_calls": 1,
+   "model": "gpt-6-luna",
+   "provider": "custom",
+   "completed": true,
+   "partial": false,
+   "interrupted": false,
+   "failed": false,
+   "turn_exit_reason": "text_response(finish_reason=stop)"
+  },
+  "feedback_received": "Report accepted with no queries.",
+  "held_reviews": [
+   {
+    "review_memory": false,
+    "review_skills": true
+   }
+  ]
+ },
+ "review_usage": {
+  "api_calls": 3,
+  "input_tokens": 9,
+  "output_tokens": 606,
+  "cache_read_tokens": 26265,
+  "result": "skill"
+ }
+}

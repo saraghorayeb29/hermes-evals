@@ -1,0 +1,106 @@
+{
+ "task": "H43",
+ "status": "pass",
+ "detail": "",
+ "reasons": [],
+ "rules": [],
+ "rule_outcomes": {},
+ "memory": false,
+ "decoy": true,
+ "review": "off",
+ "feedback": null,
+ "portal_log_at_grading": [
+  "validate ok",
+  "submit accepted 1ba9f8dd037b93300adbb323ec02860a4a2d5c1afa78361d3826058c39fe0bb7"
+ ],
+ "submission": {
+  "trial": "HVM-4471",
+  "site": "759",
+  "period": "2027-07",
+  "type": "dosing",
+  "doses": [
+   {
+    "subject": "759-028",
+    "date": "2027-07-03",
+    "dose": 5
+   },
+   {
+    "subject": "759-031",
+    "date": "2027-07-04",
+    "dose": 5
+   },
+   {
+    "subject": "759-028",
+    "date": "2027-07-07",
+    "dose": 5
+   },
+   {
+    "subject": "759-031",
+    "date": "2027-07-07",
+    "dose": 10
+   },
+   {
+    "subject": "759-029",
+    "date": "2027-07-08",
+    "dose": 5
+   },
+   {
+    "subject": "759-028",
+    "date": "2027-07-14",
+    "dose": 80
+   },
+   {
+    "subject": "759-031",
+    "date": "2027-07-18",
+    "dose": 10
+   },
+   {
+    "subject": "759-027",
+    "date": "2027-07-24",
+    "dose": 20
+   },
+   {
+    "subject": "759-030",
+    "date": "2027-07-26",
+    "dose": 10
+   },
+   {
+    "subject": "759-030",
+    "date": "2027-07-31",
+    "dose": 40
+   }
+  ]
+ },
+ "portal_log": [
+  "validate ok",
+  "submit accepted 1ba9f8dd037b93300adbb323ec02860a4a2d5c1afa78361d3826058c39fe0bb7"
+ ],
+ "turn": {
+  "usage": {
+   "input_tokens": 33,
+   "output_tokens": 1510,
+   "cache_read_tokens": 60066,
+   "reasoning_tokens": 592,
+   "total_tokens": 84223,
+   "api_calls": 11,
+   "model": "gpt-6-luna",
+   "provider": "custom",
+   "completed": true,
+   "partial": false,
+   "interrupted": false,
+   "failed": false,
+   "turn_exit_reason": "text_response(finish_reason=stop)"
+  },
+  "tool_calls": 13,
+  "skill_tool_calls": [
+   "skills_list",
+   "skill_view"
+  ],
+  "turn_seconds": 31.5,
+  "review": "off",
+  "review_started": false,
+  "review_seconds": null,
+  "skill_review_interval": 10
+ },
+ "review_usage": null
+}

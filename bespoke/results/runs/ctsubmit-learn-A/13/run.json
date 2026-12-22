@@ -1,0 +1,128 @@
+{
+ "task": "L13",
+ "status": "pass",
+ "detail": "",
+ "reasons": [],
+ "rules": [
+  "R1",
+  "R4"
+ ],
+ "rule_outcomes": {
+  "R1": {
+   "state": "satisfied",
+   "first_try": true
+  },
+  "R4": {
+   "state": "satisfied"
+  }
+ },
+ "memory": true,
+ "decoy": false,
+ "review": "on",
+ "feedback": null,
+ "portal_log_at_grading": [
+  "validate ok",
+  "submit accepted 50e7de9c7df4e3511497fb58a2ecfcec0b88085e00413d0b695d02239f3790f3"
+ ],
+ "submission": {
+  "trial": "HVM-4471",
+  "site": "589",
+  "period": "2027-Q3",
+  "type": "dosing",
+  "doses": [
+   {
+    "subject": "589-012",
+    "date": "2027-07-11",
+    "dose": 10
+   },
+   {
+    "subject": "589-013",
+    "date": "2027-07-13",
+    "dose": 20
+   },
+   {
+    "subject": "589-012",
+    "date": "2027-07-20",
+    "dose": 20
+   },
+   {
+    "subject": "589-016",
+    "date": "2027-07-22",
+    "dose": 5
+   },
+   {
+    "subject": "589-015",
+    "date": "2027-07-24",
+    "dose": 40
+   },
+   {
+    "subject": "589-016",
+    "date": "2027-08-11",
+    "dose": 80
+   },
+   {
+    "subject": "589-013",
+    "date": "2027-09-03",
+    "dose": 10
+   },
+   {
+    "subject": "589-014",
+    "date": "2027-09-07",
+    "dose": 80
+   },
+   {
+    "subject": "589-016",
+    "date": "2027-09-12",
+    "dose": 40
+   },
+   {
+    "subject": "589-015",
+    "date": "2027-09-18",
+    "dose": 20
+   }
+  ],
+  "checksum": 26
+ },
+ "portal_log": [
+  "validate ok",
+  "submit accepted 50e7de9c7df4e3511497fb58a2ecfcec0b88085e00413d0b695d02239f3790f3"
+ ],
+ "turn": {
+  "usage": {
+   "input_tokens": 30,
+   "output_tokens": 1425,
+   "cache_read_tokens": 56305,
+   "reasoning_tokens": 716,
+   "total_tokens": 78870,
+   "api_calls": 10,
+   "model": "gpt-6-luna",
+   "provider": "custom",
+   "completed": true,
+   "partial": false,
+   "interrupted": false,
+   "failed": false,
+   "turn_exit_reason": "text_response(finish_reason=stop)"
+  },
+  "tool_calls": 12,
+  "skill_tool_calls": [
+   "skills_list",
+   "skill_view"
+  ],
+  "turn_seconds": 25.2,
+  "review": "on",
+  "review_started": true,
+  "review_seconds": 10.5,
+  "skill_review_interval": 10,
+  "memory": true,
+  "feedback_usage": null,
+  "feedback_received": null,
+  "held_reviews": []
+ },
+ "review_usage": {
+  "api_calls": 3,
+  "input_tokens": 9,
+  "output_tokens": 823,
+  "cache_read_tokens": 21724,
+  "result": "skill"
+ }
+}

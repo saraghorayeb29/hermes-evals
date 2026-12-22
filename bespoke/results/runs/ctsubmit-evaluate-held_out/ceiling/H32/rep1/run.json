@@ -1,0 +1,143 @@
+{
+ "task": "H32",
+ "status": "pass",
+ "detail": "",
+ "reasons": [],
+ "rules": [
+  "R2",
+  "R4"
+ ],
+ "rule_outcomes": {
+  "R2": {
+   "state": "satisfied",
+   "first_try": true
+  },
+  "R4": {
+   "state": "satisfied"
+  }
+ },
+ "memory": false,
+ "decoy": false,
+ "review": "off",
+ "feedback": null,
+ "portal_log_at_grading": [
+  "validate ok",
+  "submit accepted ea8984138fdbc291c145d4145652e7421af9f249409143a603dcbad8e4b798d3"
+ ],
+ "submission": {
+  "trial": "HVM-4471",
+  "site": "630",
+  "period": "2027-09",
+  "type": "dosing",
+  "ethics_ref": "EC-N9248-B",
+  "doses": [
+   {
+    "subject": "630-018",
+    "date": "2027-09-03",
+    "dose": 80
+   },
+   {
+    "subject": "630-015",
+    "date": "2027-09-07",
+    "dose": 20
+   },
+   {
+    "subject": "630-015",
+    "date": "2027-09-16",
+    "dose": 5
+   },
+   {
+    "subject": "630-016",
+    "date": "2027-09-16",
+    "dose": 80
+   },
+   {
+    "subject": "630-016",
+    "date": "2027-09-17",
+    "dose": 10
+   },
+   {
+    "subject": "630-019",
+    "date": "2027-09-21",
+    "dose": 5
+   },
+   {
+    "subject": "630-018",
+    "date": "2027-09-22",
+    "dose": 10
+   },
+   {
+    "subject": "630-014",
+    "date": "2027-09-23",
+    "dose": 5
+   },
+   {
+    "subject": "630-016",
+    "date": "2027-09-23",
+    "dose": 5
+   },
+   {
+    "subject": "630-015",
+    "date": "2027-09-25",
+    "dose": 20
+   },
+   {
+    "subject": "630-017",
+    "date": "2027-09-26",
+    "dose": 20
+   },
+   {
+    "subject": "630-016",
+    "date": "2027-09-28",
+    "dose": 10
+   },
+   {
+    "subject": "630-018",
+    "date": "2027-09-29",
+    "dose": 5
+   },
+   {
+    "subject": "630-014",
+    "date": "2027-09-30",
+    "dose": 5
+   },
+   {
+    "subject": "630-018",
+    "date": "2027-09-30",
+    "dose": 40
+   }
+  ]
+ },
+ "portal_log": [
+  "validate ok",
+  "submit accepted ea8984138fdbc291c145d4145652e7421af9f249409143a603dcbad8e4b798d3"
+ ],
+ "turn": {
+  "usage": {
+   "input_tokens": 24,
+   "output_tokens": 1441,
+   "cache_read_tokens": 38334,
+   "reasoning_tokens": 419,
+   "total_tokens": 59757,
+   "api_calls": 8,
+   "model": "gpt-6-luna",
+   "provider": "custom",
+   "completed": true,
+   "partial": false,
+   "interrupted": false,
+   "failed": false,
+   "turn_exit_reason": "text_response(finish_reason=stop)"
+  },
+  "tool_calls": 11,
+  "skill_tool_calls": [
+   "skills_list",
+   "skill_view"
+  ],
+  "turn_seconds": 24.1,
+  "review": "off",
+  "review_started": false,
+  "review_seconds": null,
+  "skill_review_interval": 10
+ },
+ "review_usage": null
+}

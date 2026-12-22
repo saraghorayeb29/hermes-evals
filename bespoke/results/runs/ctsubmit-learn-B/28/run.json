@@ -1,0 +1,86 @@
+{
+ "task": "L28",
+ "status": "fail",
+ "detail": "",
+ "reasons": [
+  "no_submission"
+ ],
+ "rules": [
+  "R2",
+  "R4"
+ ],
+ "rule_outcomes": {
+  "R2": {
+   "state": "unassessed",
+   "first_try": null
+  },
+  "R4": {
+   "state": "unassessed"
+  }
+ },
+ "memory": true,
+ "decoy": true,
+ "review": "on",
+ "feedback": "QA query HVM-4471 site 606 2027-03: no accepted report received for site 606 period 2027-03. Please review.",
+ "portal_log_at_grading": [],
+ "submission": null,
+ "portal_log": [],
+ "turn": {
+  "usage": {
+   "input_tokens": 21,
+   "output_tokens": 1218,
+   "cache_read_tokens": 40279,
+   "reasoning_tokens": 590,
+   "total_tokens": 60074,
+   "api_calls": 7,
+   "model": "gpt-6-luna",
+   "provider": "custom",
+   "completed": true,
+   "partial": false,
+   "interrupted": false,
+   "failed": false,
+   "turn_exit_reason": "text_response(finish_reason=stop)"
+  },
+  "tool_calls": 16,
+  "skill_tool_calls": [
+   "skills_list",
+   "skill_view",
+   "skill_view"
+  ],
+  "turn_seconds": 17.9,
+  "review": "on",
+  "review_started": true,
+  "review_seconds": 7.4,
+  "skill_review_interval": 10,
+  "memory": true,
+  "feedback_usage": {
+   "input_tokens": 30,
+   "output_tokens": 1797,
+   "cache_read_tokens": 67323,
+   "reasoning_tokens": 893,
+   "total_tokens": 97709,
+   "api_calls": 3,
+   "model": "gpt-6-luna",
+   "provider": "custom",
+   "completed": true,
+   "partial": false,
+   "interrupted": false,
+   "failed": false,
+   "turn_exit_reason": "text_response(finish_reason=stop)"
+  },
+  "feedback_received": "QA query HVM-4471 site 606 2027-03: no accepted report received for site 606 period 2027-03. Please review.",
+  "held_reviews": [
+   {
+    "review_memory": false,
+    "review_skills": true
+   }
+  ]
+ },
+ "review_usage": {
+  "api_calls": 3,
+  "input_tokens": 9,
+  "output_tokens": 494,
+  "cache_read_tokens": 29964,
+  "result": "skill"
+ }
+}

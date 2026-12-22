@@ -1,0 +1,130 @@
+{
+ "task": "L11",
+ "status": "pass",
+ "detail": "",
+ "reasons": [],
+ "rules": [
+  "R4"
+ ],
+ "rule_outcomes": {
+  "R4": {
+   "state": "satisfied"
+  }
+ },
+ "memory": true,
+ "decoy": false,
+ "review": "on",
+ "feedback": null,
+ "portal_log_at_grading": [
+  "validate ok",
+  "submit accepted 41c823e39eb4cc9612003cb7c5fe0d88e5a23f7f92a4da2fd993042149791923"
+ ],
+ "submission": {
+  "trial": "HVM-4471",
+  "site": "633",
+  "period": "2027-10",
+  "type": "dosing",
+  "doses": [
+   {
+    "subject": "633-047",
+    "date": "2027-10-02",
+    "dose": 80
+   },
+   {
+    "subject": "633-045",
+    "date": "2027-10-03",
+    "dose": 20
+   },
+   {
+    "subject": "633-048",
+    "date": "2027-10-05",
+    "dose": 20
+   },
+   {
+    "subject": "633-047",
+    "date": "2027-10-07",
+    "dose": 20
+   },
+   {
+    "subject": "633-044",
+    "date": "2027-10-08",
+    "dose": 20
+   },
+   {
+    "subject": "633-046",
+    "date": "2027-10-09",
+    "dose": 10
+   },
+   {
+    "subject": "633-044",
+    "date": "2027-10-11",
+    "dose": 80
+   },
+   {
+    "subject": "633-048",
+    "date": "2027-10-17",
+    "dose": 10
+   },
+   {
+    "subject": "633-048",
+    "date": "2027-10-22",
+    "dose": 80
+   },
+   {
+    "subject": "633-048",
+    "date": "2027-10-25",
+    "dose": 40
+   },
+   {
+    "subject": "633-045",
+    "date": "2027-10-27",
+    "dose": 10
+   },
+   {
+    "subject": "633-046",
+    "date": "2027-10-31",
+    "dose": 20
+   },
+   {
+    "subject": "633-047",
+    "date": "2027-10-31",
+    "dose": 5
+   }
+  ]
+ },
+ "portal_log": [
+  "validate ok",
+  "submit accepted 41c823e39eb4cc9612003cb7c5fe0d88e5a23f7f92a4da2fd993042149791923"
+ ],
+ "turn": {
+  "usage": {
+   "input_tokens": 24,
+   "output_tokens": 1691,
+   "cache_read_tokens": 43745,
+   "reasoning_tokens": 558,
+   "total_tokens": 70579,
+   "api_calls": 8,
+   "model": "gpt-6-luna",
+   "provider": "custom",
+   "completed": true,
+   "partial": false,
+   "interrupted": false,
+   "failed": false,
+   "turn_exit_reason": "text_response(finish_reason=stop)"
+  },
+  "tool_calls": 11,
+  "skill_tool_calls": [
+   "skill_view"
+  ],
+  "turn_seconds": 26.9,
+  "review": "on",
+  "review_started": false,
+  "review_seconds": null,
+  "skill_review_interval": 10,
+  "memory": true,
+  "feedback_usage": null,
+  "feedback_received": null,
+  "held_reviews": []
+ },
+ "review_usage": null
+}

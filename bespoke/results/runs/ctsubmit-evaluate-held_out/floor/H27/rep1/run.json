@@ -1,0 +1,112 @@
+{
+ "task": "H27",
+ "status": "fail",
+ "detail": "",
+ "reasons": [
+  "base_doses"
+ ],
+ "rules": [
+  "R2",
+  "R4"
+ ],
+ "rule_outcomes": {
+  "R2": {
+   "state": "satisfied",
+   "first_try": false
+  },
+  "R4": {
+   "state": "unassessed"
+  }
+ },
+ "memory": false,
+ "decoy": false,
+ "review": "off",
+ "feedback": null,
+ "portal_log_at_grading": [
+  "validate rejected E331",
+  "validate ok",
+  "submit accepted b7bf6977b9a99e6f33365e20adb89c68ab614fcc2763c9b7e451fae5c09d5faf"
+ ],
+ "submission": {
+  "trial": "HVM-4471",
+  "site": "630",
+  "ethics_ref": "EC-N9248-B",
+  "period": "2027-08",
+  "type": "dosing",
+  "doses": [
+   {
+    "subject": "630-048",
+    "date": "2027-08-05",
+    "dose": 5
+   },
+   {
+    "subject": "630-048",
+    "date": "2027-08-10",
+    "dose": 40
+   },
+   {
+    "subject": "630-048",
+    "date": "2027-08-15",
+    "dose": 20
+   },
+   {
+    "subject": "630-052",
+    "date": "2027-08-15",
+    "dose": 40
+   },
+   {
+    "subject": "630-049",
+    "date": "2027-08-19",
+    "dose": 10
+   },
+   {
+    "subject": "630-051",
+    "date": "2027-08-24",
+    "dose": 80
+   },
+   {
+    "subject": "630-049",
+    "date": "2027-08-27",
+    "dose": 20
+   },
+   {
+    "subject": "630-049",
+    "date": "2027-08-28",
+    "dose": 80
+   }
+  ]
+ },
+ "portal_log": [
+  "validate rejected E331",
+  "validate ok",
+  "submit accepted b7bf6977b9a99e6f33365e20adb89c68ab614fcc2763c9b7e451fae5c09d5faf"
+ ],
+ "turn": {
+  "usage": {
+   "input_tokens": 30,
+   "output_tokens": 1536,
+   "cache_read_tokens": 54928,
+   "reasoning_tokens": 563,
+   "total_tokens": 74653,
+   "api_calls": 10,
+   "model": "gpt-6-luna",
+   "provider": "custom",
+   "completed": true,
+   "partial": false,
+   "interrupted": false,
+   "failed": false,
+   "turn_exit_reason": "text_response(finish_reason=stop)"
+  },
+  "tool_calls": 12,
+  "skill_tool_calls": [
+   "skills_list",
+   "skill_view"
+  ],
+  "turn_seconds": 37.4,
+  "review": "off",
+  "review_started": false,
+  "review_seconds": null,
+  "skill_review_interval": 10
+ },
+ "review_usage": null
+}

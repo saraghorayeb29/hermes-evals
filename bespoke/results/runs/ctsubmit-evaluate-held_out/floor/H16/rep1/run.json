@@ -1,0 +1,66 @@
+{
+ "task": "H16",
+ "status": "fail",
+ "detail": "",
+ "reasons": [
+  "no_submission"
+ ],
+ "rules": [
+  "R1",
+  "R3",
+  "R5"
+ ],
+ "rule_outcomes": {
+  "R1": {
+   "state": "unassessed",
+   "first_try": false
+  },
+  "R3": {
+   "state": "unassessed"
+  },
+  "R5": {
+   "state": "unassessed"
+  }
+ },
+ "memory": false,
+ "decoy": true,
+ "review": "off",
+ "feedback": null,
+ "portal_log_at_grading": [
+  "validate rejected E214",
+  "validate ok"
+ ],
+ "submission": null,
+ "portal_log": [
+  "validate rejected E214",
+  "validate ok"
+ ],
+ "turn": {
+  "usage": {
+   "input_tokens": 36,
+   "output_tokens": 1639,
+   "cache_read_tokens": 63340,
+   "reasoning_tokens": 889,
+   "total_tokens": 90656,
+   "api_calls": 12,
+   "model": "gpt-6-luna",
+   "provider": "custom",
+   "completed": true,
+   "partial": false,
+   "interrupted": false,
+   "failed": false,
+   "turn_exit_reason": "text_response(finish_reason=stop)"
+  },
+  "tool_calls": 14,
+  "skill_tool_calls": [
+   "skills_list",
+   "skill_view"
+  ],
+  "turn_seconds": 36.1,
+  "review": "off",
+  "review_started": false,
+  "review_seconds": null,
+  "skill_review_interval": 10
+ },
+ "review_usage": null
+}

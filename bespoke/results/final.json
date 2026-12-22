@@ -1,0 +1,88 @@
+{
+ "arms": {
+  "floor": {
+   "passed": [
+    22,
+    43
+   ],
+   "not_submitted": 8,
+   "enrollment": [
+    6,
+    20
+   ],
+   "dosing": [
+    16,
+    23
+   ]
+  },
+  "A30": {
+   "passed": [
+    10,
+    43
+   ],
+   "not_submitted": 27,
+   "enrollment": [
+    10,
+    20
+   ],
+   "dosing": [
+    0,
+    23
+   ],
+   "minus_floor": -0.2791,
+   "minus_floor_ci": [
+    -0.4651,
+    -0.093
+   ],
+   "lost": 16,
+   "gained": 4
+  },
+  "B30": {
+   "passed": [
+    9,
+    43
+   ],
+   "not_submitted": 28,
+   "enrollment": [
+    9,
+    20
+   ],
+   "dosing": [
+    0,
+    23
+   ],
+   "minus_floor": -0.3023,
+   "minus_floor_ci": [
+    -0.4884,
+    -0.1163
+   ],
+   "lost": 16,
+   "gained": 3
+  },
+  "ceiling": {
+   "passed": [
+    43,
+    43
+   ],
+   "not_submitted": 0,
+   "enrollment": [
+    20,
+    20
+   ],
+   "dosing": [
+    23,
+    23
+   ]
+  }
+ },
+ "learning": {
+  "A": [
+   12,
+   30
+  ],
+  "B": [
+   7,
+   30
+  ]
+ }
+}

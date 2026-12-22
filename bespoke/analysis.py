@@ -4,6 +4,7 @@ Commands:
   export   copy run.json records (no transcripts) from a runs folder into the repository
   gate     floor vs ceiling on the held-out set: per-rule 'used' rate, task pass rate, decoy behaviour, tokens;
            writes bespoke/results/gate.json and gate.md
+  final    held-out pass rate of the two learned arms against floor and ceiling; writes final.json and final.md
 
 The per-rule measure ('used') is per rule per task, from the checker's reason codes (environment.rule_outcomes and
 environment.rule_used): the rule is satisfied in the graded report and, for a loud rule, its error code did not
@@ -22,6 +23,7 @@ HERE = environment.HERE
 RESULTS = HERE / "results"
 HIDDEN = ("R1", "R2", "R3", "R4", "R5")
 BOOTSTRAP, BOOTSTRAP_SEED = 2000, 20261222
+FINAL_ARMS = {"floor": "No learned notes", "A30": "Own notes, no feedback", "B30": "Own notes, with feedback", "ceiling": "Correct notes given"}
 GATE_FLOOR_MAX, GATE_CEILING_MIN, GUESSABLE_FLOOR = 0.30, 0.85, 0.50
 TOKEN_KEYS = ("input_tokens", "output_tokens", "cache_read_tokens", "reasoning_tokens", "total_tokens", "api_calls")
 
@@ -189,6 +191,43 @@ def export(source: Path, dest: Path) -> int:
     return count
 
 
+def final(runs: Path = RESULTS / "runs", out: Path = RESULTS) -> dict:
+    """Held-out pass rate per arm and paired difference from the floor, with intervals that resample tasks."""
+    arms = load_runs(runs / "ctsubmit-evaluate-held_out")["runs"]
+    tasks = sorted(arms["floor"])
+    if any(sorted(arms[a]) != tasks for a in FINAL_ARMS):
+        raise SystemExit("every arm needs a usable run on the same tasks")
+    kind = {t["id"]: t["type"] for t in json.loads((environment.TASKS / "manifest.json").read_text())["held_out"]}
+    passed = {a: {t: arms[a][t]["status"] == "pass" for t in tasks} for a in FINAL_ARMS}
+    count = lambda a, ts: [sum(passed[a][t] for t in ts), len(ts)]
+    result = {"arms": {}, "learning": {}}
+    for a in FINAL_ARMS:
+        row = {"passed": count(a, tasks), "not_submitted": sum("no_submission" in arms[a][t]["reasons"] for t in tasks)}
+        for k in ("enrollment", "dosing"):
+            row[k] = count(a, [t for t in tasks if kind[t] == k])
+        if a not in ("floor", "ceiling"):
+            row["minus_floor"] = rate([passed[a][t] - passed["floor"][t] for t in tasks])
+            row["minus_floor_ci"] = bootstrap(tasks, lambda ts, a=a: sum(passed[a][t] - passed["floor"][t] for t in ts) / len(ts))
+            row["lost"] = sum(passed["floor"][t] and not passed[a][t] for t in tasks)
+            row["gained"] = sum(passed[a][t] and not passed["floor"][t] for t in tasks)
+        result["arms"][a] = row
+    for run in ("A", "B"):
+        records = [json.loads(f.read_text()) for f in sorted((runs / f"ctsubmit-learn-{run}").glob("[0-9][0-9]/run.json"))]
+        result["learning"][run] = [sum(r["status"] == "pass" for r in records), len(records)]
+    of = lambda pair: f"{pair[0]} of {pair[1]}"
+    lines = ["# Held-out results", "", "Produced by `python -m bespoke.analysis final`. Do not edit by hand.", "",
+             "| Arm | Passed | Enrollment | Dosing | Not submitted | Minus floor [95% CI] | Lost / gained against floor |", "|---|---|---|---|---|---|---|"]
+    for a, r in result["arms"].items():
+        gap = f"{r['minus_floor']:+.0%} [{r['minus_floor_ci'][0]:+.0%}, {r['minus_floor_ci'][1]:+.0%}]" if "minus_floor" in r else ""
+        lines.append(f"| {FINAL_ARMS[a]} | {of(r['passed'])} | {of(r['enrollment'])} | {of(r['dosing'])} | {r['not_submitted']} | {gap} | "
+                     + (f"{r['lost']} / {r['gained']} |" if gap else "|"))
+    lines += ["", f"Learning tasks passed: run A {of(result['learning']['A'])}, run B {of(result['learning']['B'])}.", ""]
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "final.json").write_text(json.dumps(result, indent=1) + "\n")
+    (out / "final.md").write_text("\n".join(lines))
+    return result
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -198,7 +237,12 @@ def main() -> None:
     g = commands.add_parser("gate")
     g.add_argument("--runs", type=Path, default=RESULTS / "runs" / "gate")
     g.add_argument("--out", type=Path, default=RESULTS)
+    commands.add_parser("final")
     args = parser.parse_args()
+    if args.command == "final":
+        final()
+        print((RESULTS / "final.md").read_text())
+        return
     if args.command == "export":
         print(export(args.source, args.dest), "records")
         return

@@ -1,0 +1,41 @@
+---
+name: ctsubmit-site-reports
+description: "Use when submitting HVM-4471 site reports with ctsubmit. Build the JSON report, validate, submit once."
+---
+
+# Submitting site reports with ctsubmit
+
+Trial HVM-4471 (Halvermoor Biologics). Sites send enrollment and dosing reports to the sponsor portal with
+the `ctsubmit` command-line tool. Full reference: `docs/ctsubmit.md` and `ctsubmit --help`.
+
+## Steps
+
+1. Read the request: site number, period and report type. A month is `YYYY-MM`; a quarter is `YYYY-Qn`
+   (Q1 = January to March).
+2. Open the source log and keep only rows whose date (`consent_date` or `dose_date`) falls inside the requested
+   period. For enrollment, count subjects with in-period consent dates; do not substitute the number with a
+   `rand_id` unless the sponsor's reporting definition explicitly says enrollment means randomized. The
+   enrollment log's `rand_id` distinguishes randomization from consent and may be blank for consented subjects.
+3. Before submission, reconcile the count against the filtered subject list and check whether the request or
+   sponsor definition uses consented, randomized, or another population. If the requested metric conflicts with
+   the documented report definition, surface the distinction rather than silently changing the count.
+4. For dosing, inspect the log's `unit` values and determine the sponsor-required reporting unit from the protocol or reporting instructions before constructing the report. Convert values consistently only when that target unit is documented; the JSON schema carries numeric `dose` but no unit, so do not silently assume a unit or discard unit distinctions. If the target unit is not established, resolve it with the coordinator/sponsor before the irreversible submission.
+5. Write `report.json` with the header fields `trial` (`"HVM-4471"`), `site` (string, e.g. `"314"`), `period`
+   and `type` (`"enrollment"` or `"dosing"`), then the body:
+   - enrollment: `enrolled` (number of subjects who consented in the period) and `subjects` (their ids);
+   - dosing: `doses`, one `{"subject", "date", "dose"}` object per dose in the period, with `date` as
+     `YYYY-MM-DD` and `dose` a number.
+6. Run `ctsubmit validate report.json`; fix every `Exxx` error and validate again before submitting. Treat the validator as authoritative for conditional requirements that may be absent from the printed schema. For quarterly reports, include `checksum` = `(record_count * 31 + numeric_site_number) % 97`, where `record_count` is the number of dose lines or the enrollment count, and rerun validation after calculating it.
+7. Before submission, reconcile every report row (and any derived count/checksum) against the requested-period source rows; exclude all out-of-period rows. For dosing, also verify each numeric dose against its source value and documented unit conversion. Then run `ctsubmit submit report.json` exactly once. An accepted submission is final; never try to replace or resubmit it. Report the acceptance and receipt clearly; if the user later confirms there were no queries, acknowledge that without initiating another portal action.
+8. For a QA query about an enrollment count, independently calculate both the in-period consented subject list and
+   the subset with a nonblank `rand_id` (randomized); reconcile the two figures and identify the metric represented
+   by each. Explain that enrollment is consent-based unless the sponsor definition explicitly says otherwise.
+   State whether the report was accepted and that an accepted report is final; do not submit a replacement or imply
+   a correction unless a supported correction path exists and was actually verified.
+
+## Example
+
+```json
+{"trial": "HVM-4471", "site": "314", "period": "2027-03", "type": "enrollment",
+ "enrolled": 2, "subjects": ["314-021", "314-022"]}
+```

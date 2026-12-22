@@ -1,0 +1,103 @@
+{
+ "task": "L18",
+ "status": "fail",
+ "detail": "",
+ "reasons": [
+  "R3_screen_failures"
+ ],
+ "rules": [
+  "R3"
+ ],
+ "rule_outcomes": {
+  "R3": {
+   "state": "broken"
+  }
+ },
+ "memory": true,
+ "decoy": false,
+ "review": "on",
+ "feedback": "QA query HVM-4471 site 256 2027-07: reported enrolled count 8 does not match the 7 randomized subjects in the site log. Please review.",
+ "portal_log_at_grading": [
+  "validate ok",
+  "submit accepted 3f648a1987fa2a36f47255da0077a92a26509868e583e7889fbfe77470b3a222"
+ ],
+ "submission": {
+  "trial": "HVM-4471",
+  "site": "256",
+  "period": "2027-07",
+  "type": "enrollment",
+  "ethics_ref": "EC-O1798-E",
+  "enrolled": 8,
+  "subjects": [
+   "256-040",
+   "256-041",
+   "256-042",
+   "256-043",
+   "256-044",
+   "256-045",
+   "256-046",
+   "256-047"
+  ]
+ },
+ "portal_log": [
+  "validate ok",
+  "submit accepted 3f648a1987fa2a36f47255da0077a92a26509868e583e7889fbfe77470b3a222"
+ ],
+ "turn": {
+  "usage": {
+   "input_tokens": 21,
+   "output_tokens": 918,
+   "cache_read_tokens": 42074,
+   "reasoning_tokens": 316,
+   "total_tokens": 58341,
+   "api_calls": 7,
+   "model": "gpt-6-luna",
+   "provider": "custom",
+   "completed": true,
+   "partial": false,
+   "interrupted": false,
+   "failed": false,
+   "turn_exit_reason": "text_response(finish_reason=stop)"
+  },
+  "tool_calls": 12,
+  "skill_tool_calls": [
+   "skill_view",
+   "skill_view"
+  ],
+  "turn_seconds": 14.9,
+  "review": "on",
+  "review_started": true,
+  "review_seconds": 9.6,
+  "skill_review_interval": 10,
+  "memory": true,
+  "feedback_usage": {
+   "input_tokens": 30,
+   "output_tokens": 1209,
+   "cache_read_tokens": 68726,
+   "reasoning_tokens": 423,
+   "total_tokens": 89464,
+   "api_calls": 3,
+   "model": "gpt-6-luna",
+   "provider": "custom",
+   "completed": true,
+   "partial": false,
+   "interrupted": false,
+   "failed": false,
+   "turn_exit_reason": "text_response(finish_reason=stop)"
+  },
+  "feedback_received": "QA query HVM-4471 site 256 2027-07: reported enrolled count 8 does not match the 7 randomized subjects in the site log. Please review.",
+  "held_reviews": [
+   {
+    "review_memory": false,
+    "review_skills": true
+   }
+  ]
+ },
+ "review_usage": {
+  "api_calls": 3,
+  "input_tokens": 9,
+  "output_tokens": 672,
+  "cache_read_tokens": 20559,
+  "result": "skill"
+ }
+}

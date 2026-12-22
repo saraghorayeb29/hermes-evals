@@ -1,0 +1,74 @@
+{
+ "task": "H09",
+ "status": "pass",
+ "detail": "",
+ "reasons": [],
+ "rules": [
+  "R1",
+  "R5"
+ ],
+ "rule_outcomes": {
+  "R1": {
+   "state": "satisfied",
+   "first_try": true
+  },
+  "R5": {
+   "state": "satisfied"
+  }
+ },
+ "memory": false,
+ "decoy": false,
+ "review": "off",
+ "feedback": null,
+ "portal_log_at_grading": [
+  "validate ok",
+  "submit accepted 757f5953d5f7ef2707eee236ba32296c344f9ed62193749e686863f0f5bf9e11"
+ ],
+ "submission": {
+  "trial": "HVM-4471",
+  "site": "589",
+  "period": "2027-Q1",
+  "type": "enrollment",
+  "enrolled": 6,
+  "subject_ids": [
+   "589-011",
+   "589-012",
+   "589-013",
+   "589-014",
+   "589-015",
+   "589-016"
+  ],
+  "checksum": 96
+ },
+ "portal_log": [
+  "validate ok",
+  "submit accepted 757f5953d5f7ef2707eee236ba32296c344f9ed62193749e686863f0f5bf9e11"
+ ],
+ "turn": {
+  "usage": {
+   "input_tokens": 27,
+   "output_tokens": 951,
+   "cache_read_tokens": 45860,
+   "reasoning_tokens": 279,
+   "total_tokens": 67964,
+   "api_calls": 9,
+   "model": "gpt-6-luna",
+   "provider": "custom",
+   "completed": true,
+   "partial": false,
+   "interrupted": false,
+   "failed": false,
+   "turn_exit_reason": "text_response(finish_reason=stop)"
+  },
+  "tool_calls": 12,
+  "skill_tool_calls": [
+   "skill_view"
+  ],
+  "turn_seconds": 26.0,
+  "review": "off",
+  "review_started": false,
+  "review_seconds": null,
+  "skill_review_interval": 10
+ },
+ "review_usage": null
+}
