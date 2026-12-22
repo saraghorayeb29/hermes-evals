@@ -231,10 +231,12 @@ class RunnerTests(unittest.TestCase):
 
     def test_userns_sandbox_runs_the_agent_unprivileged_and_masks_folders(self):
         argv = run.sandbox_argv(Path("/s"), Path("/r/home"), Path("/r/work"), Path("/r/bin"), Path("/r/portal"),
-                                Path("/r/channel"), ["python"], {"bwrap": "/opt/bwrap", "userns": True, "mask": ["/secret"]})
+                                Path("/r/channel"), ["python"],
+                                {"bwrap": "/opt/bwrap", "userns": True, "mask": [tempfile.gettempdir(), "/no/such.sock"]})
         self.assertEqual(argv[:3], ["unshare", "-Ur", "/opt/bwrap"])
         self.assertIn("--cap-drop", argv)
-        self.assertEqual(argv[argv.index("/secret") - 1], "--tmpfs")
+        self.assertEqual(argv[argv.index(tempfile.gettempdir()) - 1], "--tmpfs")
+        self.assertEqual(argv[argv.index("/no/such.sock") - 2:argv.index("/no/such.sock")], ["--ro-bind", "/dev/null"])
 
 
 QA_FORBIDDEN = ("checksum", "ethics", "subject_ids", "rand_id", "mg conversion", "convert", "screen", "unit", "gram",

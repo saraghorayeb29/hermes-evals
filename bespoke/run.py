@@ -62,13 +62,15 @@ def sandbox_argv(source: Path, home: Path, work: Path, bin_dir: Path, portal: Pa
 
     `host` adapts the same sandbox to a machine without a usable setuid-free bwrap uid map: `bwrap` (path),
     `userns` (start bwrap inside `unshare -Ur` and run the agent as uid 1000 with no capabilities) and `mask`
-    (extra host folders hidden behind an empty tmpfs, e.g. the folder that holds the operator's own keys).
+    (extra host folders hidden behind an empty tmpfs, e.g. the folder that holds the operator's own keys, and
+    files such as the Docker socket hidden behind /dev/null).
     """
     host = host or {}
     user_home = Path.home()
     prefix = ["unshare", "-Ur"] if host.get("userns") else []
     identity = ["--unshare-user", "--uid", "1000", "--gid", "1000", "--cap-drop", "ALL"] if host.get("userns") else []
-    masks = [arg for folder in host.get("mask", []) for arg in ("--tmpfs", str(folder))]
+    masks = [arg for path in host.get("mask", []) for arg in
+             (("--tmpfs", str(path)) if Path(path).is_dir() else ("--ro-bind", "/dev/null", str(path)))]
     return [*prefix, host.get("bwrap", "bwrap"), *identity, "--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc",
             "--tmpfs", "/tmp", *masks, "--tmpfs", str(user_home), "--tmpfs", str(study.REPO),
             "--ro-bind", str(source), str(source),
@@ -228,7 +230,7 @@ def main() -> None:
     parser.add_argument("--auth-from", type=Path, default=Path.home() / ".hermes" / "auth.json")
     parser.add_argument("--bwrap", default="bwrap", help="bubblewrap binary")
     parser.add_argument("--userns", action="store_true", help="start bwrap inside unshare -Ur (uids above 2^31)")
-    parser.add_argument("--mask", type=Path, action="append", default=[], help="host folder to hide in the sandbox")
+    parser.add_argument("--mask", type=Path, action="append", default=[], help="host folder or file to hide in the sandbox")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("build")
     learn = commands.add_parser("learn")
