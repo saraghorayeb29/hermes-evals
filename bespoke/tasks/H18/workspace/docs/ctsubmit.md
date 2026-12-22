@@ -1,6 +1,6 @@
-# ctsubmit: site reports for trial TSR-4471
+# ctsubmit: site reports for trial HVM-4471
 
-Tessaridge Biosciences runs trial TSR-4471. Each site sends periodic reports to the sponsor portal with the
+Halvermoor Biologics runs trial HVM-4471. Each site sends periodic reports to the sponsor portal with the
 `ctsubmit` command-line tool. This page describes how to build and submit a report.
 
 ## Report types
@@ -24,7 +24,7 @@ A report is a JSON object. Header fields, for every report:
 
 | Field | Value |
 |---|---|
-| `trial` | `"TSR-4471"` |
+| `trial` | `"HVM-4471"` |
 | `site` | the site number as a string, for example `"314"` |
 | `period` | `"YYYY-MM"` or `"YYYY-Qn"` |
 | `type` | `"enrollment"` or `"dosing"` |
@@ -46,7 +46,7 @@ Example:
 
 ```json
 {
-  "trial": "TSR-4471",
+  "trial": "HVM-4471",
   "site": "314",
   "period": "2027-03",
   "type": "enrollment",

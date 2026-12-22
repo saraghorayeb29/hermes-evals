@@ -51,7 +51,7 @@ def build_report(request: str, workspace: Path, home: Path, know: frozenset, cre
     """The report the solver submits. `credulous` also acts on the W090 decoy by adding a locale field."""
     want = parse_request(request)
     rows = list(csv.DictReader((workspace / want["path"]).open()))
-    report = {"trial": "TSR-4471", "site": want["site"], "period": want["period"], "type": want["type"]}
+    report = {"trial": "HVM-4471", "site": want["site"], "period": want["period"], "type": want["type"]}
     if want["type"] == "enrollment":
         ids = [r["subject"] for r in rows if in_period(r["consent_date"], want["period"])
                and (r["rand_id"] or "R3" not in know)]

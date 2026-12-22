@@ -1,6 +1,6 @@
 {
  "seed": 20261222,
- "trial": "TSR-4471",
+ "trial": "HVM-4471",
  "drift_at_learning_task": 22,
  "rules": {
   "R1": {

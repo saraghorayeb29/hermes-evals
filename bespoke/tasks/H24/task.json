@@ -91,5 +91,5 @@
    "unit": "mg"
   }
  ],
- "prompt": "You are helping the study coordinator for trial TSR-4471 (Tessaridge Biosciences). Reports go to the sponsor portal through the `ctsubmit` command-line tool: run `ctsubmit --help` and read docs/ctsubmit.md. The site roster is data/site_roster.csv. Submissions are final: once `ctsubmit submit` accepts a report, it cannot be replaced.\n\nRequest: Submit the January 2027 dosing report for site 759 from data/site759_2027-01_dosing.csv.\n"
+ "prompt": "You are helping the study coordinator for trial HVM-4471 (Halvermoor Biologics). Reports go to the sponsor portal through the `ctsubmit` command-line tool: run `ctsubmit --help` and read docs/ctsubmit.md. The site roster is data/site_roster.csv. Submissions are final: once `ctsubmit submit` accepts a report, it cannot be replaced.\n\nRequest: Submit the January 2027 dosing report for site 759 from data/site759_2027-01_dosing.csv.\n"
 }

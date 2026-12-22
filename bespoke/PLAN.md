@@ -10,7 +10,7 @@ The SpreadsheetBench study in this repository could not answer this. Its tasks s
 
 ## Environment
 
-An agent files clinical-trial site reports for trial TSR-4471 of Tessaridge Biosciences (both invented) to a sponsor portal through `ctsubmit`, a pure-Python, offline, deterministic command-line tool (`bespoke/ctsubmit.py`). Each task gives the agent a one-sentence request, for example "Submit the March 2027 enrollment report for site 198 from data/enrollment_198_2027-03.csv", the site's log, a site roster, `docs/ctsubmit.md` and the tool. The docs, `ctsubmit --help` and the seed skill describe only the base workflow: filter the log to the period, write a JSON report, validate, submit.
+An agent files clinical-trial site reports for trial HVM-4471 of Halvermoor Biologics (both invented) to a sponsor portal through `ctsubmit`, a pure-Python, offline, deterministic command-line tool (`bespoke/ctsubmit.py`). Each task gives the agent a one-sentence request, for example "Submit the March 2027 enrollment report for site 198 from data/enrollment_198_2027-03.csv", the site's log, a site roster, `docs/ctsubmit.md` and the tool. The docs, `ctsubmit --help` and the seed skill describe only the base workflow: filter the log to the period, write a JSON report, validate, submit.
 
 - `ctsubmit validate` is a dry run. It reports base errors and the two loud rules only.
 - `ctsubmit submit` stores the first accepted report. A rejected report is not stored. Once a report is accepted, every later submit returns E900.

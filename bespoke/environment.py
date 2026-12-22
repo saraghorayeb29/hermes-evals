@@ -19,7 +19,7 @@ TASKS = HERE / "tasks"
 SEED_SKILL = HERE / "skills" / "seed"
 ORACLE_SKILL = HERE / "skills" / "oracle"
 SEED = 20261222
-TRIAL, SPONSOR, YEAR = "TSR-4471", "Tessaridge Biosciences", 2027
+TRIAL, SPONSOR, YEAR = "HVM-4471", "Halvermoor Biologics", 2027
 DRIFT_AT = 22  # first learning task on portal schema v2
 
 RULES = {
