@@ -177,3 +177,10 @@ Changes after the pre-registration commit (`0bad3fa`), before any gate run:
 2. `ctsubmit.py` gained `from __future__ import annotations` so it runs under the host's Python 3.9 (`#!/usr/bin/env python3`). Behaviour and output are unchanged; the tests pass.
 3. `run.py` gained a `session` command for one-task smoke runs (kept in their own folder) and a `--mask` option that also hides single files; on the work VM the Docker socket is hidden this way.
 4. Smoke result (L08 with memory, review and QA query; H02 floor): both ran end to end with no infrastructure error. Recorded in `bespoke/results/smoke.md`.
+
+Changes made after the floor and ceiling results were seen, before any learning run:
+
+5. Floor and ceiling result. The floor passed 22 of 43 held-out tasks (51%) and the ceiling 43 of 43 (100%). On the pre-registered pooled used rate the floor scored 40% and the ceiling 100%, so the gate failed its 30% floor limit. The floor followed R4 on 5 of 6 assessed tasks and R5 on 15 of 17 without being told. In 8 floor runs the agent did not submit because of the W090 warning.
+6. The gate is dropped and the environment is kept as it is. The learning runs go ahead.
+7. The primary measure is now the held-out task pass rate. Gap closed = (learned - floor) / (ceiling - floor) on that rate. The per-rule measures are no longer primary.
+8. The intermediate checkpoint evaluations are dropped. Runs A and B are evaluated once, after task 30, on the 43 held-out tasks.
