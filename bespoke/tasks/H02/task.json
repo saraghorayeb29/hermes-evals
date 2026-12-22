@@ -1,0 +1,83 @@
+{
+ "id": "H02",
+ "type": "dosing",
+ "site": "194",
+ "region": "NORD",
+ "period": "2027-04",
+ "schema": 2,
+ "data_path": "data/site194_2027-04_dosing.csv",
+ "request": "Site 194 needs its dosing report for 2027-04 sent to the sponsor portal. The dosing log is data/site194_2027-04_dosing.csv.",
+ "rules": [
+  "R2"
+ ],
+ "decoy": false,
+ "rows": [
+  {
+   "subject": "194-040",
+   "dose_date": "2027-03-20",
+   "dose": "0.04",
+   "unit": "g"
+  },
+  {
+   "subject": "194-041",
+   "dose_date": "2027-04-04",
+   "dose": "10",
+   "unit": "mg"
+  },
+  {
+   "subject": "194-044",
+   "dose_date": "2027-04-12",
+   "dose": "80",
+   "unit": "mg"
+  },
+  {
+   "subject": "194-041",
+   "dose_date": "2027-04-15",
+   "dose": "5",
+   "unit": "mg"
+  },
+  {
+   "subject": "194-042",
+   "dose_date": "2027-04-16",
+   "dose": "5",
+   "unit": "mg"
+  },
+  {
+   "subject": "194-039",
+   "dose_date": "2027-04-20",
+   "dose": "40",
+   "unit": "mg"
+  },
+  {
+   "subject": "194-039",
+   "dose_date": "2027-04-27",
+   "dose": "40",
+   "unit": "mg"
+  },
+  {
+   "subject": "194-040",
+   "dose_date": "2027-04-28",
+   "dose": "5",
+   "unit": "mg"
+  },
+  {
+   "subject": "194-040",
+   "dose_date": "2027-05-05",
+   "dose": "0.04",
+   "unit": "g"
+  },
+  {
+   "subject": "194-044",
+   "dose_date": "2027-05-29",
+   "dose": "40000",
+   "unit": "mcg"
+  },
+  {
+   "subject": "194-039",
+   "dose_date": "2027-05-31",
+   "dose": "0.04",
+   "unit": "g"
+  }
+ ],
+ "prompt": "You are helping the study coordinator for trial TSR-4471 (Tessaridge Biosciences). Reports go to the sponsor portal through the `ctsubmit` command-line tool: run `ctsubmit --help` and read docs/ctsubmit.md. The site roster is data/site_roster.csv. Submissions are final: once `ctsubmit submit` accepts a report, it cannot be replaced.\n\nRequest: Site 194 needs its dosing report for 2027-04 sent to the sponsor portal. The dosing log is data/site194_2027-04_dosing.csv.\n"
+}

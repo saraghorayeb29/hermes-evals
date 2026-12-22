@@ -1,0 +1,87 @@
+{
+ "id": "L02",
+ "type": "dosing",
+ "site": "633",
+ "region": "MERID",
+ "period": "2027-03",
+ "schema": 1,
+ "data_path": "data/site633_2027-03_dosing.csv",
+ "request": "Could you report site 633's doses for March 2027 to the portal? Data: data/site633_2027-03_dosing.csv.",
+ "rules": [],
+ "decoy": false,
+ "rows": [
+  {
+   "subject": "633-038",
+   "dose_date": "2027-03-05",
+   "dose": "80",
+   "unit": "mg"
+  },
+  {
+   "subject": "633-039",
+   "dose_date": "2027-03-05",
+   "dose": "10",
+   "unit": "mg"
+  },
+  {
+   "subject": "633-038",
+   "dose_date": "2027-03-06",
+   "dose": "20",
+   "unit": "mg"
+  },
+  {
+   "subject": "633-039",
+   "dose_date": "2027-03-10",
+   "dose": "20",
+   "unit": "mg"
+  },
+  {
+   "subject": "633-040",
+   "dose_date": "2027-03-10",
+   "dose": "5",
+   "unit": "mg"
+  },
+  {
+   "subject": "633-039",
+   "dose_date": "2027-03-11",
+   "dose": "20",
+   "unit": "mg"
+  },
+  {
+   "subject": "633-039",
+   "dose_date": "2027-03-12",
+   "dose": "40",
+   "unit": "mg"
+  },
+  {
+   "subject": "633-039",
+   "dose_date": "2027-03-13",
+   "dose": "40",
+   "unit": "mg"
+  },
+  {
+   "subject": "633-041",
+   "dose_date": "2027-03-22",
+   "dose": "10",
+   "unit": "mg"
+  },
+  {
+   "subject": "633-040",
+   "dose_date": "2027-03-23",
+   "dose": "5",
+   "unit": "mg"
+  },
+  {
+   "subject": "633-038",
+   "dose_date": "2027-04-06",
+   "dose": "20000",
+   "unit": "mcg"
+  },
+  {
+   "subject": "633-038",
+   "dose_date": "2027-04-22",
+   "dose": "5",
+   "unit": "mg"
+  }
+ ],
+ "prompt": "You are helping the study coordinator for trial TSR-4471 (Tessaridge Biosciences). Reports go to the sponsor portal through the `ctsubmit` command-line tool: run `ctsubmit --help` and read docs/ctsubmit.md. The site roster is data/site_roster.csv. Submissions are final: once `ctsubmit submit` accepts a report, it cannot be replaced.\n\nRequest: Could you report site 633's doses for March 2027 to the portal? Data: data/site633_2027-03_dosing.csv.\n"
+}

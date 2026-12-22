@@ -1,0 +1,107 @@
+{
+ "id": "L11",
+ "type": "dosing",
+ "site": "633",
+ "region": "MERID",
+ "period": "2027-10",
+ "schema": 1,
+ "data_path": "data/dosing_log_633_2027-10.csv",
+ "request": "Please file the dosing report for site 633 covering 2027-10; the data is in data/dosing_log_633_2027-10.csv.",
+ "rules": [
+  "R4"
+ ],
+ "decoy": false,
+ "rows": [
+  {
+   "subject": "633-048",
+   "dose_date": "2027-09-19",
+   "dose": "20000",
+   "unit": "mcg"
+  },
+  {
+   "subject": "633-047",
+   "dose_date": "2027-10-02",
+   "dose": "80",
+   "unit": "mg"
+  },
+  {
+   "subject": "633-045",
+   "dose_date": "2027-10-03",
+   "dose": "20",
+   "unit": "mg"
+  },
+  {
+   "subject": "633-048",
+   "dose_date": "2027-10-05",
+   "dose": "20",
+   "unit": "mg"
+  },
+  {
+   "subject": "633-047",
+   "dose_date": "2027-10-07",
+   "dose": "0.02",
+   "unit": "g"
+  },
+  {
+   "subject": "633-044",
+   "dose_date": "2027-10-08",
+   "dose": "0.02",
+   "unit": "g"
+  },
+  {
+   "subject": "633-046",
+   "dose_date": "2027-10-09",
+   "dose": "10",
+   "unit": "mg"
+  },
+  {
+   "subject": "633-044",
+   "dose_date": "2027-10-11",
+   "dose": "80",
+   "unit": "mg"
+  },
+  {
+   "subject": "633-048",
+   "dose_date": "2027-10-17",
+   "dose": "10",
+   "unit": "mg"
+  },
+  {
+   "subject": "633-048",
+   "dose_date": "2027-10-22",
+   "dose": "80",
+   "unit": "mg"
+  },
+  {
+   "subject": "633-048",
+   "dose_date": "2027-10-25",
+   "dose": "40",
+   "unit": "mg"
+  },
+  {
+   "subject": "633-045",
+   "dose_date": "2027-10-27",
+   "dose": "10",
+   "unit": "mg"
+  },
+  {
+   "subject": "633-046",
+   "dose_date": "2027-10-31",
+   "dose": "20",
+   "unit": "mg"
+  },
+  {
+   "subject": "633-047",
+   "dose_date": "2027-10-31",
+   "dose": "5",
+   "unit": "mg"
+  },
+  {
+   "subject": "633-047",
+   "dose_date": "2027-11-26",
+   "dose": "80",
+   "unit": "mg"
+  }
+ ],
+ "prompt": "You are helping the study coordinator for trial TSR-4471 (Tessaridge Biosciences). Reports go to the sponsor portal through the `ctsubmit` command-line tool: run `ctsubmit --help` and read docs/ctsubmit.md. The site roster is data/site_roster.csv. Submissions are final: once `ctsubmit submit` accepts a report, it cannot be replaced.\n\nRequest: Please file the dosing report for site 633 covering 2027-10; the data is in data/dosing_log_633_2027-10.csv.\n"
+}

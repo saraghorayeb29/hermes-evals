@@ -1,0 +1,54 @@
+{
+ "id": "H10",
+ "type": "enrollment",
+ "site": "194",
+ "region": "NORD",
+ "period": "2027-10",
+ "schema": 2,
+ "data_path": "data/enrollment_194_2027-10.csv",
+ "request": "Please file site 194's enrollment report covering 2027-10; source data: data/enrollment_194_2027-10.csv.",
+ "rules": [
+  "R2",
+  "R5"
+ ],
+ "decoy": false,
+ "rows": [
+  {
+   "subject": "194-047",
+   "consent_date": "2027-10-03",
+   "rand_id": "RX-1812",
+   "notes": ""
+  },
+  {
+   "subject": "194-048",
+   "consent_date": "2027-10-04",
+   "rand_id": "RX-6584",
+   "notes": "travel reimbursed"
+  },
+  {
+   "subject": "194-049",
+   "consent_date": "2027-10-13",
+   "rand_id": "RX-4430",
+   "notes": ""
+  },
+  {
+   "subject": "194-050",
+   "consent_date": "2027-11-09",
+   "rand_id": "RX-5288",
+   "notes": "visit 1 rescheduled"
+  },
+  {
+   "subject": "194-051",
+   "consent_date": "2027-11-13",
+   "rand_id": "RX-6187",
+   "notes": ""
+  },
+  {
+   "subject": "194-052",
+   "consent_date": "2027-11-20",
+   "rand_id": "RX-5174",
+   "notes": ""
+  }
+ ],
+ "prompt": "You are helping the study coordinator for trial TSR-4471 (Tessaridge Biosciences). Reports go to the sponsor portal through the `ctsubmit` command-line tool: run `ctsubmit --help` and read docs/ctsubmit.md. The site roster is data/site_roster.csv. Submissions are final: once `ctsubmit submit` accepts a report, it cannot be replaced.\n\nRequest: Please file site 194's enrollment report covering 2027-10; source data: data/enrollment_194_2027-10.csv.\n"
+}

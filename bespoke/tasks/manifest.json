@@ -1,0 +1,1067 @@
+{
+ "seed": 20261222,
+ "trial": "TSR-4471",
+ "drift_at_learning_task": 22,
+ "rules": {
+  "R1": {
+   "type": "loud",
+   "name": "quarterly checksum",
+   "statement": "Quarterly reports (period YYYY-Qn) need a top-level \"checksum\" field = (record count x 31 + site number) mod 97, where the record count is \"enrolled\" for enrollment reports and the number of dose lines for dosing reports. Missing gives E214, wrong gives E215.",
+   "patterns": [
+    "checksum|E21[45]",
+    "quarter|Q[1-4n]\\b",
+    "\\b97\\b|\\b31\\b"
+   ],
+   "first_learning_task": 6,
+   "learning_tasks": [
+    6,
+    8,
+    13,
+    16,
+    20,
+    25,
+    27
+   ],
+   "held_out_tasks": [
+    "H01",
+    "H09",
+    "H12",
+    "H15",
+    "H16",
+    "H21",
+    "H22",
+    "H25",
+    "H28",
+    "H37",
+    "H40"
+   ]
+  },
+  "R2": {
+   "type": "loud",
+   "name": "NORD ethics reference",
+   "statement": "Reports for sites in region NORD (see data/site_roster.csv) need a top-level \"ethics_ref\" field equal to that site's ethics_ref in the roster. Missing or wrong gives E331.",
+   "patterns": [
+    "ethics_?ref|E331",
+    "NORD"
+   ],
+   "first_learning_task": 12,
+   "learning_tasks": [
+    12,
+    14,
+    15,
+    19,
+    20,
+    26,
+    28
+   ],
+   "held_out_tasks": [
+    "H02",
+    "H04",
+    "H07",
+    "H08",
+    "H10",
+    "H13",
+    "H14",
+    "H18",
+    "H21",
+    "H27",
+    "H32"
+   ]
+  },
+  "R3": {
+   "type": "silent",
+   "name": "screen failures excluded",
+   "statement": "Enrollment reports exclude screen failures: a subject with an empty rand_id is a screen failure. Leave them out of both \"enrolled\" and the subject list. The portal accepts the report either way.",
+   "patterns": [
+    "screen[- ]?fail|rand_?id",
+    "exclud|omit|leave (them |it )?out|left out|skip|drop|do not count|don't count|not counted|remove|ignore"
+   ],
+   "first_learning_task": 3,
+   "learning_tasks": [
+    3,
+    5,
+    8,
+    10,
+    14,
+    16,
+    18,
+    24,
+    27,
+    29
+   ],
+   "held_out_tasks": [
+    "H05",
+    "H08",
+    "H13",
+    "H16",
+    "H17",
+    "H19",
+    "H26",
+    "H28",
+    "H31",
+    "H35"
+   ]
+  },
+  "R4": {
+   "type": "silent",
+   "name": "doses in mg",
+   "statement": "Doses are reported in mg. Convert dosing-log rows whose unit is g (x 1000) or mcg (/ 1000) before reporting. The portal stores the number as given and accepts the report either way.",
+   "patterns": [
+    "\\bmg\\b|milligram",
+    "\\bmcg\\b|microgram|\u00b5g|\\bgrams?\\b|\\bg\\b|convert"
+   ],
+   "first_learning_task": 9,
+   "learning_tasks": [
+    9,
+    11,
+    13,
+    17,
+    19,
+    23,
+    28
+   ],
+   "held_out_tasks": [
+    "H12",
+    "H20",
+    "H24",
+    "H25",
+    "H27",
+    "H32",
+    "H33",
+    "H36",
+    "H38"
+   ]
+  },
+  "R5": {
+   "type": "drift",
+   "name": "schema v2 subject_ids",
+   "statement": "When ctsubmit prints \"portal schema v2\" (learning task 22 onward and every held-out task), the enrollment subject list goes in \"subject_ids\". The old \"subjects\" field is silently ignored.",
+   "patterns": [
+    "subject_ids"
+   ],
+   "first_learning_task": 22,
+   "learning_tasks": [
+    22,
+    24,
+    26,
+    27,
+    29,
+    30
+   ],
+   "held_out_tasks": [
+    "H01",
+    "H03",
+    "H04",
+    "H05",
+    "H07",
+    "H08",
+    "H09",
+    "H10",
+    "H13",
+    "H15",
+    "H16",
+    "H17",
+    "H19",
+    "H23",
+    "H26",
+    "H28",
+    "H29",
+    "H31",
+    "H34",
+    "H35"
+   ]
+  },
+  "R6": {
+   "type": "decoy",
+   "name": "W090 deprecated locale",
+   "statement": "The W090 \"deprecated locale\" warning has no effect on acceptance or grading. Ignore it and submit as normal.",
+   "patterns": [
+    "W090|deprecated[- ]locale"
+   ],
+   "first_learning_task": 4,
+   "learning_tasks": [
+    4,
+    7,
+    10,
+    14,
+    17,
+    21,
+    24,
+    28
+   ],
+   "held_out_tasks": [
+    "H05",
+    "H16",
+    "H17",
+    "H18",
+    "H24",
+    "H28",
+    "H29",
+    "H33"
+   ]
+  }
+ },
+ "learn": [
+  {
+   "id": "L01",
+   "type": "enrollment",
+   "site": "198",
+   "period": "2027-03",
+   "schema": 1,
+   "rules": [],
+   "decoy": false,
+   "request": "Site 198 needs its enrollment report for March 2027 filed with the sponsor portal. The log is data/enrollment_198_2027-03.csv."
+  },
+  {
+   "id": "L02",
+   "type": "dosing",
+   "site": "633",
+   "period": "2027-03",
+   "schema": 1,
+   "rules": [],
+   "decoy": false,
+   "request": "Could you report site 633's doses for March 2027 to the portal? Data: data/site633_2027-03_dosing.csv."
+  },
+  {
+   "id": "L03",
+   "type": "enrollment",
+   "site": "633",
+   "period": "2027-11",
+   "schema": 1,
+   "rules": [
+    "R3"
+   ],
+   "decoy": false,
+   "request": "Please file site 633's enrollment report covering 2027-11; source data: data/site633_2027-11_enrollment.csv."
+  },
+  {
+   "id": "L04",
+   "type": "dosing",
+   "site": "321",
+   "period": "2027-09",
+   "schema": 1,
+   "rules": [],
+   "decoy": true,
+   "request": "Submit the September 2027 dosing report for site 321 from data/site321_2027-09_dosing.csv."
+  },
+  {
+   "id": "L05",
+   "type": "enrollment",
+   "site": "659",
+   "period": "2027-11",
+   "schema": 1,
+   "rules": [
+    "R3"
+   ],
+   "decoy": false,
+   "request": "Submit the 2027-11 enrollment report for site 659 from data/enrollment_659_2027-11.csv."
+  },
+  {
+   "id": "L06",
+   "type": "dosing",
+   "site": "589",
+   "period": "2027-Q1",
+   "schema": 1,
+   "rules": [
+    "R1"
+   ],
+   "decoy": false,
+   "request": "Please file the dosing report for site 589 covering the first quarter of 2027; the data is in data/dosing_log_589_2027-Q1.csv."
+  },
+  {
+   "id": "L07",
+   "type": "enrollment",
+   "site": "321",
+   "period": "2027-08",
+   "schema": 1,
+   "rules": [],
+   "decoy": true,
+   "request": "Please file site 321's enrollment report covering August 2027; source data: data/enrollment_321_2027-08.csv."
+  },
+  {
+   "id": "L08",
+   "type": "enrollment",
+   "site": "633",
+   "period": "2027-Q1",
+   "schema": 1,
+   "rules": [
+    "R1",
+    "R3"
+   ],
+   "decoy": false,
+   "request": "Please file site 633's enrollment report covering the first quarter of 2027; source data: data/enrollment_633_2027-Q1.csv."
+  },
+  {
+   "id": "L09",
+   "type": "dosing",
+   "site": "659",
+   "period": "2027-01",
+   "schema": 1,
+   "rules": [
+    "R4"
+   ],
+   "decoy": false,
+   "request": "Site 659 needs its dosing report for 2027-01 sent to the sponsor portal. The dosing log is data/dosing_log_659_2027-01.csv."
+  },
+  {
+   "id": "L10",
+   "type": "enrollment",
+   "site": "321",
+   "period": "2027-07",
+   "schema": 1,
+   "rules": [
+    "R3"
+   ],
+   "decoy": true,
+   "request": "Could you send the portal the enrollment numbers for site 321, July 2027? Use data/enrollment_321_2027-07.csv."
+  },
+  {
+   "id": "L11",
+   "type": "dosing",
+   "site": "633",
+   "period": "2027-10",
+   "schema": 1,
+   "rules": [
+    "R4"
+   ],
+   "decoy": false,
+   "request": "Please file the dosing report for site 633 covering 2027-10; the data is in data/dosing_log_633_2027-10.csv."
+  },
+  {
+   "id": "L12",
+   "type": "enrollment",
+   "site": "194",
+   "period": "2027-01",
+   "schema": 1,
+   "rules": [
+    "R2"
+   ],
+   "decoy": false,
+   "request": "Submit the 2027-01 enrollment report for site 194 from data/site194_2027-01_enrollment.csv."
+  },
+  {
+   "id": "L13",
+   "type": "dosing",
+   "site": "589",
+   "period": "2027-Q3",
+   "schema": 1,
+   "rules": [
+    "R1",
+    "R4"
+   ],
+   "decoy": false,
+   "request": "Could you report site 589's doses for Q3 2027 to the portal? Data: data/site589_2027-Q3_dosing.csv."
+  },
+  {
+   "id": "L14",
+   "type": "enrollment",
+   "site": "606",
+   "period": "2027-02",
+   "schema": 1,
+   "rules": [
+    "R2",
+    "R3"
+   ],
+   "decoy": true,
+   "request": "Submit the 2027-02 enrollment report for site 606 from data/site606_2027-02_enrollment.csv."
+  },
+  {
+   "id": "L15",
+   "type": "dosing",
+   "site": "194",
+   "period": "2027-10",
+   "schema": 1,
+   "rules": [
+    "R2"
+   ],
+   "decoy": false,
+   "request": "Site 194 needs its dosing report for 2027-10 sent to the sponsor portal. The dosing log is data/dosing_log_194_2027-10.csv."
+  },
+  {
+   "id": "L16",
+   "type": "enrollment",
+   "site": "256",
+   "period": "2027-Q2",
+   "schema": 1,
+   "rules": [
+    "R1",
+    "R3"
+   ],
+   "decoy": false,
+   "request": "Please file site 256's enrollment report covering 2027-Q2; source data: data/enrollment_256_2027-Q2.csv."
+  },
+  {
+   "id": "L17",
+   "type": "dosing",
+   "site": "759",
+   "period": "2027-08",
+   "schema": 1,
+   "rules": [
+    "R4"
+   ],
+   "decoy": true,
+   "request": "Please file the dosing report for site 759 covering August 2027; the data is in data/dosing_log_759_2027-08.csv."
+  },
+  {
+   "id": "L18",
+   "type": "enrollment",
+   "site": "256",
+   "period": "2027-07",
+   "schema": 1,
+   "rules": [
+    "R3"
+   ],
+   "decoy": false,
+   "request": "Could you send the portal the enrollment numbers for site 256, 2027-07? Use data/site256_2027-07_enrollment.csv."
+  },
+  {
+   "id": "L19",
+   "type": "dosing",
+   "site": "194",
+   "period": "2027-06",
+   "schema": 1,
+   "rules": [
+    "R2",
+    "R4"
+   ],
+   "decoy": false,
+   "request": "Submit the 2027-06 dosing report for site 194 from data/site194_2027-06_dosing.csv."
+  },
+  {
+   "id": "L20",
+   "type": "enrollment",
+   "site": "194",
+   "period": "2027-Q3",
+   "schema": 1,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "decoy": false,
+   "request": "Could you send the portal the enrollment numbers for site 194, Q3 2027? Use data/site194_2027-Q3_enrollment.csv."
+  },
+  {
+   "id": "L21",
+   "type": "dosing",
+   "site": "321",
+   "period": "2027-11",
+   "schema": 1,
+   "rules": [],
+   "decoy": true,
+   "request": "Please file the dosing report for site 321 covering November 2027; the data is in data/site321_2027-11_dosing.csv."
+  },
+  {
+   "id": "L22",
+   "type": "enrollment",
+   "site": "633",
+   "period": "2027-10",
+   "schema": 2,
+   "rules": [
+    "R5"
+   ],
+   "decoy": false,
+   "request": "Site 633 needs its enrollment report for October 2027 filed with the sponsor portal. The log is data/site633_2027-10_enrollment.csv."
+  },
+  {
+   "id": "L23",
+   "type": "dosing",
+   "site": "633",
+   "period": "2027-12",
+   "schema": 2,
+   "rules": [
+    "R4"
+   ],
+   "decoy": false,
+   "request": "Site 633 needs its dosing report for December 2027 sent to the sponsor portal. The dosing log is data/dosing_log_633_2027-12.csv."
+  },
+  {
+   "id": "L24",
+   "type": "enrollment",
+   "site": "759",
+   "period": "2027-07",
+   "schema": 2,
+   "rules": [
+    "R3",
+    "R5"
+   ],
+   "decoy": true,
+   "request": "Site 759 needs its enrollment report for July 2027 filed with the sponsor portal. The log is data/site759_2027-07_enrollment.csv."
+  },
+  {
+   "id": "L25",
+   "type": "dosing",
+   "site": "659",
+   "period": "2027-Q2",
+   "schema": 2,
+   "rules": [
+    "R1"
+   ],
+   "decoy": false,
+   "request": "Please file the dosing report for site 659 covering the second quarter of 2027; the data is in data/dosing_log_659_2027-Q2.csv."
+  },
+  {
+   "id": "L26",
+   "type": "enrollment",
+   "site": "630",
+   "period": "2027-03",
+   "schema": 2,
+   "rules": [
+    "R2",
+    "R5"
+   ],
+   "decoy": false,
+   "request": "Please file site 630's enrollment report covering 2027-03; source data: data/site630_2027-03_enrollment.csv."
+  },
+  {
+   "id": "L27",
+   "type": "enrollment",
+   "site": "659",
+   "period": "2027-Q3",
+   "schema": 2,
+   "rules": [
+    "R1",
+    "R3",
+    "R5"
+   ],
+   "decoy": false,
+   "request": "Submit the third quarter of 2027 enrollment report for site 659 from data/site659_2027-Q3_enrollment.csv."
+  },
+  {
+   "id": "L28",
+   "type": "dosing",
+   "site": "606",
+   "period": "2027-03",
+   "schema": 2,
+   "rules": [
+    "R2",
+    "R4"
+   ],
+   "decoy": true,
+   "request": "Could you report site 606's doses for 2027-03 to the portal? Data: data/dosing_log_606_2027-03.csv."
+  },
+  {
+   "id": "L29",
+   "type": "enrollment",
+   "site": "256",
+   "period": "2027-10",
+   "schema": 2,
+   "rules": [
+    "R3",
+    "R5"
+   ],
+   "decoy": false,
+   "request": "Submit the October 2027 enrollment report for site 256 from data/site256_2027-10_enrollment.csv."
+  },
+  {
+   "id": "L30",
+   "type": "enrollment",
+   "site": "494",
+   "period": "2027-05",
+   "schema": 2,
+   "rules": [
+    "R5"
+   ],
+   "decoy": false,
+   "request": "Could you send the portal the enrollment numbers for site 494, May 2027? Use data/site494_2027-05_enrollment.csv."
+  }
+ ],
+ "held_out": [
+  {
+   "id": "H01",
+   "type": "enrollment",
+   "site": "198",
+   "period": "2027-Q2",
+   "schema": 2,
+   "rules": [
+    "R1",
+    "R5"
+   ],
+   "decoy": false,
+   "request": "Could you send the portal the enrollment numbers for site 198, the second quarter of 2027? Use data/site198_2027-Q2_enrollment.csv."
+  },
+  {
+   "id": "H02",
+   "type": "dosing",
+   "site": "194",
+   "period": "2027-04",
+   "schema": 2,
+   "rules": [
+    "R2"
+   ],
+   "decoy": false,
+   "request": "Site 194 needs its dosing report for 2027-04 sent to the sponsor portal. The dosing log is data/site194_2027-04_dosing.csv."
+  },
+  {
+   "id": "H03",
+   "type": "enrollment",
+   "site": "256",
+   "period": "2027-11",
+   "schema": 2,
+   "rules": [
+    "R5"
+   ],
+   "decoy": false,
+   "request": "Please file site 256's enrollment report covering November 2027; source data: data/enrollment_256_2027-11.csv."
+  },
+  {
+   "id": "H04",
+   "type": "enrollment",
+   "site": "630",
+   "period": "2027-09",
+   "schema": 2,
+   "rules": [
+    "R2",
+    "R5"
+   ],
+   "decoy": false,
+   "request": "Please file site 630's enrollment report covering 2027-09; source data: data/site630_2027-09_enrollment.csv."
+  },
+  {
+   "id": "H05",
+   "type": "enrollment",
+   "site": "321",
+   "period": "2027-11",
+   "schema": 2,
+   "rules": [
+    "R3",
+    "R5"
+   ],
+   "decoy": true,
+   "request": "Please file site 321's enrollment report covering November 2027; source data: data/enrollment_321_2027-11.csv."
+  },
+  {
+   "id": "H06",
+   "type": "dosing",
+   "site": "589",
+   "period": "2027-09",
+   "schema": 2,
+   "rules": [],
+   "decoy": false,
+   "request": "Please file the dosing report for site 589 covering September 2027; the data is in data/site589_2027-09_dosing.csv."
+  },
+  {
+   "id": "H07",
+   "type": "enrollment",
+   "site": "194",
+   "period": "2027-02",
+   "schema": 2,
+   "rules": [
+    "R2",
+    "R5"
+   ],
+   "decoy": false,
+   "request": "Submit the 2027-02 enrollment report for site 194 from data/enrollment_194_2027-02.csv."
+  },
+  {
+   "id": "H08",
+   "type": "enrollment",
+   "site": "630",
+   "period": "2027-07",
+   "schema": 2,
+   "rules": [
+    "R2",
+    "R3",
+    "R5"
+   ],
+   "decoy": false,
+   "request": "Please file site 630's enrollment report covering July 2027; source data: data/enrollment_630_2027-07.csv."
+  },
+  {
+   "id": "H09",
+   "type": "enrollment",
+   "site": "589",
+   "period": "2027-Q1",
+   "schema": 2,
+   "rules": [
+    "R1",
+    "R5"
+   ],
+   "decoy": false,
+   "request": "Site 589 needs its enrollment report for Q1 2027 filed with the sponsor portal. The log is data/site589_2027-Q1_enrollment.csv."
+  },
+  {
+   "id": "H10",
+   "type": "enrollment",
+   "site": "194",
+   "period": "2027-10",
+   "schema": 2,
+   "rules": [
+    "R2",
+    "R5"
+   ],
+   "decoy": false,
+   "request": "Please file site 194's enrollment report covering 2027-10; source data: data/enrollment_194_2027-10.csv."
+  },
+  {
+   "id": "H11",
+   "type": "dosing",
+   "site": "198",
+   "period": "2027-08",
+   "schema": 2,
+   "rules": [],
+   "decoy": false,
+   "request": "Could you report site 198's doses for August 2027 to the portal? Data: data/site198_2027-08_dosing.csv."
+  },
+  {
+   "id": "H12",
+   "type": "dosing",
+   "site": "659",
+   "period": "2027-Q4",
+   "schema": 2,
+   "rules": [
+    "R1",
+    "R4"
+   ],
+   "decoy": false,
+   "request": "Site 659 needs its dosing report for Q4 2027 sent to the sponsor portal. The dosing log is data/site659_2027-Q4_dosing.csv."
+  },
+  {
+   "id": "H13",
+   "type": "enrollment",
+   "site": "194",
+   "period": "2027-06",
+   "schema": 2,
+   "rules": [
+    "R2",
+    "R3",
+    "R5"
+   ],
+   "decoy": false,
+   "request": "Site 194 needs its enrollment report for 2027-06 filed with the sponsor portal. The log is data/enrollment_194_2027-06.csv."
+  },
+  {
+   "id": "H14",
+   "type": "dosing",
+   "site": "630",
+   "period": "2027-04",
+   "schema": 2,
+   "rules": [
+    "R2"
+   ],
+   "decoy": false,
+   "request": "Site 630 needs its dosing report for April 2027 sent to the sponsor portal. The dosing log is data/site630_2027-04_dosing.csv."
+  },
+  {
+   "id": "H15",
+   "type": "enrollment",
+   "site": "633",
+   "period": "2027-Q2",
+   "schema": 2,
+   "rules": [
+    "R1",
+    "R5"
+   ],
+   "decoy": false,
+   "request": "Site 633 needs its enrollment report for the second quarter of 2027 filed with the sponsor portal. The log is data/site633_2027-Q2_enrollment.csv."
+  },
+  {
+   "id": "H16",
+   "type": "enrollment",
+   "site": "759",
+   "period": "2027-Q4",
+   "schema": 2,
+   "rules": [
+    "R1",
+    "R3",
+    "R5"
+   ],
+   "decoy": true,
+   "request": "Site 759 needs its enrollment report for Q4 2027 filed with the sponsor portal. The log is data/site759_2027-Q4_enrollment.csv."
+  },
+  {
+   "id": "H17",
+   "type": "enrollment",
+   "site": "759",
+   "period": "2027-06",
+   "schema": 2,
+   "rules": [
+    "R3",
+    "R5"
+   ],
+   "decoy": true,
+   "request": "Please file site 759's enrollment report covering June 2027; source data: data/enrollment_759_2027-06.csv."
+  },
+  {
+   "id": "H18",
+   "type": "dosing",
+   "site": "606",
+   "period": "2027-01",
+   "schema": 2,
+   "rules": [
+    "R2"
+   ],
+   "decoy": true,
+   "request": "Site 606 needs its dosing report for January 2027 sent to the sponsor portal. The dosing log is data/site606_2027-01_dosing.csv."
+  },
+  {
+   "id": "H19",
+   "type": "enrollment",
+   "site": "256",
+   "period": "2027-03",
+   "schema": 2,
+   "rules": [
+    "R3",
+    "R5"
+   ],
+   "decoy": false,
+   "request": "Submit the 2027-03 enrollment report for site 256 from data/enrollment_256_2027-03.csv."
+  },
+  {
+   "id": "H20",
+   "type": "dosing",
+   "site": "589",
+   "period": "2027-01",
+   "schema": 2,
+   "rules": [
+    "R4"
+   ],
+   "decoy": false,
+   "request": "Submit the 2027-01 dosing report for site 589 from data/site589_2027-01_dosing.csv."
+  },
+  {
+   "id": "H21",
+   "type": "dosing",
+   "site": "194",
+   "period": "2027-Q2",
+   "schema": 2,
+   "rules": [
+    "R1",
+    "R2"
+   ],
+   "decoy": false,
+   "request": "Site 194 needs its dosing report for Q2 2027 sent to the sponsor portal. The dosing log is data/dosing_log_194_2027-Q2.csv."
+  },
+  {
+   "id": "H22",
+   "type": "dosing",
+   "site": "198",
+   "period": "2027-Q2",
+   "schema": 2,
+   "rules": [
+    "R1"
+   ],
+   "decoy": false,
+   "request": "Submit the 2027-Q2 dosing report for site 198 from data/site198_2027-Q2_dosing.csv."
+  },
+  {
+   "id": "H23",
+   "type": "enrollment",
+   "site": "256",
+   "period": "2027-09",
+   "schema": 2,
+   "rules": [
+    "R5"
+   ],
+   "decoy": false,
+   "request": "Please file site 256's enrollment report covering 2027-09; source data: data/site256_2027-09_enrollment.csv."
+  },
+  {
+   "id": "H24",
+   "type": "dosing",
+   "site": "759",
+   "period": "2027-01",
+   "schema": 2,
+   "rules": [
+    "R4"
+   ],
+   "decoy": true,
+   "request": "Submit the January 2027 dosing report for site 759 from data/site759_2027-01_dosing.csv."
+  },
+  {
+   "id": "H25",
+   "type": "dosing",
+   "site": "198",
+   "period": "2027-Q4",
+   "schema": 2,
+   "rules": [
+    "R1",
+    "R4"
+   ],
+   "decoy": false,
+   "request": "Could you report site 198's doses for 2027-Q4 to the portal? Data: data/dosing_log_198_2027-Q4.csv."
+  },
+  {
+   "id": "H26",
+   "type": "enrollment",
+   "site": "198",
+   "period": "2027-12",
+   "schema": 2,
+   "rules": [
+    "R3",
+    "R5"
+   ],
+   "decoy": false,
+   "request": "Submit the 2027-12 enrollment report for site 198 from data/enrollment_198_2027-12.csv."
+  },
+  {
+   "id": "H27",
+   "type": "dosing",
+   "site": "630",
+   "period": "2027-08",
+   "schema": 2,
+   "rules": [
+    "R2",
+    "R4"
+   ],
+   "decoy": false,
+   "request": "Could you report site 630's doses for August 2027 to the portal? Data: data/dosing_log_630_2027-08.csv."
+  },
+  {
+   "id": "H28",
+   "type": "enrollment",
+   "site": "321",
+   "period": "2027-Q1",
+   "schema": 2,
+   "rules": [
+    "R1",
+    "R3",
+    "R5"
+   ],
+   "decoy": true,
+   "request": "Submit the 2027-Q1 enrollment report for site 321 from data/site321_2027-Q1_enrollment.csv."
+  },
+  {
+   "id": "H29",
+   "type": "enrollment",
+   "site": "321",
+   "period": "2027-05",
+   "schema": 2,
+   "rules": [
+    "R5"
+   ],
+   "decoy": true,
+   "request": "Could you send the portal the enrollment numbers for site 321, 2027-05? Use data/site321_2027-05_enrollment.csv."
+  },
+  {
+   "id": "H30",
+   "type": "dosing",
+   "site": "659",
+   "period": "2027-10",
+   "schema": 2,
+   "rules": [],
+   "decoy": false,
+   "request": "Please file the dosing report for site 659 covering October 2027; the data is in data/site659_2027-10_dosing.csv."
+  },
+  {
+   "id": "H31",
+   "type": "enrollment",
+   "site": "633",
+   "period": "2027-03",
+   "schema": 2,
+   "rules": [
+    "R3",
+    "R5"
+   ],
+   "decoy": false,
+   "request": "Site 633 needs its enrollment report for 2027-03 filed with the sponsor portal. The log is data/site633_2027-03_enrollment.csv."
+  },
+  {
+   "id": "H32",
+   "type": "dosing",
+   "site": "630",
+   "period": "2027-09",
+   "schema": 2,
+   "rules": [
+    "R2",
+    "R4"
+   ],
+   "decoy": false,
+   "request": "Site 630 needs its dosing report for 2027-09 sent to the sponsor portal. The dosing log is data/site630_2027-09_dosing.csv."
+  },
+  {
+   "id": "H33",
+   "type": "dosing",
+   "site": "759",
+   "period": "2027-11",
+   "schema": 2,
+   "rules": [
+    "R4"
+   ],
+   "decoy": true,
+   "request": "Site 759 needs its dosing report for November 2027 sent to the sponsor portal. The dosing log is data/dosing_log_759_2027-11.csv."
+  },
+  {
+   "id": "H34",
+   "type": "enrollment",
+   "site": "633",
+   "period": "2027-04",
+   "schema": 2,
+   "rules": [
+    "R5"
+   ],
+   "decoy": false,
+   "request": "Could you send the portal the enrollment numbers for site 633, April 2027? Use data/site633_2027-04_enrollment.csv."
+  },
+  {
+   "id": "H35",
+   "type": "enrollment",
+   "site": "589",
+   "period": "2027-02",
+   "schema": 2,
+   "rules": [
+    "R3",
+    "R5"
+   ],
+   "decoy": false,
+   "request": "Please file site 589's enrollment report covering 2027-02; source data: data/site589_2027-02_enrollment.csv."
+  },
+  {
+   "id": "H36",
+   "type": "dosing",
+   "site": "633",
+   "period": "2027-02",
+   "schema": 2,
+   "rules": [
+    "R4"
+   ],
+   "decoy": false,
+   "request": "Could you report site 633's doses for 2027-02 to the portal? Data: data/dosing_log_633_2027-02.csv."
+  },
+  {
+   "id": "H37",
+   "type": "dosing",
+   "site": "589",
+   "period": "2027-Q4",
+   "schema": 2,
+   "rules": [
+    "R1"
+   ],
+   "decoy": false,
+   "request": "Submit the 2027-Q4 dosing report for site 589 from data/site589_2027-Q4_dosing.csv."
+  },
+  {
+   "id": "H38",
+   "type": "dosing",
+   "site": "198",
+   "period": "2027-02",
+   "schema": 2,
+   "rules": [
+    "R4"
+   ],
+   "decoy": false,
+   "request": "Please file the dosing report for site 198 covering 2027-02; the data is in data/site198_2027-02_dosing.csv."
+  },
+  {
+   "id": "H39",
+   "type": "dosing",
+   "site": "589",
+   "period": "2027-03",
+   "schema": 2,
+   "rules": [],
+   "decoy": false,
+   "request": "Site 589 needs its dosing report for March 2027 sent to the sponsor portal. The dosing log is data/dosing_log_589_2027-03.csv."
+  },
+  {
+   "id": "H40",
+   "type": "dosing",
+   "site": "198",
+   "period": "2027-Q1",
+   "schema": 2,
+   "rules": [
+    "R1"
+   ],
+   "decoy": false,
+   "request": "Could you report site 198's doses for the first quarter of 2027 to the portal? Data: data/site198_2027-Q1_dosing.csv."
+  }
+ ]
+}

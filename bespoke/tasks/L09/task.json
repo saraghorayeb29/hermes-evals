@@ -1,0 +1,131 @@
+{
+ "id": "L09",
+ "type": "dosing",
+ "site": "659",
+ "region": "MERID",
+ "period": "2027-01",
+ "schema": 1,
+ "data_path": "data/dosing_log_659_2027-01.csv",
+ "request": "Site 659 needs its dosing report for 2027-01 sent to the sponsor portal. The dosing log is data/dosing_log_659_2027-01.csv.",
+ "rules": [
+  "R4"
+ ],
+ "decoy": false,
+ "rows": [
+  {
+   "subject": "659-043",
+   "dose_date": "2026-12-23",
+   "dose": "10",
+   "unit": "mg"
+  },
+  {
+   "subject": "659-041",
+   "dose_date": "2026-12-24",
+   "dose": "5",
+   "unit": "mg"
+  },
+  {
+   "subject": "659-045",
+   "dose_date": "2026-12-25",
+   "dose": "0.01",
+   "unit": "g"
+  },
+  {
+   "subject": "659-043",
+   "dose_date": "2027-01-01",
+   "dose": "80",
+   "unit": "mg"
+  },
+  {
+   "subject": "659-044",
+   "dose_date": "2027-01-02",
+   "dose": "5000",
+   "unit": "mcg"
+  },
+  {
+   "subject": "659-042",
+   "dose_date": "2027-01-04",
+   "dose": "20",
+   "unit": "mg"
+  },
+  {
+   "subject": "659-042",
+   "dose_date": "2027-01-08",
+   "dose": "20000",
+   "unit": "mcg"
+  },
+  {
+   "subject": "659-045",
+   "dose_date": "2027-01-09",
+   "dose": "10",
+   "unit": "mg"
+  },
+  {
+   "subject": "659-043",
+   "dose_date": "2027-01-14",
+   "dose": "80",
+   "unit": "mg"
+  },
+  {
+   "subject": "659-042",
+   "dose_date": "2027-01-15",
+   "dose": "80",
+   "unit": "mg"
+  },
+  {
+   "subject": "659-044",
+   "dose_date": "2027-01-15",
+   "dose": "40",
+   "unit": "mg"
+  },
+  {
+   "subject": "659-042",
+   "dose_date": "2027-01-16",
+   "dose": "5",
+   "unit": "mg"
+  },
+  {
+   "subject": "659-043",
+   "dose_date": "2027-01-21",
+   "dose": "5000",
+   "unit": "mcg"
+  },
+  {
+   "subject": "659-044",
+   "dose_date": "2027-01-23",
+   "dose": "80",
+   "unit": "mg"
+  },
+  {
+   "subject": "659-042",
+   "dose_date": "2027-01-25",
+   "dose": "20",
+   "unit": "mg"
+  },
+  {
+   "subject": "659-041",
+   "dose_date": "2027-01-29",
+   "dose": "80",
+   "unit": "mg"
+  },
+  {
+   "subject": "659-042",
+   "dose_date": "2027-01-29",
+   "dose": "80",
+   "unit": "mg"
+  },
+  {
+   "subject": "659-043",
+   "dose_date": "2027-01-29",
+   "dose": "40",
+   "unit": "mg"
+  },
+  {
+   "subject": "659-041",
+   "dose_date": "2027-02-09",
+   "dose": "40000",
+   "unit": "mcg"
+  }
+ ],
+ "prompt": "You are helping the study coordinator for trial TSR-4471 (Tessaridge Biosciences). Reports go to the sponsor portal through the `ctsubmit` command-line tool: run `ctsubmit --help` and read docs/ctsubmit.md. The site roster is data/site_roster.csv. Submissions are final: once `ctsubmit submit` accepts a report, it cannot be replaced.\n\nRequest: Site 659 needs its dosing report for 2027-01 sent to the sponsor portal. The dosing log is data/dosing_log_659_2027-01.csv.\n"
+}

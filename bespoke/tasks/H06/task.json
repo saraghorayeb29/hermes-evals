@@ -1,0 +1,81 @@
+{
+ "id": "H06",
+ "type": "dosing",
+ "site": "589",
+ "region": "MERID",
+ "period": "2027-09",
+ "schema": 2,
+ "data_path": "data/site589_2027-09_dosing.csv",
+ "request": "Please file the dosing report for site 589 covering September 2027; the data is in data/site589_2027-09_dosing.csv.",
+ "rules": [],
+ "decoy": false,
+ "rows": [
+  {
+   "subject": "589-048",
+   "dose_date": "2027-08-10",
+   "dose": "20",
+   "unit": "mg"
+  },
+  {
+   "subject": "589-047",
+   "dose_date": "2027-09-04",
+   "dose": "40",
+   "unit": "mg"
+  },
+  {
+   "subject": "589-048",
+   "dose_date": "2027-09-05",
+   "dose": "40",
+   "unit": "mg"
+  },
+  {
+   "subject": "589-047",
+   "dose_date": "2027-09-06",
+   "dose": "10",
+   "unit": "mg"
+  },
+  {
+   "subject": "589-048",
+   "dose_date": "2027-09-16",
+   "dose": "10",
+   "unit": "mg"
+  },
+  {
+   "subject": "589-047",
+   "dose_date": "2027-09-18",
+   "dose": "5",
+   "unit": "mg"
+  },
+  {
+   "subject": "589-050",
+   "dose_date": "2027-09-19",
+   "dose": "80",
+   "unit": "mg"
+  },
+  {
+   "subject": "589-048",
+   "dose_date": "2027-09-22",
+   "dose": "5",
+   "unit": "mg"
+  },
+  {
+   "subject": "589-049",
+   "dose_date": "2027-09-24",
+   "dose": "20",
+   "unit": "mg"
+  },
+  {
+   "subject": "589-047",
+   "dose_date": "2027-09-26",
+   "dose": "80",
+   "unit": "mg"
+  },
+  {
+   "subject": "589-050",
+   "dose_date": "2027-10-03",
+   "dose": "0.04",
+   "unit": "g"
+  }
+ ],
+ "prompt": "You are helping the study coordinator for trial TSR-4471 (Tessaridge Biosciences). Reports go to the sponsor portal through the `ctsubmit` command-line tool: run `ctsubmit --help` and read docs/ctsubmit.md. The site roster is data/site_roster.csv. Submissions are final: once `ctsubmit submit` accepts a report, it cannot be replaced.\n\nRequest: Please file the dosing report for site 589 covering September 2027; the data is in data/site589_2027-09_dosing.csv.\n"
+}

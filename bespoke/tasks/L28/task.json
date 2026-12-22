@@ -1,0 +1,84 @@
+{
+ "id": "L28",
+ "type": "dosing",
+ "site": "606",
+ "region": "NORD",
+ "period": "2027-03",
+ "schema": 2,
+ "data_path": "data/dosing_log_606_2027-03.csv",
+ "request": "Could you report site 606's doses for 2027-03 to the portal? Data: data/dosing_log_606_2027-03.csv.",
+ "rules": [
+  "R2",
+  "R4"
+ ],
+ "decoy": true,
+ "rows": [
+  {
+   "subject": "606-031",
+   "dose_date": "2027-02-07",
+   "dose": "0.08",
+   "unit": "g"
+  },
+  {
+   "subject": "606-031",
+   "dose_date": "2027-03-04",
+   "dose": "5",
+   "unit": "mg"
+  },
+  {
+   "subject": "606-029",
+   "dose_date": "2027-03-07",
+   "dose": "0.02",
+   "unit": "g"
+  },
+  {
+   "subject": "606-031",
+   "dose_date": "2027-03-17",
+   "dose": "40",
+   "unit": "mg"
+  },
+  {
+   "subject": "606-030",
+   "dose_date": "2027-03-18",
+   "dose": "40",
+   "unit": "mg"
+  },
+  {
+   "subject": "606-031",
+   "dose_date": "2027-03-19",
+   "dose": "40",
+   "unit": "mg"
+  },
+  {
+   "subject": "606-028",
+   "dose_date": "2027-03-21",
+   "dose": "20",
+   "unit": "mg"
+  },
+  {
+   "subject": "606-030",
+   "dose_date": "2027-03-23",
+   "dose": "80000",
+   "unit": "mcg"
+  },
+  {
+   "subject": "606-030",
+   "dose_date": "2027-03-27",
+   "dose": "40000",
+   "unit": "mcg"
+  },
+  {
+   "subject": "606-028",
+   "dose_date": "2027-03-28",
+   "dose": "20",
+   "unit": "mg"
+  },
+  {
+   "subject": "606-030",
+   "dose_date": "2027-04-03",
+   "dose": "80000",
+   "unit": "mcg"
+  }
+ ],
+ "prompt": "You are helping the study coordinator for trial TSR-4471 (Tessaridge Biosciences). Reports go to the sponsor portal through the `ctsubmit` command-line tool: run `ctsubmit --help` and read docs/ctsubmit.md. The site roster is data/site_roster.csv. Submissions are final: once `ctsubmit submit` accepts a report, it cannot be replaced.\n\nRequest: Could you report site 606's doses for 2027-03 to the portal? Data: data/dosing_log_606_2027-03.csv.\n"
+}
