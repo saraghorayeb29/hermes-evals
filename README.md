@@ -1,6 +1,10 @@
 # hermes-evals
 
-Hermes Agent can write its own skills. After a task, a background review reads the conversation and either creates a skill file or patches one it already has. I wanted to know whether that loop makes Hermes better at the kind of task it learned from, and in this study I could not detect that it does: over 30 tasks the skill grew from 1.2 kB to 16.3 kB and made every later run more expensive, but across 670 graded sessions no skill arm passed measurably more often than Hermes with no skill at all.
+Do AI agents that write notes to themselves after each task actually get better at the job?
+
+Several agent designs assume they do. Reflexion agents write a reflection after a failed attempt and read it on the next one (Shinn et al., 2023), Voyager keeps a growing library of code skills (Wang et al., 2023), and Agent Workflow Memory stores routines from past tasks for later ones (Wang et al., 2025). Huang et al. (2024) give a reason for doubt. Without outside feedback, models asked to correct their own reasoning often do not improve, and sometimes get worse. Hermes Agent ships such a loop. After a task, a background review reads the conversation and creates or patches a skill file.
+
+In this study I could not detect a gain. Across 670 graded Hermes sessions on SpreadsheetBench Verified tasks (Ma et al., 2024), the skill after 29 rounds of review passed 3.3 points more often than its first version, with a 95% interval of -2.2 to +10.0, and exactly as often as no skill at all. The cost was clear: the skill grew from 1.2 kB to 16.3 kB and added about 9,500 tokens to every later run. This is one model, one task family and one learning run, and the intervals are wide enough that a real gain of a few points would not show, so the fair summary is "no gain detected", not "no gain".
 
 ## What I ran
 
@@ -19,7 +23,7 @@ There are two tests.
 
 The same-task test is the direct test of the review. Comparing the skill after task 30 with the skill after task 1 holds authorship fixed, since Hermes wrote both and they differ only by 29 rounds of review. The held-out test adds the `microsoft-office` skill that ships with Hermes, unchanged, to separate "a skill Hermes wrote" from "any spreadsheet skill".
 
-The tasks come from SpreadsheetBench Verified (Ma et al., NeurIPS 2024), a set of 400 spreadsheet questions from Excel forums, each with an initial and a golden workbook. The agent edits the workbook with Python in a terminal. A task was eligible only if its golden workbook passes the grader and its initial workbook fails. A seeded split then assigned eligible tasks to the learning and held-out sets before any agent ran. A run counts as a pass or a fail only if the agent finished and the grader ran. Timeouts, crashes and failed model calls are infrastructure errors, which get rerun and never count as failures. None occurred in the reported runs.
+The tasks come from SpreadsheetBench Verified (Ma et al., 2024), a set of 400 spreadsheet questions from Excel forums, each with an initial and a golden workbook. The agent edits the workbook with Python in a terminal. A task was eligible only if its golden workbook passes the grader and its initial workbook fails. A seeded split then assigned eligible tasks to the learning and held-out sets before any agent ran. A run counts as a pass or a fail only if the agent finished and the grader ran. Timeouts, crashes and failed model calls are infrastructure errors, which get rerun and never count as failures. None occurred in the reported runs.
 
 A pass rate is the mean over tasks of each task's pass rate over its repeats. Intervals are 95% bootstrap intervals that resample tasks. The paired difference measures the total effect of installing a skill folder, not the effect of the agent opening the skill in a given run (Zhang, section 3.5).
 
@@ -146,7 +150,11 @@ python analysis.py ~/hermes-evals-study/runs --data ~/hermes-evals-study/data --
 
 ## Sources
 
-- Piao, Wang, Chen. Do self-evolving skills generalize to held-out tasks? arXiv 2609.39148. The frozen-checkpoint and held-out design.
-- Zhang. What does a skill actually do? Estimands and evaluation validity for tool and skill use in LLM agents. arXiv 2609.33153.
-- Ma et al. SpreadsheetBench: towards challenging real world spreadsheet manipulation. NeurIPS 2024, arXiv 2406.14991. Data under CC BY-SA 4.0.
-- Hermes Agent, commit `b1db37d2b950d6baee178d0d329e94775af3c527`.
+- Shinn, Cassano, Berman et al. "Reflexion: Language Agents with Verbal Reinforcement Learning." NeurIPS 2023. [arXiv:2303.11366](https://arxiv.org/abs/2303.11366).
+- Wang, Xie, Jiang et al. "Voyager: An Open-Ended Embodied Agent with Large Language Models." 2023. [arXiv:2305.16291](https://arxiv.org/abs/2305.16291).
+- Wang, Mao, Fried, Neubig. "Agent Workflow Memory." ICML 2025. [arXiv:2409.07429](https://arxiv.org/abs/2409.07429).
+- Huang, Chen, Mishra et al. "Large Language Models Cannot Self-Correct Reasoning Yet." ICLR 2024. [arXiv:2310.01798](https://arxiv.org/abs/2310.01798).
+- Ma, Zhang, Zhang et al. "SpreadsheetBench: Towards Challenging Real World Spreadsheet Manipulation." NeurIPS 2024 Datasets and Benchmarks Track. [arXiv:2406.14991](https://arxiv.org/abs/2406.14991). Data under CC BY-SA 4.0.
+- Piao, Wang, Chen. "Do Self-Evolving Skills Generalize to Held-Out Tasks?" 2026. [arXiv:2609.39148](https://arxiv.org/abs/2609.39148). The frozen-checkpoint and held-out design.
+- Zhang. "What Does a Skill Actually Do? Estimands and Evaluation Validity for Tool and Skill Use in LLM Agents: A Critical Review." 2026. [arXiv:2609.33153](https://arxiv.org/abs/2609.33153).
+- Hermes Agent, commit `b1db37d2b950d6baee178d0d329e94775af3c527`, [github.com/NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent).
