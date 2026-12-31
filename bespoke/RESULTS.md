@@ -1,4 +1,6 @@
-# Results: Hermes's own notes lowered its pass rate
+# Results of the first version of the test
+
+**Correction, December 2026.** This version had design faults, so it does not show that learning made Hermes worse. The documentation contradicted one of the hidden rules, the notes were reviewed 4 times in run A and 15 times in run B, and a question to the sponsor counted as a failure because nobody could answer. A corrected version is described in the [full study](https://github.com/saraghorayeb29/hermes-evals/blob/main/docs/STUDY.md#a-second-test-on-an-invented-tool).
 
 I gave Hermes 30 practice tasks on a reporting tool it had never seen and let it write its own skill as it worked. Then I tested a frozen copy of that skill on 43 new tasks.
 
