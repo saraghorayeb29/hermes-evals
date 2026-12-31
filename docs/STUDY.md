@@ -110,6 +110,8 @@ The feedback named the symptom, for example a dose total that did not match, and
 
 From practice task 22 the tool read the subject list from a different field and ignored the old one without an error. None of the nine sets of notes led Hermes to use the new field, so all 30 enrollment tasks failed in every learned condition. Limiting the size of the notes gave the same pass rate with about a fifth of the text.
 
+**What this comparison can show.** My script wrote the feedback by comparing each report with the correct answer. Without feedback, Hermes had no way to learn the dose conversion, so it was bound to fail the 16 tasks that needed it. It could learn other rules from the error messages, but it already passed those tasks without notes by correcting the error and trying again. The gain therefore comes from one rule, and the table does not compare two equal chances to learn. It shows that Hermes can turn a correction into a rule and reuse it, in two of three runs. It does not show a general gain in ability, or that learning without feedback fails. The model also differs from the first version, so the change between the versions cannot be put down to the fixes alone.
+
 The intervals resample both tasks and learning runs. With three learning runs they are rough, and this is one model and one invented tool. The summary is in [`results/ctsubmit_v2`](../results/ctsubmit_v2/report.md). The code and run records of this version are not in the repository yet.
 
 ## Limitations
