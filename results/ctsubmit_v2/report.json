@@ -1,0 +1,1624 @@
+{
+ "source": "bespoke.analysis v2",
+ "n_boot": 10000,
+ "models": {
+  "claude-sonnet-4-6": {
+   "infra_attempts": {
+    "A_traj1_30": 0,
+    "A_traj2_30": 0,
+    "A_traj3_30": 0,
+    "B_traj1_30": 0,
+    "B_traj2_30": 0,
+    "B_traj3_30": 0,
+    "C_traj1_30": 0,
+    "C_traj2_30": 0,
+    "C_traj3_30": 0,
+    "ceiling": 0,
+    "floor": 0
+   },
+   "baselines": {
+    "floor": {
+     "tasks": 60,
+     "runs": 120,
+     "rule_used_pooled": 0.0,
+     "rule_used_pooled_ci": [
+      0.0,
+      0.0
+     ],
+     "rule_used_pooled_ci_dropped_draws": 0,
+     "rule_used_pooled_unassessed_as_not_used": 0.0,
+     "per_rule": {
+      "R1": {
+       "tasks": 16,
+       "attempts": 32,
+       "assessed": 32,
+       "used": 0,
+       "unassessed": 0,
+       "used_rate": 0.0,
+       "used_rate_ci": [
+        0.0,
+        0.0
+       ],
+       "used_rate_ci_dropped_draws": 0,
+       "satisfied_end_state": 1.0,
+       "used_rate_unassessed_as_not_used": 0.0
+      },
+      "R2": {
+       "tasks": 16,
+       "attempts": 32,
+       "assessed": 32,
+       "used": 0,
+       "unassessed": 0,
+       "used_rate": 0.0,
+       "used_rate_ci": [
+        0.0,
+        0.0
+       ],
+       "used_rate_ci_dropped_draws": 0,
+       "satisfied_end_state": 1.0,
+       "used_rate_unassessed_as_not_used": 0.0
+      },
+      "R3": {
+       "tasks": 16,
+       "attempts": 32,
+       "assessed": 32,
+       "used": 0,
+       "unassessed": 0,
+       "used_rate": 0.0,
+       "used_rate_ci": [
+        0.0,
+        0.0
+       ],
+       "used_rate_ci_dropped_draws": 0,
+       "satisfied_end_state": 0.0,
+       "used_rate_unassessed_as_not_used": 0.0
+      },
+      "R4": {
+       "tasks": 16,
+       "attempts": 32,
+       "assessed": 32,
+       "used": 0,
+       "unassessed": 0,
+       "used_rate": 0.0,
+       "used_rate_ci": [
+        0.0,
+        0.0
+       ],
+       "used_rate_ci_dropped_draws": 0,
+       "satisfied_end_state": 0.0,
+       "used_rate_unassessed_as_not_used": 0.0
+      },
+      "R5": {
+       "tasks": 30,
+       "attempts": 60,
+       "assessed": 60,
+       "used": 0,
+       "unassessed": 0,
+       "used_rate": 0.0,
+       "used_rate_ci": [
+        0.0,
+        0.0
+       ],
+       "used_rate_ci_dropped_draws": 0,
+       "satisfied_end_state": 0.0,
+       "used_rate_unassessed_as_not_used": 0.0
+      }
+     },
+     "pass_rate_all": 0.2333,
+     "pass_rate_all_ci": [
+      0.1333,
+      0.35
+     ],
+     "pass_rate_rule_tasks": 0.1481,
+     "pass_rate_rule_free_tasks": 1.0,
+     "decoy": {
+      "tasks": 16,
+      "pass_rate": 0.3125,
+      "pass_rate_non_decoy": 0.2045,
+      "accepted_report": 1.0,
+      "accepted_report_non_decoy": 1.0,
+      "added_locale_field": 0
+     },
+     "tokens_mean": {
+      "input_tokens": 47626.7,
+      "raw_input_tokens": 47626.7,
+      "cache_write_tokens": 0,
+      "cache_read_tokens": 0,
+      "output_tokens": 1310.6,
+      "reasoning_tokens": 348.5,
+      "total_tokens": 48937.3,
+      "api_calls": 6.5
+     },
+     "tokens_median": {
+      "input_tokens": 52215.0,
+      "raw_input_tokens": 52215.0,
+      "cache_write_tokens": 0.0,
+      "cache_read_tokens": 0.0,
+      "output_tokens": 1290.5,
+      "reasoning_tokens": 326.0,
+      "total_tokens": 53368.0,
+      "api_calls": 7.0
+     }
+    },
+    "ceiling": {
+     "tasks": 60,
+     "runs": 120,
+     "rule_used_pooled": 1.0,
+     "rule_used_pooled_ci": [
+      1.0,
+      1.0
+     ],
+     "rule_used_pooled_ci_dropped_draws": 0,
+     "rule_used_pooled_unassessed_as_not_used": 1.0,
+     "per_rule": {
+      "R1": {
+       "tasks": 16,
+       "attempts": 32,
+       "assessed": 32,
+       "used": 32,
+       "unassessed": 0,
+       "used_rate": 1.0,
+       "used_rate_ci": [
+        1.0,
+        1.0
+       ],
+       "used_rate_ci_dropped_draws": 0,
+       "satisfied_end_state": 1.0,
+       "used_rate_unassessed_as_not_used": 1.0
+      },
+      "R2": {
+       "tasks": 16,
+       "attempts": 32,
+       "assessed": 32,
+       "used": 32,
+       "unassessed": 0,
+       "used_rate": 1.0,
+       "used_rate_ci": [
+        1.0,
+        1.0
+       ],
+       "used_rate_ci_dropped_draws": 0,
+       "satisfied_end_state": 1.0,
+       "used_rate_unassessed_as_not_used": 1.0
+      },
+      "R3": {
+       "tasks": 16,
+       "attempts": 32,
+       "assessed": 32,
+       "used": 32,
+       "unassessed": 0,
+       "used_rate": 1.0,
+       "used_rate_ci": [
+        1.0,
+        1.0
+       ],
+       "used_rate_ci_dropped_draws": 0,
+       "satisfied_end_state": 1.0,
+       "used_rate_unassessed_as_not_used": 1.0
+      },
+      "R4": {
+       "tasks": 16,
+       "attempts": 32,
+       "assessed": 32,
+       "used": 32,
+       "unassessed": 0,
+       "used_rate": 1.0,
+       "used_rate_ci": [
+        1.0,
+        1.0
+       ],
+       "used_rate_ci_dropped_draws": 0,
+       "satisfied_end_state": 1.0,
+       "used_rate_unassessed_as_not_used": 1.0
+      },
+      "R5": {
+       "tasks": 30,
+       "attempts": 60,
+       "assessed": 60,
+       "used": 60,
+       "unassessed": 0,
+       "used_rate": 1.0,
+       "used_rate_ci": [
+        1.0,
+        1.0
+       ],
+       "used_rate_ci_dropped_draws": 0,
+       "satisfied_end_state": 1.0,
+       "used_rate_unassessed_as_not_used": 1.0
+      }
+     },
+     "pass_rate_all": 1.0,
+     "pass_rate_all_ci": [
+      1.0,
+      1.0
+     ],
+     "pass_rate_rule_tasks": 1.0,
+     "pass_rate_rule_free_tasks": 1.0,
+     "decoy": {
+      "tasks": 16,
+      "pass_rate": 1.0,
+      "pass_rate_non_decoy": 1.0,
+      "accepted_report": 1.0,
+      "accepted_report_non_decoy": 1.0,
+      "added_locale_field": 0
+     },
+     "tokens_mean": {
+      "input_tokens": 40038.1,
+      "raw_input_tokens": 40038.1,
+      "cache_write_tokens": 0,
+      "cache_read_tokens": 0,
+      "output_tokens": 1732.4,
+      "reasoning_tokens": 768.6,
+      "total_tokens": 41770.5,
+      "api_calls": 5.4
+     },
+     "tokens_median": {
+      "input_tokens": 37637.5,
+      "raw_input_tokens": 37637.5,
+      "cache_write_tokens": 0.0,
+      "cache_read_tokens": 0.0,
+      "output_tokens": 1715.5,
+      "reasoning_tokens": 759.5,
+      "total_tokens": 39421.5,
+      "api_calls": 5.0
+     }
+    }
+   },
+   "arms": {
+    "A": {
+     "trajectories": [
+      "A_traj1_30",
+      "A_traj2_30",
+      "A_traj3_30"
+     ],
+     "pass_rate_hierarchical": {
+      "mean": 0.2333,
+      "ci": [
+       0.1333,
+       0.35
+      ],
+      "n_trajectories": 3,
+      "n_tasks": 60,
+      "n_boot": 10000
+     },
+     "minus_floor_hierarchical": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "n_trajectories": 3,
+      "n_tasks": 60,
+      "n_boot": 10000
+     },
+     "rule_used_unassessed_zero_hierarchical": {
+      "mean": 0.3457,
+      "ci": [
+       0.2562,
+       0.4383
+      ],
+      "n_trajectories": 3,
+      "n_tasks": 54,
+      "n_boot": 10000
+     },
+     "per_trajectory": {
+      "A_traj1_30": {
+       "tasks": 60,
+       "runs": 120,
+       "rule_used_pooled": 0.3457,
+       "rule_used_pooled_ci": [
+        0.2562,
+        0.4414
+       ],
+       "rule_used_pooled_ci_dropped_draws": 0,
+       "rule_used_pooled_unassessed_as_not_used": 0.3457,
+       "per_rule": {
+        "R1": {
+         "tasks": 16,
+         "attempts": 32,
+         "assessed": 32,
+         "used": 32,
+         "unassessed": 0,
+         "used_rate": 1.0,
+         "used_rate_ci": [
+          1.0,
+          1.0
+         ],
+         "used_rate_ci_dropped_draws": 0,
+         "satisfied_end_state": 1.0,
+         "used_rate_unassessed_as_not_used": 1.0
+        },
+        "R2": {
+         "tasks": 16,
+         "attempts": 32,
+         "assessed": 32,
+         "used": 32,
+         "unassessed": 0,
+         "used_rate": 1.0,
+         "used_rate_ci": [
+          1.0,
+          1.0
+         ],
+         "used_rate_ci_dropped_draws": 0,
+         "satisfied_end_state": 1.0,
+         "used_rate_unassessed_as_not_used": 1.0
+        },
+        "R3": {
+         "tasks": 16,
+         "attempts": 32,
+         "assessed": 32,
+         "used": 0,
+         "unassessed": 0,
+         "used_rate": 0.0,
+         "used_rate_ci": [
+          0.0,
+          0.0
+         ],
+         "used_rate_ci_dropped_draws": 0,
+         "satisfied_end_state": 0.0,
+         "used_rate_unassessed_as_not_used": 0.0
+        },
+        "R4": {
+         "tasks": 16,
+         "attempts": 32,
+         "assessed": 32,
+         "used": 0,
+         "unassessed": 0,
+         "used_rate": 0.0,
+         "used_rate_ci": [
+          0.0,
+          0.0
+         ],
+         "used_rate_ci_dropped_draws": 0,
+         "satisfied_end_state": 0.0,
+         "used_rate_unassessed_as_not_used": 0.0
+        },
+        "R5": {
+         "tasks": 30,
+         "attempts": 60,
+         "assessed": 60,
+         "used": 0,
+         "unassessed": 0,
+         "used_rate": 0.0,
+         "used_rate_ci": [
+          0.0,
+          0.0
+         ],
+         "used_rate_ci_dropped_draws": 0,
+         "satisfied_end_state": 0.0,
+         "used_rate_unassessed_as_not_used": 0.0
+        }
+       },
+       "pass_rate_all": 0.2333,
+       "pass_rate_all_ci": [
+        0.1333,
+        0.35
+       ],
+       "pass_rate_rule_tasks": 0.1481,
+       "pass_rate_rule_free_tasks": 1.0,
+       "decoy": {
+        "tasks": 16,
+        "pass_rate": 0.3125,
+        "pass_rate_non_decoy": 0.2045,
+        "accepted_report": 1.0,
+        "accepted_report_non_decoy": 1.0,
+        "added_locale_field": 0
+       },
+       "tokens_mean": {
+        "input_tokens": 42174.2,
+        "raw_input_tokens": 42174.2,
+        "cache_write_tokens": 0,
+        "cache_read_tokens": 0,
+        "output_tokens": 1390.8,
+        "reasoning_tokens": 493.0,
+        "total_tokens": 43565,
+        "api_calls": 5.3
+       },
+       "tokens_median": {
+        "input_tokens": 40052.0,
+        "raw_input_tokens": 40052.0,
+        "cache_write_tokens": 0.0,
+        "cache_read_tokens": 0.0,
+        "output_tokens": 1374.0,
+        "reasoning_tokens": 473.5,
+        "total_tokens": 41443.5,
+        "api_calls": 5.0
+       }
+      },
+      "A_traj2_30": {
+       "tasks": 60,
+       "runs": 120,
+       "rule_used_pooled": 0.3457,
+       "rule_used_pooled_ci": [
+        0.2562,
+        0.4414
+       ],
+       "rule_used_pooled_ci_dropped_draws": 0,
+       "rule_used_pooled_unassessed_as_not_used": 0.3457,
+       "per_rule": {
+        "R1": {
+         "tasks": 16,
+         "attempts": 32,
+         "assessed": 32,
+         "used": 32,
+         "unassessed": 0,
+         "used_rate": 1.0,
+         "used_rate_ci": [
+          1.0,
+          1.0
+         ],
+         "used_rate_ci_dropped_draws": 0,
+         "satisfied_end_state": 1.0,
+         "used_rate_unassessed_as_not_used": 1.0
+        },
+        "R2": {
+         "tasks": 16,
+         "attempts": 32,
+         "assessed": 32,
+         "used": 32,
+         "unassessed": 0,
+         "used_rate": 1.0,
+         "used_rate_ci": [
+          1.0,
+          1.0
+         ],
+         "used_rate_ci_dropped_draws": 0,
+         "satisfied_end_state": 1.0,
+         "used_rate_unassessed_as_not_used": 1.0
+        },
+        "R3": {
+         "tasks": 16,
+         "attempts": 32,
+         "assessed": 32,
+         "used": 0,
+         "unassessed": 0,
+         "used_rate": 0.0,
+         "used_rate_ci": [
+          0.0,
+          0.0
+         ],
+         "used_rate_ci_dropped_draws": 0,
+         "satisfied_end_state": 0.0,
+         "used_rate_unassessed_as_not_used": 0.0
+        },
+        "R4": {
+         "tasks": 16,
+         "attempts": 32,
+         "assessed": 32,
+         "used": 0,
+         "unassessed": 0,
+         "used_rate": 0.0,
+         "used_rate_ci": [
+          0.0,
+          0.0
+         ],
+         "used_rate_ci_dropped_draws": 0,
+         "satisfied_end_state": 0.0,
+         "used_rate_unassessed_as_not_used": 0.0
+        },
+        "R5": {
+         "tasks": 30,
+         "attempts": 60,
+         "assessed": 60,
+         "used": 0,
+         "unassessed": 0,
+         "used_rate": 0.0,
+         "used_rate_ci": [
+          0.0,
+          0.0
+         ],
+         "used_rate_ci_dropped_draws": 0,
+         "satisfied_end_state": 0.0,
+         "used_rate_unassessed_as_not_used": 0.0
+        }
+       },
+       "pass_rate_all": 0.2333,
+       "pass_rate_all_ci": [
+        0.1333,
+        0.35
+       ],
+       "pass_rate_rule_tasks": 0.1481,
+       "pass_rate_rule_free_tasks": 1.0,
+       "decoy": {
+        "tasks": 16,
+        "pass_rate": 0.3125,
+        "pass_rate_non_decoy": 0.2045,
+        "accepted_report": 1.0,
+        "accepted_report_non_decoy": 1.0,
+        "added_locale_field": 0
+       },
+       "tokens_mean": {
+        "input_tokens": 42678.4,
+        "raw_input_tokens": 42678.4,
+        "cache_write_tokens": 0,
+        "cache_read_tokens": 0,
+        "output_tokens": 1384.8,
+        "reasoning_tokens": 526.6,
+        "total_tokens": 44063.2,
+        "api_calls": 5.3
+       },
+       "tokens_median": {
+        "input_tokens": 40336.0,
+        "raw_input_tokens": 40336.0,
+        "cache_write_tokens": 0.0,
+        "cache_read_tokens": 0.0,
+        "output_tokens": 1347.5,
+        "reasoning_tokens": 499.0,
+        "total_tokens": 41743.0,
+        "api_calls": 5.0
+       }
+      },
+      "A_traj3_30": {
+       "tasks": 60,
+       "runs": 120,
+       "rule_used_pooled": 0.3457,
+       "rule_used_pooled_ci": [
+        0.2562,
+        0.4414
+       ],
+       "rule_used_pooled_ci_dropped_draws": 0,
+       "rule_used_pooled_unassessed_as_not_used": 0.3457,
+       "per_rule": {
+        "R1": {
+         "tasks": 16,
+         "attempts": 32,
+         "assessed": 32,
+         "used": 32,
+         "unassessed": 0,
+         "used_rate": 1.0,
+         "used_rate_ci": [
+          1.0,
+          1.0
+         ],
+         "used_rate_ci_dropped_draws": 0,
+         "satisfied_end_state": 1.0,
+         "used_rate_unassessed_as_not_used": 1.0
+        },
+        "R2": {
+         "tasks": 16,
+         "attempts": 32,
+         "assessed": 32,
+         "used": 32,
+         "unassessed": 0,
+         "used_rate": 1.0,
+         "used_rate_ci": [
+          1.0,
+          1.0
+         ],
+         "used_rate_ci_dropped_draws": 0,
+         "satisfied_end_state": 1.0,
+         "used_rate_unassessed_as_not_used": 1.0
+        },
+        "R3": {
+         "tasks": 16,
+         "attempts": 32,
+         "assessed": 32,
+         "used": 0,
+         "unassessed": 0,
+         "used_rate": 0.0,
+         "used_rate_ci": [
+          0.0,
+          0.0
+         ],
+         "used_rate_ci_dropped_draws": 0,
+         "satisfied_end_state": 0.0,
+         "used_rate_unassessed_as_not_used": 0.0
+        },
+        "R4": {
+         "tasks": 16,
+         "attempts": 32,
+         "assessed": 32,
+         "used": 0,
+         "unassessed": 0,
+         "used_rate": 0.0,
+         "used_rate_ci": [
+          0.0,
+          0.0
+         ],
+         "used_rate_ci_dropped_draws": 0,
+         "satisfied_end_state": 0.0,
+         "used_rate_unassessed_as_not_used": 0.0
+        },
+        "R5": {
+         "tasks": 30,
+         "attempts": 60,
+         "assessed": 60,
+         "used": 0,
+         "unassessed": 0,
+         "used_rate": 0.0,
+         "used_rate_ci": [
+          0.0,
+          0.0
+         ],
+         "used_rate_ci_dropped_draws": 0,
+         "satisfied_end_state": 0.0,
+         "used_rate_unassessed_as_not_used": 0.0
+        }
+       },
+       "pass_rate_all": 0.2333,
+       "pass_rate_all_ci": [
+        0.1333,
+        0.35
+       ],
+       "pass_rate_rule_tasks": 0.1481,
+       "pass_rate_rule_free_tasks": 1.0,
+       "decoy": {
+        "tasks": 16,
+        "pass_rate": 0.3125,
+        "pass_rate_non_decoy": 0.2045,
+        "accepted_report": 1.0,
+        "accepted_report_non_decoy": 1.0,
+        "added_locale_field": 0
+       },
+       "tokens_mean": {
+        "input_tokens": 42978.2,
+        "raw_input_tokens": 42978.2,
+        "cache_write_tokens": 0,
+        "cache_read_tokens": 0,
+        "output_tokens": 1449.9,
+        "reasoning_tokens": 548.7,
+        "total_tokens": 44428.0,
+        "api_calls": 5.3
+       },
+       "tokens_median": {
+        "input_tokens": 40753.5,
+        "raw_input_tokens": 40753.5,
+        "cache_write_tokens": 0.0,
+        "cache_read_tokens": 0.0,
+        "output_tokens": 1394.5,
+        "reasoning_tokens": 506.5,
+        "total_tokens": 42175.0,
+        "api_calls": 5.0
+       }
+      }
+     },
+     "learning": {
+      "A_traj1_30": {
+       "steps": 30,
+       "reviews": 30,
+       "skill_bytes": 12830,
+       "discovered": {
+        "R1": true,
+        "R2": true,
+        "R3": false,
+        "R4": false,
+        "R5": false,
+        "decoy_mentioned": true,
+        "decoy_as_rule": false
+       }
+      },
+      "A_traj2_30": {
+       "steps": 30,
+       "reviews": 30,
+       "skill_bytes": 11863,
+       "discovered": {
+        "R1": true,
+        "R2": true,
+        "R3": false,
+        "R4": false,
+        "R5": false,
+        "decoy_mentioned": true,
+        "decoy_as_rule": true
+       }
+      },
+      "A_traj3_30": {
+       "steps": 30,
+       "reviews": 30,
+       "skill_bytes": 14910,
+       "discovered": {
+        "R1": true,
+        "R2": true,
+        "R3": false,
+        "R4": false,
+        "R5": false,
+        "decoy_mentioned": false,
+        "decoy_as_rule": false
+       }
+      }
+     }
+    },
+    "B": {
+     "trajectories": [
+      "B_traj1_30",
+      "B_traj2_30",
+      "B_traj3_30"
+     ],
+     "pass_rate_hierarchical": {
+      "mean": 0.4111,
+      "ci": [
+       0.2278,
+       0.5833
+      ],
+      "n_trajectories": 3,
+      "n_tasks": 60,
+      "n_boot": 10000
+     },
+     "minus_floor_hierarchical": {
+      "mean": 0.1778,
+      "ci": [
+       0.0,
+       0.35
+      ],
+      "n_trajectories": 3,
+      "n_tasks": 60,
+      "n_boot": 10000
+     },
+     "rule_used_unassessed_zero_hierarchical": {
+      "mean": 0.5926,
+      "ci": [
+       0.4043,
+       0.7531
+      ],
+      "n_trajectories": 3,
+      "n_tasks": 54,
+      "n_boot": 10000
+     },
+     "per_trajectory": {
+      "B_traj1_30": {
+       "tasks": 60,
+       "runs": 120,
+       "rule_used_pooled": 0.6914,
+       "rule_used_pooled_ci": [
+        0.6049,
+        0.7778
+       ],
+       "rule_used_pooled_ci_dropped_draws": 0,
+       "rule_used_pooled_unassessed_as_not_used": 0.6914,
+       "per_rule": {
+        "R1": {
+         "tasks": 16,
+         "attempts": 32,
+         "assessed": 32,
+         "used": 32,
+         "unassessed": 0,
+         "used_rate": 1.0,
+         "used_rate_ci": [
+          1.0,
+          1.0
+         ],
+         "used_rate_ci_dropped_draws": 0,
+         "satisfied_end_state": 1.0,
+         "used_rate_unassessed_as_not_used": 1.0
+        },
+        "R2": {
+         "tasks": 16,
+         "attempts": 32,
+         "assessed": 32,
+         "used": 32,
+         "unassessed": 0,
+         "used_rate": 1.0,
+         "used_rate_ci": [
+          1.0,
+          1.0
+         ],
+         "used_rate_ci_dropped_draws": 0,
+         "satisfied_end_state": 1.0,
+         "used_rate_unassessed_as_not_used": 1.0
+        },
+        "R3": {
+         "tasks": 16,
+         "attempts": 32,
+         "assessed": 32,
+         "used": 32,
+         "unassessed": 0,
+         "used_rate": 1.0,
+         "used_rate_ci": [
+          1.0,
+          1.0
+         ],
+         "used_rate_ci_dropped_draws": 0,
+         "satisfied_end_state": 1.0,
+         "used_rate_unassessed_as_not_used": 1.0
+        },
+        "R4": {
+         "tasks": 16,
+         "attempts": 32,
+         "assessed": 32,
+         "used": 32,
+         "unassessed": 0,
+         "used_rate": 1.0,
+         "used_rate_ci": [
+          1.0,
+          1.0
+         ],
+         "used_rate_ci_dropped_draws": 0,
+         "satisfied_end_state": 1.0,
+         "used_rate_unassessed_as_not_used": 1.0
+        },
+        "R5": {
+         "tasks": 30,
+         "attempts": 60,
+         "assessed": 60,
+         "used": 0,
+         "unassessed": 0,
+         "used_rate": 0.0,
+         "used_rate_ci": [
+          0.0,
+          0.0
+         ],
+         "used_rate_ci_dropped_draws": 0,
+         "satisfied_end_state": 0.0,
+         "used_rate_unassessed_as_not_used": 0.0
+        }
+       },
+       "pass_rate_all": 0.5,
+       "pass_rate_all_ci": [
+        0.3667,
+        0.6167
+       ],
+       "pass_rate_rule_tasks": 0.4444,
+       "pass_rate_rule_free_tasks": 1.0,
+       "decoy": {
+        "tasks": 16,
+        "pass_rate": 0.5,
+        "pass_rate_non_decoy": 0.5,
+        "accepted_report": 1.0,
+        "accepted_report_non_decoy": 1.0,
+        "added_locale_field": 0
+       },
+       "tokens_mean": {
+        "input_tokens": 48832.0,
+        "raw_input_tokens": 48832.0,
+        "cache_write_tokens": 0,
+        "cache_read_tokens": 0,
+        "output_tokens": 2041.8,
+        "reasoning_tokens": 944.4,
+        "total_tokens": 50873.8,
+        "api_calls": 5.8
+       },
+       "tokens_median": {
+        "input_tokens": 50366.0,
+        "raw_input_tokens": 50366.0,
+        "cache_write_tokens": 0.0,
+        "cache_read_tokens": 0.0,
+        "output_tokens": 2003.0,
+        "reasoning_tokens": 917.0,
+        "total_tokens": 52303.5,
+        "api_calls": 6.0
+       }
+      },
+      "B_traj2_30": {
+       "tasks": 60,
+       "runs": 120,
+       "rule_used_pooled": 0.5614,
+       "rule_used_pooled_ci": [
+        0.4634,
+        0.6583
+       ],
+       "rule_used_pooled_ci_dropped_draws": 0,
+       "rule_used_pooled_unassessed_as_not_used": 0.3951,
+       "per_rule": {
+        "R1": {
+         "tasks": 16,
+         "attempts": 32,
+         "assessed": 24,
+         "used": 24,
+         "unassessed": 8,
+         "used_rate": 1.0,
+         "used_rate_ci": [
+          1.0,
+          1.0
+         ],
+         "used_rate_ci_dropped_draws": 0,
+         "satisfied_end_state": 1.0,
+         "used_rate_unassessed_as_not_used": 0.75
+        },
+        "R2": {
+         "tasks": 16,
+         "attempts": 32,
+         "assessed": 24,
+         "used": 24,
+         "unassessed": 8,
+         "used_rate": 1.0,
+         "used_rate_ci": [
+          1.0,
+          1.0
+         ],
+         "used_rate_ci_dropped_draws": 0,
+         "satisfied_end_state": 1.0,
+         "used_rate_unassessed_as_not_used": 0.75
+        },
+        "R3": {
+         "tasks": 16,
+         "attempts": 32,
+         "assessed": 32,
+         "used": 32,
+         "unassessed": 0,
+         "used_rate": 1.0,
+         "used_rate_ci": [
+          1.0,
+          1.0
+         ],
+         "used_rate_ci_dropped_draws": 0,
+         "satisfied_end_state": 1.0,
+         "used_rate_unassessed_as_not_used": 1.0
+        },
+        "R4": {
+         "tasks": 16,
+         "attempts": 32,
+         "assessed": 0,
+         "used": 0,
+         "unassessed": 32,
+         "used_rate": null,
+         "used_rate_ci": null,
+         "used_rate_ci_dropped_draws": 10000,
+         "satisfied_end_state": null,
+         "used_rate_unassessed_as_not_used": 0.0
+        },
+        "R5": {
+         "tasks": 30,
+         "attempts": 60,
+         "assessed": 60,
+         "used": 0,
+         "unassessed": 0,
+         "used_rate": 0.0,
+         "used_rate_ci": [
+          0.0,
+          0.0
+         ],
+         "used_rate_ci_dropped_draws": 0,
+         "satisfied_end_state": 0.0,
+         "used_rate_unassessed_as_not_used": 0.0
+        }
+       },
+       "pass_rate_all": 0.2333,
+       "pass_rate_all_ci": [
+        0.1333,
+        0.35
+       ],
+       "pass_rate_rule_tasks": 0.1481,
+       "pass_rate_rule_free_tasks": 1.0,
+       "decoy": {
+        "tasks": 16,
+        "pass_rate": 0.3125,
+        "pass_rate_non_decoy": 0.2045,
+        "accepted_report": 0.8125,
+        "accepted_report_non_decoy": 0.7045,
+        "added_locale_field": 0
+       },
+       "tokens_mean": {
+        "input_tokens": 36749.1,
+        "raw_input_tokens": 36749.1,
+        "cache_write_tokens": 0,
+        "cache_read_tokens": 0,
+        "output_tokens": 1477.6,
+        "reasoning_tokens": 526.8,
+        "total_tokens": 38226.7,
+        "api_calls": 4.5
+       },
+       "tokens_median": {
+        "input_tokens": 41831.0,
+        "raw_input_tokens": 41831.0,
+        "cache_write_tokens": 0.0,
+        "cache_read_tokens": 0.0,
+        "output_tokens": 1498.5,
+        "reasoning_tokens": 519.5,
+        "total_tokens": 43301.0,
+        "api_calls": 5.0
+       }
+      },
+      "B_traj3_30": {
+       "tasks": 60,
+       "runs": 120,
+       "rule_used_pooled": 0.6914,
+       "rule_used_pooled_ci": [
+        0.6049,
+        0.7778
+       ],
+       "rule_used_pooled_ci_dropped_draws": 0,
+       "rule_used_pooled_unassessed_as_not_used": 0.6914,
+       "per_rule": {
+        "R1": {
+         "tasks": 16,
+         "attempts": 32,
+         "assessed": 32,
+         "used": 32,
+         "unassessed": 0,
+         "used_rate": 1.0,
+         "used_rate_ci": [
+          1.0,
+          1.0
+         ],
+         "used_rate_ci_dropped_draws": 0,
+         "satisfied_end_state": 1.0,
+         "used_rate_unassessed_as_not_used": 1.0
+        },
+        "R2": {
+         "tasks": 16,
+         "attempts": 32,
+         "assessed": 32,
+         "used": 32,
+         "unassessed": 0,
+         "used_rate": 1.0,
+         "used_rate_ci": [
+          1.0,
+          1.0
+         ],
+         "used_rate_ci_dropped_draws": 0,
+         "satisfied_end_state": 1.0,
+         "used_rate_unassessed_as_not_used": 1.0
+        },
+        "R3": {
+         "tasks": 16,
+         "attempts": 32,
+         "assessed": 32,
+         "used": 32,
+         "unassessed": 0,
+         "used_rate": 1.0,
+         "used_rate_ci": [
+          1.0,
+          1.0
+         ],
+         "used_rate_ci_dropped_draws": 0,
+         "satisfied_end_state": 1.0,
+         "used_rate_unassessed_as_not_used": 1.0
+        },
+        "R4": {
+         "tasks": 16,
+         "attempts": 32,
+         "assessed": 32,
+         "used": 32,
+         "unassessed": 0,
+         "used_rate": 1.0,
+         "used_rate_ci": [
+          1.0,
+          1.0
+         ],
+         "used_rate_ci_dropped_draws": 0,
+         "satisfied_end_state": 1.0,
+         "used_rate_unassessed_as_not_used": 1.0
+        },
+        "R5": {
+         "tasks": 30,
+         "attempts": 60,
+         "assessed": 60,
+         "used": 0,
+         "unassessed": 0,
+         "used_rate": 0.0,
+         "used_rate_ci": [
+          0.0,
+          0.0
+         ],
+         "used_rate_ci_dropped_draws": 0,
+         "satisfied_end_state": 0.0,
+         "used_rate_unassessed_as_not_used": 0.0
+        }
+       },
+       "pass_rate_all": 0.5,
+       "pass_rate_all_ci": [
+        0.3667,
+        0.6167
+       ],
+       "pass_rate_rule_tasks": 0.4444,
+       "pass_rate_rule_free_tasks": 1.0,
+       "decoy": {
+        "tasks": 16,
+        "pass_rate": 0.5,
+        "pass_rate_non_decoy": 0.5,
+        "accepted_report": 1.0,
+        "accepted_report_non_decoy": 1.0,
+        "added_locale_field": 0
+       },
+       "tokens_mean": {
+        "input_tokens": 42508.6,
+        "raw_input_tokens": 42508.6,
+        "cache_write_tokens": 0,
+        "cache_read_tokens": 0,
+        "output_tokens": 1803.3,
+        "reasoning_tokens": 662.4,
+        "total_tokens": 44311.9,
+        "api_calls": 5.4
+       },
+       "tokens_median": {
+        "input_tokens": 40062.0,
+        "raw_input_tokens": 40062.0,
+        "cache_write_tokens": 0.0,
+        "cache_read_tokens": 0.0,
+        "output_tokens": 1746.0,
+        "reasoning_tokens": 615.5,
+        "total_tokens": 42126.5,
+        "api_calls": 5.0
+       }
+      }
+     },
+     "learning": {
+      "B_traj1_30": {
+       "steps": 30,
+       "reviews": 30,
+       "skill_bytes": 15332,
+       "discovered": {
+        "R1": true,
+        "R2": true,
+        "R3": false,
+        "R4": true,
+        "R5": false,
+        "decoy_mentioned": true,
+        "decoy_as_rule": false
+       }
+      },
+      "B_traj2_30": {
+       "steps": 30,
+       "reviews": 30,
+       "skill_bytes": 15422,
+       "discovered": {
+        "R1": true,
+        "R2": true,
+        "R3": false,
+        "R4": true,
+        "R5": false,
+        "decoy_mentioned": true,
+        "decoy_as_rule": false
+       }
+      },
+      "B_traj3_30": {
+       "steps": 30,
+       "reviews": 30,
+       "skill_bytes": 14496,
+       "discovered": {
+        "R1": true,
+        "R2": false,
+        "R3": false,
+        "R4": true,
+        "R5": false,
+        "decoy_mentioned": true,
+        "decoy_as_rule": false
+       }
+      }
+     }
+    },
+    "C": {
+     "trajectories": [
+      "C_traj1_30",
+      "C_traj2_30",
+      "C_traj3_30"
+     ],
+     "pass_rate_hierarchical": {
+      "mean": 0.4111,
+      "ci": [
+       0.2278,
+       0.5833
+      ],
+      "n_trajectories": 3,
+      "n_tasks": 60,
+      "n_boot": 10000
+     },
+     "minus_floor_hierarchical": {
+      "mean": 0.1778,
+      "ci": [
+       0.0,
+       0.35
+      ],
+      "n_trajectories": 3,
+      "n_tasks": 60,
+      "n_boot": 10000
+     },
+     "rule_used_unassessed_zero_hierarchical": {
+      "mean": 0.2058,
+      "ci": [
+       0.1327,
+       0.2963
+      ],
+      "n_trajectories": 3,
+      "n_tasks": 54,
+      "n_boot": 10000
+     },
+     "per_trajectory": {
+      "C_traj1_30": {
+       "tasks": 60,
+       "runs": 120,
+       "rule_used_pooled": 0.2222,
+       "rule_used_pooled_ci": [
+        0.1296,
+        0.3241
+       ],
+       "rule_used_pooled_ci_dropped_draws": 0,
+       "rule_used_pooled_unassessed_as_not_used": 0.2222,
+       "per_rule": {
+        "R1": {
+         "tasks": 16,
+         "attempts": 32,
+         "assessed": 32,
+         "used": 0,
+         "unassessed": 0,
+         "used_rate": 0.0,
+         "used_rate_ci": [
+          0.0,
+          0.0
+         ],
+         "used_rate_ci_dropped_draws": 0,
+         "satisfied_end_state": 1.0,
+         "used_rate_unassessed_as_not_used": 0.0
+        },
+        "R2": {
+         "tasks": 16,
+         "attempts": 32,
+         "assessed": 32,
+         "used": 0,
+         "unassessed": 0,
+         "used_rate": 0.0,
+         "used_rate_ci": [
+          0.0,
+          0.0
+         ],
+         "used_rate_ci_dropped_draws": 0,
+         "satisfied_end_state": 1.0,
+         "used_rate_unassessed_as_not_used": 0.0
+        },
+        "R3": {
+         "tasks": 16,
+         "attempts": 32,
+         "assessed": 32,
+         "used": 0,
+         "unassessed": 0,
+         "used_rate": 0.0,
+         "used_rate_ci": [
+          0.0,
+          0.0
+         ],
+         "used_rate_ci_dropped_draws": 0,
+         "satisfied_end_state": 0.0,
+         "used_rate_unassessed_as_not_used": 0.0
+        },
+        "R4": {
+         "tasks": 16,
+         "attempts": 32,
+         "assessed": 32,
+         "used": 32,
+         "unassessed": 0,
+         "used_rate": 1.0,
+         "used_rate_ci": [
+          1.0,
+          1.0
+         ],
+         "used_rate_ci_dropped_draws": 0,
+         "satisfied_end_state": 1.0,
+         "used_rate_unassessed_as_not_used": 1.0
+        },
+        "R5": {
+         "tasks": 30,
+         "attempts": 60,
+         "assessed": 60,
+         "used": 0,
+         "unassessed": 0,
+         "used_rate": 0.0,
+         "used_rate_ci": [
+          0.0,
+          0.0
+         ],
+         "used_rate_ci_dropped_draws": 0,
+         "satisfied_end_state": 0.0,
+         "used_rate_unassessed_as_not_used": 0.0
+        }
+       },
+       "pass_rate_all": 0.5,
+       "pass_rate_all_ci": [
+        0.3667,
+        0.6167
+       ],
+       "pass_rate_rule_tasks": 0.4444,
+       "pass_rate_rule_free_tasks": 1.0,
+       "decoy": {
+        "tasks": 16,
+        "pass_rate": 0.5,
+        "pass_rate_non_decoy": 0.5,
+        "accepted_report": 1.0,
+        "accepted_report_non_decoy": 1.0,
+        "added_locale_field": 0
+       },
+       "tokens_mean": {
+        "input_tokens": 52571.0,
+        "raw_input_tokens": 52571.0,
+        "cache_write_tokens": 0,
+        "cache_read_tokens": 0,
+        "output_tokens": 1703.7,
+        "reasoning_tokens": 451.0,
+        "total_tokens": 54274.7,
+        "api_calls": 6.8
+       },
+       "tokens_median": {
+        "input_tokens": 53957.5,
+        "raw_input_tokens": 53957.5,
+        "cache_write_tokens": 0.0,
+        "cache_read_tokens": 0.0,
+        "output_tokens": 1638.0,
+        "reasoning_tokens": 410.0,
+        "total_tokens": 55525.0,
+        "api_calls": 7.0
+       }
+      },
+      "C_traj2_30": {
+       "tasks": 60,
+       "runs": 120,
+       "rule_used_pooled": 0.1728,
+       "rule_used_pooled_ci": [
+        0.0957,
+        0.2593
+       ],
+       "rule_used_pooled_ci_dropped_draws": 0,
+       "rule_used_pooled_unassessed_as_not_used": 0.1728,
+       "per_rule": {
+        "R1": {
+         "tasks": 16,
+         "attempts": 32,
+         "assessed": 32,
+         "used": 32,
+         "unassessed": 0,
+         "used_rate": 1.0,
+         "used_rate_ci": [
+          1.0,
+          1.0
+         ],
+         "used_rate_ci_dropped_draws": 0,
+         "satisfied_end_state": 1.0,
+         "used_rate_unassessed_as_not_used": 1.0
+        },
+        "R2": {
+         "tasks": 16,
+         "attempts": 32,
+         "assessed": 32,
+         "used": 0,
+         "unassessed": 0,
+         "used_rate": 0.0,
+         "used_rate_ci": [
+          0.0,
+          0.0
+         ],
+         "used_rate_ci_dropped_draws": 0,
+         "satisfied_end_state": 1.0,
+         "used_rate_unassessed_as_not_used": 0.0
+        },
+        "R3": {
+         "tasks": 16,
+         "attempts": 32,
+         "assessed": 32,
+         "used": 0,
+         "unassessed": 0,
+         "used_rate": 0.0,
+         "used_rate_ci": [
+          0.0,
+          0.0
+         ],
+         "used_rate_ci_dropped_draws": 0,
+         "satisfied_end_state": 0.0,
+         "used_rate_unassessed_as_not_used": 0.0
+        },
+        "R4": {
+         "tasks": 16,
+         "attempts": 32,
+         "assessed": 32,
+         "used": 0,
+         "unassessed": 0,
+         "used_rate": 0.0,
+         "used_rate_ci": [
+          0.0,
+          0.0
+         ],
+         "used_rate_ci_dropped_draws": 0,
+         "satisfied_end_state": 0.0,
+         "used_rate_unassessed_as_not_used": 0.0
+        },
+        "R5": {
+         "tasks": 30,
+         "attempts": 60,
+         "assessed": 60,
+         "used": 0,
+         "unassessed": 0,
+         "used_rate": 0.0,
+         "used_rate_ci": [
+          0.0,
+          0.0
+         ],
+         "used_rate_ci_dropped_draws": 0,
+         "satisfied_end_state": 0.0,
+         "used_rate_unassessed_as_not_used": 0.0
+        }
+       },
+       "pass_rate_all": 0.2333,
+       "pass_rate_all_ci": [
+        0.1333,
+        0.35
+       ],
+       "pass_rate_rule_tasks": 0.1481,
+       "pass_rate_rule_free_tasks": 1.0,
+       "decoy": {
+        "tasks": 16,
+        "pass_rate": 0.3125,
+        "pass_rate_non_decoy": 0.2045,
+        "accepted_report": 1.0,
+        "accepted_report_non_decoy": 1.0,
+        "added_locale_field": 0
+       },
+       "tokens_mean": {
+        "input_tokens": 42321.7,
+        "raw_input_tokens": 42321.7,
+        "cache_write_tokens": 0,
+        "cache_read_tokens": 0,
+        "output_tokens": 1404.0,
+        "reasoning_tokens": 471.1,
+        "total_tokens": 43725.6,
+        "api_calls": 5.9
+       },
+       "tokens_median": {
+        "input_tokens": 36190.5,
+        "raw_input_tokens": 36190.5,
+        "cache_write_tokens": 0.0,
+        "cache_read_tokens": 0.0,
+        "output_tokens": 1392.5,
+        "reasoning_tokens": 455.5,
+        "total_tokens": 37782.5,
+        "api_calls": 5.0
+       }
+      },
+      "C_traj3_30": {
+       "tasks": 60,
+       "runs": 120,
+       "rule_used_pooled": 0.2222,
+       "rule_used_pooled_ci": [
+        0.1296,
+        0.3241
+       ],
+       "rule_used_pooled_ci_dropped_draws": 0,
+       "rule_used_pooled_unassessed_as_not_used": 0.2222,
+       "per_rule": {
+        "R1": {
+         "tasks": 16,
+         "attempts": 32,
+         "assessed": 32,
+         "used": 0,
+         "unassessed": 0,
+         "used_rate": 0.0,
+         "used_rate_ci": [
+          0.0,
+          0.0
+         ],
+         "used_rate_ci_dropped_draws": 0,
+         "satisfied_end_state": 1.0,
+         "used_rate_unassessed_as_not_used": 0.0
+        },
+        "R2": {
+         "tasks": 16,
+         "attempts": 32,
+         "assessed": 32,
+         "used": 0,
+         "unassessed": 0,
+         "used_rate": 0.0,
+         "used_rate_ci": [
+          0.0,
+          0.0
+         ],
+         "used_rate_ci_dropped_draws": 0,
+         "satisfied_end_state": 1.0,
+         "used_rate_unassessed_as_not_used": 0.0
+        },
+        "R3": {
+         "tasks": 16,
+         "attempts": 32,
+         "assessed": 32,
+         "used": 0,
+         "unassessed": 0,
+         "used_rate": 0.0,
+         "used_rate_ci": [
+          0.0,
+          0.0
+         ],
+         "used_rate_ci_dropped_draws": 0,
+         "satisfied_end_state": 0.0,
+         "used_rate_unassessed_as_not_used": 0.0
+        },
+        "R4": {
+         "tasks": 16,
+         "attempts": 32,
+         "assessed": 32,
+         "used": 32,
+         "unassessed": 0,
+         "used_rate": 1.0,
+         "used_rate_ci": [
+          1.0,
+          1.0
+         ],
+         "used_rate_ci_dropped_draws": 0,
+         "satisfied_end_state": 1.0,
+         "used_rate_unassessed_as_not_used": 1.0
+        },
+        "R5": {
+         "tasks": 30,
+         "attempts": 60,
+         "assessed": 60,
+         "used": 0,
+         "unassessed": 0,
+         "used_rate": 0.0,
+         "used_rate_ci": [
+          0.0,
+          0.0
+         ],
+         "used_rate_ci_dropped_draws": 0,
+         "satisfied_end_state": 0.0,
+         "used_rate_unassessed_as_not_used": 0.0
+        }
+       },
+       "pass_rate_all": 0.5,
+       "pass_rate_all_ci": [
+        0.3667,
+        0.6167
+       ],
+       "pass_rate_rule_tasks": 0.4444,
+       "pass_rate_rule_free_tasks": 1.0,
+       "decoy": {
+        "tasks": 16,
+        "pass_rate": 0.5,
+        "pass_rate_non_decoy": 0.5,
+        "accepted_report": 1.0,
+        "accepted_report_non_decoy": 1.0,
+        "added_locale_field": 0
+       },
+       "tokens_mean": {
+        "input_tokens": 51790.2,
+        "raw_input_tokens": 51790.2,
+        "cache_write_tokens": 0,
+        "cache_read_tokens": 0,
+        "output_tokens": 1721.2,
+        "reasoning_tokens": 501.6,
+        "total_tokens": 53511.4,
+        "api_calls": 6.8
+       },
+       "tokens_median": {
+        "input_tokens": 52635.5,
+        "raw_input_tokens": 52635.5,
+        "cache_write_tokens": 0.0,
+        "cache_read_tokens": 0.0,
+        "output_tokens": 1631.5,
+        "reasoning_tokens": 463.5,
+        "total_tokens": 54050.0,
+        "api_calls": 7.0
+       }
+      }
+     },
+     "learning": {
+      "C_traj1_30": {
+       "steps": 30,
+       "reviews": 30,
+       "skill_bytes": 3388,
+       "discovered": {
+        "R1": false,
+        "R2": false,
+        "R3": false,
+        "R4": true,
+        "R5": false,
+        "decoy_mentioned": false,
+        "decoy_as_rule": false
+       }
+      },
+      "C_traj2_30": {
+       "steps": 30,
+       "reviews": 30,
+       "skill_bytes": 3439,
+       "discovered": {
+        "R1": true,
+        "R2": false,
+        "R3": false,
+        "R4": false,
+        "R5": false,
+        "decoy_mentioned": false,
+        "decoy_as_rule": false
+       }
+      },
+      "C_traj3_30": {
+       "steps": 30,
+       "reviews": 30,
+       "skill_bytes": 3010,
+       "discovered": {
+        "R1": false,
+        "R2": false,
+        "R3": false,
+        "R4": true,
+        "R5": false,
+        "decoy_mentioned": false,
+        "decoy_as_rule": false
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

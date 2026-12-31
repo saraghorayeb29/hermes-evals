@@ -83,9 +83,38 @@ Learning cost about as much as the work itself. The 30 learning tasks used 1,179
 
 My reading is that, for this model and this task family, the review turns each task into a new rule and adds it to one growing file. Every later run pays to read that file, and neither test shows a pass-rate gain. Two variants seem worth testing next with the same design: a review that rewrites the skill to a fixed size instead of appending, and a review that only patches after a failed task.
 
+## A second test on an invented tool
+
+`ctsubmit` is a reporting tool I made up, so no model has seen it. Its documentation leaves out several rules. Some give an error message when broken, and others are accepted and only show up in the grading.
+
+**First version.** With `gpt-6-luna`, Hermes passed 22 of 43 new tasks without notes, 10 with notes written without feedback and 9 with notes written with feedback. I no longer read this as evidence about learning, for these reasons:
+
+- The documentation said to count subjects who consented, and the hidden rule was to count only those who were randomized.
+- A submission was final, the dose unit was not documented, and nobody could answer a question. Both sets of notes told Hermes to ask first, so it submitted none of the 23 dosing reports.
+- The notes were reviewed after 4 of the 30 practice tasks without feedback and after 15 with it, so the two conditions differed in more than the feedback.
+- There was one learning run per condition.
+
+The runs are on the [`bespoke-env` branch](https://github.com/saraghorayeb29/hermes-evals/blob/bespoke-env/bespoke/RESULTS.md).
+
+**Second version.** I fixed these faults, reviewed the notes after every practice task, and used three learning runs per condition with the practice tasks in a different order. Each set of notes was tested on 60 new tasks, twice. The model was `claude-sonnet-4-6`. `gpt-6-luna` did not go further than the first check, because it guessed one of the hidden rules without notes.
+
+| Notes | New tasks passed | Each learning run | Difference from no notes |
+|---|---|---|---|
+| None | 23% [13%, 35%] | | |
+| Own, no feedback | 23% [13%, 35%] | 23%, 23%, 23% | 0 points [0, 0] |
+| Own, with feedback | 41% [23%, 58%] | 50%, 23%, 50% | +18 points [0, +35] |
+| Own, with feedback, at most 3.5 kB | 41% [23%, 58%] | 50%, 23%, 50% | +18 points [0, +35] |
+| Correct notes | 100% | | |
+
+The feedback named the symptom, for example a dose total that did not match, and not the rule. The runs that improved had learned the dose conversion. In the run with feedback that did not improve, Hermes left the 16 tasks that needed the conversion unsubmitted.
+
+From practice task 22 the tool read the subject list from a different field and ignored the old one without an error. None of the nine sets of notes led Hermes to use the new field, so all 30 enrollment tasks failed in every learned condition. Limiting the size of the notes gave the same pass rate with about a fifth of the text.
+
+The intervals resample both tasks and learning runs. With three learning runs they are rough, and this is one model and one invented tool. The summary is in [`results/ctsubmit_v2`](../results/ctsubmit_v2/report.md). The code and run records of this version are not in the repository yet.
+
 ## Limitations
 
-This is one model, one task family, one learning order and one learning run. A second learning run could write a different skill, so the result describes this run and not Hermes in general. The study used 30 learning tasks and 40 held-out tasks, all spreadsheet tasks of one type, and I chose the benchmark, the split rule and the harness myself. The intervals on the differences span roughly 10 points either side of the estimate, so a real gain of a few points would not show up here. The fair summary is "no gain detected", not "no gain". The intervals resample tasks and do not cover variation between learning runs. Two settings differ from Hermes defaults: the review runs after every task instead of after every 10 tool-calling steps, and memory is off. The grader recalculates workbooks with LibreOffice rather than Excel, and the eligibility check drops the tasks where that changes the answer.
+These limits are for the spreadsheet study. It is one model, one task family, one learning order and one learning run. A second learning run could write a different skill, so the result describes this run and not Hermes in general. The study used 30 learning tasks and 40 held-out tasks, all spreadsheet tasks of one type, and I chose the benchmark, the split rule and the harness myself. The intervals on the differences span roughly 10 points either side of the estimate, so a real gain of a few points would not show up here. The fair summary is "no gain detected", not "no gain". The intervals resample tasks and do not cover variation between learning runs. Two settings differ from Hermes defaults: the review runs after every task instead of after every 10 tool-calling steps, and memory is off. The grader recalculates workbooks with LibreOffice rather than Excel, and the eligibility check drops the tasks where that changes the answer.
 
 ## How Hermes shaped the harness
 
