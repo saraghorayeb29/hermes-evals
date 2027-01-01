@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hermes-evals"
+version = "0.1.0"
+description = "Controlled evaluation of autonomous skill learning in Hermes Agent across public and synthetic tasks."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.12"
+dependencies = ["matplotlib", "openpyxl"]
+
+[project.urls]
+Repository = "https://github.com/saraghorayeb29/hermes-evals"
+Issues = "https://github.com/saraghorayeb29/hermes-evals/issues"
