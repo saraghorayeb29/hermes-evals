@@ -23,7 +23,8 @@ Full experimental design, tables, and caveats are in [docs/STUDY.md](docs/STUDY.
 
 - `study.py`, `hermes_turn.py`, `tasks.py`, `analysis.py`: runner, environment wrapper, and analysis scripts.
 - `test_study.py`: unit and regeneration tests (`python -m unittest -v test_study`).
-- `results/runs/`: committed per-run records and skill checkpoints used to rebuild the report offline.
+- `results/runs/`: committed per-run records and skill checkpoints for the spreadsheet study, used to rebuild the report offline.
+- `results/ctsubmit_v2/report.md`: summary output from the `ctsubmit` experiment (its environment runner and raw logs are not yet merged onto `main`).
 
 ## Reproduce offline
 

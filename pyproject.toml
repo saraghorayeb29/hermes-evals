@@ -14,3 +14,6 @@ dependencies = ["matplotlib", "openpyxl"]
 [project.urls]
 Repository = "https://github.com/saraghorayeb29/hermes-evals"
 Issues = "https://github.com/saraghorayeb29/hermes-evals/issues"
+
+[tool.setuptools]
+py-modules = ["analysis", "hermes_turn", "study", "tasks"]
