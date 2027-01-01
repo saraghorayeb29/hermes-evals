@@ -1,29 +1,33 @@
 # hermes-evals
 
-Hermes Agent writes notes to itself after a task and reads them on later ones. I wanted to know whether this makes it better at the job.
+Controlled evaluation of whether Hermes Agent improves on unseen tasks by writing and reusing its own skill notes.
 
-## Approach
+## Experimental setup
 
-I separated learning from testing. Hermes first works through a set of practice tasks and updates its notes after each one. I then freeze the notes and give them to a fresh Hermes, which attempts tasks it has not seen. The model, tools and prompt stay the same, so any difference comes from the notes.
+Learning and testing run in separate phases. During learning, Hermes completes a sequence of practice tasks and updates its notes after each task. The resulting notes are frozen and loaded into a fresh Hermes instance on held-out tasks while keeping the model, tools, and system prompt fixed.
 
-I ran this in two settings:
+Two task environments test different feedback regimes:
 
-- **Spreadsheet tasks from a public benchmark.** Hermes reviews its own work and nobody tells it whether the result was correct.
-- **A reporting tool I invented.** Its documentation leaves out some of the rules, so the model cannot know them in advance. After each practice report, Hermes can receive a message saying what looks wrong, but not why.
+- Public spreadsheet tasks where Hermes reviews its own output without external correctness feedback.
+- A custom reporting CLI (`ctsubmit`) with undocumented rules where Hermes receives an error signal after practice submissions saying what looks wrong without stating the underlying rule.
 
-## What I learned
+## Findings
 
-On the spreadsheet tasks, I found no clear improvement. Hermes kept adding to its notes, and every later run had to read them, which made it more expensive.
+Without external feedback on the spreadsheet tasks, self-written notes produced no clear gain and increased prompt tokens on every subsequent run as the notes grew.
 
-Feedback on the invented tool gave Hermes something to learn from. In most runs it worked out a missing unit conversion, wrote it down and applied it correctly to new reports. It also missed another rule every time, despite being told that something was wrong.
+With external error feedback on the reporting CLI, Hermes usually inferred a missing unit conversion, saved it, and applied it to held-out tasks, while consistently missing a second undocumented rule. The evidence supports skill notes as a mechanism for retaining explicit corrections rather than unsupervised self-improvement.
 
-My conclusion is that the notes can help Hermes retain a correction, but not reliably. I did not find evidence that it improves by reviewing its own work without feedback.
+Full experimental design, tables, and caveats are in [docs/STUDY.md](docs/STUDY.md).
 
-The [full study](docs/STUDY.md) covers the design, results and limitations.
+## Code and data layout
 
-## Reproduce the spreadsheet analysis
+- `study.py`, `hermes_turn.py`, `tasks.py`, `analysis.py`: runner, environment wrapper, and analysis scripts.
+- `test_study.py`: unit and regeneration tests (`python -m unittest -v test_study`).
+- `results/runs/`: committed per-run records and skill checkpoints used to rebuild the report offline.
 
-This rebuilds the results from the saved runs, without calling a model.
+## Reproduce offline
+
+Requires Python 3.12+. Rebuilds the analysis from the committed run records with no model calls:
 
 ```bash
 uv run --with matplotlib --with openpyxl python analysis.py --out check
